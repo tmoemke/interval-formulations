@@ -156,6 +156,6 @@ The [citation file](CITATION.cff) records version 1.0.0 of the Lean formalizatio
 
 The [Palomar comparison](https://github.com/tmoemke/interval-formulations/tree/palomar) covers the size bound in Theorem 1 and the lower bound in Theorem 3 on Lean 4.37. The full development on `main` uses Lean 4.28 and includes the adaptive cuts, capacities and four-tape running times.
 
-The Lean sources, build scripts and code examples use the [Apache License 2.0](LICENSE). The written guides use [Creative Commons Attribution 4.0 International](LICENSES/CC-BY-4.0.txt). Give credit to Tobias Mömke, link to the [license](https://creativecommons.org/licenses/by/4.0/) and indicate any changes. The [notices](NOTICE) describe reuse from the WTAP project.
+This project is licensed under the [Apache License 2.0](LICENSE). The [notices](NOTICE) describe reuse from the WTAP project.
 
 I used OpenAI ChatGPT and Codex extensively to develop and check the mathematical arguments and to construct, document and test the Lean formalization.

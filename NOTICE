@@ -1,8 +1,7 @@
 A Framework for Interval Sums: Dynamic Programming, Linear Formulations, and Tight Bounds
 Copyright 2026 Tobias Mömke
 
-The Lean sources, build configuration and verification code are provided
-under the Apache License, Version 2.0. See LICENSE.
+This project is licensed under the Apache License, Version 2.0. See LICENSE.
 
 IntervalSums/MachineCodec.lean adapts the natural-number fields and prefix
 reader in Uniform/Frontier/Interface.lean and Uniform/Frontier/Codec.lean
@@ -11,7 +10,4 @@ from Alimi-Moemke-Research/wtap-lean, commit
 The adaptation uses Lean's standard library and adds signed rational fields,
 composable decoders and size bounds. See Machine.md for provenance.
 
-The written documentation is licensed under Creative Commons Attribution 4.0
-International (CC BY 4.0). See LICENSES/CC-BY-4.0.txt and
-https://creativecommons.org/licenses/by/4.0/. Code examples retain the
-Apache License, Version 2.0. Third-party works retain their own licenses.
+Third-party works retain their own licenses.
