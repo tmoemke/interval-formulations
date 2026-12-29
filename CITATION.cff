@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: >-
+  Please cite the version of the Lean formalization you used.
+type: software
+title: "A Framework for Interval Sums: Dynamic Programming, Linear Formulations, and Tight Bounds (Lean 4 formalization)"
+authors:
+  - family-names: "Mömke"
+    given-names: "Tobias"
+    affiliation: "University of Augsburg"
+    orcid: "https://orcid.org/0000-0002-2509-6972"
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/tmoemke/interval-formulations"
+abstract: >-
+  Selecting a position contributes to every interval containing it. Accepting an
+  interval consumes capacity at every position it contains. This Lean 4
+  development formalizes a framework for handling both kinds of sums. A single
+  linear formulation approximates expected nonlinear interval scores under a
+  common distribution on paths and preserves arc marginals exactly. The proofs
+  give tight worst-case size bounds for several error norms. At an adaptive cut,
+  one decision updates the loads in both children with a shared error bound
+  independent of recursion depth. Combining these results gives a formulation
+  for selecting positions and serving intervals, and a dynamic program that
+  returns a feasible solution under the stated slack condition. For rational
+  inputs the running-time proofs count four-tape machine steps, including the
+  cost of a supplied polynomial-time score evaluator.
+keywords:
+  - interval sums
+  - adaptive cuts
+  - capacity constraints
+  - approximate extended formulations
+  - extension complexity
+  - approximation algorithms
+  - dynamic programming
+  - combinatorial optimization
+  - Lean 4
+  - formal verification
+  - Turing machines

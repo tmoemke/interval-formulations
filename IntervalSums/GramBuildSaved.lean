@@ -1,0 +1,150 @@
+import IntervalSums.GramBuildPlan
+
+/-!
+# Saving the draw, selections and records of a legal packet
+-/
+namespace IntervalSums.TurnRead.Physical.Build.Closed.LegalPackets
+open Classical Signed.Gram Decorated Upper Upper.NamedKey Upper.NamedKey.GridFit
+  Upper.NamedKey.PatternRoles Upper.NamedKey.ExpandedPositions RankData
+noncomputable section
+
+set_option synthInstance.maxSize 65536
+set_option maxRecDepth 8192
+set_option maxHeartbeats 1300000
+set_option quotPrecheck false
+
+attribute [local instance] Frame.finite
+
+variable {n m k M : ℕ} {S A I Z W : Type} [Fintype I] (P : Instance n A S I Z)
+    {ε : ℝ} (V : Scale.Reduction n (Scale.scales P) ε)
+    [DecidableEq (Choice P V k)] (μ : I → ℝ) (hμ : ∀ i, 0 ≤ μ i)
+    (weighted : EndpointMode) (hn : 0 < n) (α : I → ℝ)
+
+local notation "cat" => Installation.catalogue (installed (k := k) (m := m) (M := M) P V μ hμ weighted hn α)
+local notation "watchAt" => watch P V μ hμ weighted hn α
+local notation "joint" => pairDraw P V μ hμ weighted hn α
+local notation "experiment" => probeAt (k := k) (m := m) (M := M) P V μ hμ weighted hn α
+
+abbrev PacketKey := Σ v : Choice P V k, Σ b : PhysicalSeeds m M, (cat).Key v b
+
+local notation "address" => PacketKey (k := k) (m := m) (M := M) P V μ hμ weighted hn α
+
+abbrev packetDraw (a : address) := joint a.1 (a.2.2.1,a.2.1) a.2.2.2
+local notation "atKey" => packetDraw (k := k) (m := m) (M := M) P V μ hμ weighted hn α
+
+abbrev Payload (W : Type) (a : address) :=
+  (atKey a).All × (∀ j, (atKey a).Record j) × W
+
+local notation "body" => Payload (k := k) (m := m) (M := M) P V μ hμ weighted hn α
+
+set_option genInjectivity false in
+structure Packet (W : Type) where
+  tuple : Choice P V k
+  seed : PhysicalSeeds m M
+  key : (cat).Key tuple seed
+  draw : (joint tuple (key.1,seed) key.2).All
+  records : ∀ j, (joint tuple (key.1,seed) key.2).Record j
+  extra : W
+
+local notation "saved" => Packet (k := k) (m := m) (M := M) P V μ hμ weighted hn α W
+
+namespace Packet
+variable {P V μ hμ weighted hn α}
+
+abbrev context (p : saved) : Key n m M := (p.key.1,p.seed)
+
+abbrev transcript (p : saved) : (watchAt p.tuple p.context).Transcript := p.key.2
+
+def location (p : saved) : address := ⟨p.tuple,p.seed,p.key⟩
+
+def payload (p : saved) : body W p.location := (p.draw,p.records,p.extra)
+
+def equiv : (saved) ≃ (Σ a : address, body W a) where
+  toFun p := ⟨p.location,p.payload⟩
+  invFun a := ⟨a.1.1,a.1.2.1,a.1.2.2,a.2.1,a.2.2.1,a.2.2.2⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+instance [Fintype (Choice P V k)] [Fintype Z] [Fintype W] : Fintype (saved) :=
+  Fintype.ofEquiv _ equiv.symm
+
+/-- Recover the entire payload only at the requested key. -/
+def read (p : saved) (a : address) : Option (body W a) :=
+  if h : p.location = a then some (h ▸ p.payload) else none
+
+theorem read_self (p : saved) : p.read p.location = some p.payload := by
+  rw [read,dif_pos rfl]
+
+theorem read_none (p : saved) (a : address) : p.read a = none ↔ p.location ≠ a := by
+  unfold read
+  split <;> simp [*]
+
+end Packet
+
+variable (v : Choice P V k) (w : Key n m M)
+    (z : (watch P V μ hμ weighted hn α v w).Transcript)
+
+def packetKey : address := ⟨v,w.2,w.1,z⟩
+
+def savePacket (draw : (joint v w z).All) (records : ∀ j, (joint v w z).Record j)
+    (extra : W) : saved :=
+  ⟨v,w.2,⟨w.1,z⟩,draw,records,extra⟩
+
+variable (probe : ∀ v w z, probeAt (k := k) (m := m) (M := M) P V μ hμ weighted hn α v w z W)
+
+def saveProbe (v : Choice P V k) (w : Key n m M) (z : (watchAt v w).Transcript) :
+    experiment v w z (saved) where
+  A := (probe v w z).A
+  raw := (probe v w z).raw
+  extract := (probe v w z).extract
+  save y r a := savePacket P V μ hμ weighted hn α v w z y r ((probe v w z).save y r a)
+
+local notation "loc" => packetKey P V μ hμ weighted hn α v w z
+local notation "makePacket" => savePacket P V μ hμ weighted hn α v w z
+local notation "pairedDraw" => joint v w z
+local notation "lifted" => saveProbe (k := k) (m := m) (M := M) P V μ hμ weighted hn α probe v w z
+
+theorem savePacket_location (y : (pairedDraw).All) (r : ∀ j, (pairedDraw).Record j) (a : W) :
+    (makePacket y r a).location = loc := rfl
+
+theorem savePacket_read (y : (pairedDraw).All) (r : ∀ j, (pairedDraw).Record j) (a : W) :
+    (makePacket y r a).read loc = some (y,r,a) :=
+  Packet.read_self _
+
+private def fallbackSelector (q t l : ℕ) : Lengths.Chosen q t l ↪ Place q t l :=
+  (Lengths.into q t l false).trans ⟨Sigma.mk false,sigma_mk_injective⟩
+
+/-- A total selector for a specified role and key. The fallback is an
+injection into the left child and is used only off the requested key. -/
+def readSelector (j : Reserved (distances P V m v) (level P V v)) (a : saved) :
+    (pairedDraw).Pick j :=
+  match a.read loc with
+  | none => fallbackSelector (q (distances P V m v) (level P V v) j.val)
+      j.val.1.val j.val.2.2.val
+  | some q => (q.1 j).sel
+
+theorem readSelector_save (j : Reserved (distances P V m v) (level P V v))
+    (y : (pairedDraw).All) (r : ∀ i, (pairedDraw).Record i) (a : W) :
+    readSelector P V μ hμ weighted hn α v w z j (makePacket y r a) = (y j).sel := by
+  rw [readSelector,savePacket_read]
+
+theorem saveProbe_location (y : (pairedDraw).All) (r : ∀ j, (pairedDraw).Record j)
+    (a : (probe v w z).A) : ((lifted).save y r a).location = loc := rfl
+
+theorem saveProbe_read (y : (pairedDraw).All) (r : ∀ j, (pairedDraw).Record j)
+    (a : (probe v w z).A) :
+    ((lifted).save y r a).read loc = some (y,r,(probe v w z).save y r a) :=
+  Packet.read_self _
+
+theorem saveProbe_selector (j : Reserved (distances P V m v) (level P V v))
+    (y : (pairedDraw).All) (r : ∀ i, (pairedDraw).Record i) (a : (probe v w z).A) :
+    readSelector P V μ hμ weighted hn α v w z j ((lifted).save y r a) = (y j).sel :=
+  readSelector_save P V μ hμ weighted hn α v w z j y r _
+
+abbrev PacketTuple (W : Type) :=
+  Flow.System.Ports.Tuple (Choice P V k)
+    (CatalogueData.Note m M (Legal (TurnRead.base P V k)) × Sheet m Z)
+    (Packet (k := k) (m := m) (M := M) P V μ hμ weighted hn α W)
+
+end
+end IntervalSums.TurnRead.Physical.Build.Closed.LegalPackets

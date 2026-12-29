@@ -1,0 +1,69 @@
+import IntervalSums.GramPayoffOwn
+
+/-!
+# Empirical and population scores at a packet
+-/
+namespace IntervalSums.TurnRead.Physical.Build.Closed.LegalPackets
+open Classical Signed Signed.Gram Decorated Flow Flow.System Upper Upper.NamedKey Upper.NamedKey.GridFit
+  Upper.NamedKey.PatternRoles Upper.NamedKey.ExpandedPositions
+noncomputable section
+
+set_option synthInstance.maxSize 65536
+set_option maxRecDepth 8192
+set_option maxHeartbeats 1300000
+
+variable {n m k M : ℕ} {S A I Z W : Type} [Fintype I] {P : Instance n A S I Z}
+    {ε : ℝ} {V : Scale.Reduction n (Scale.scales P) ε}
+    [DecidableEq (Choice P V k)] {μ : I → ℝ} {hμ : ∀ i, 0 ≤ μ i}
+    {weighted : EndpointMode} {hn : 0 < n} [Fintype Z] {weight : Z → ℝ} {α : I → ℝ}
+    {hk : m + Full.cap m ≤ k}
+
+local notation "fullTuple" => PacketTuple (k := k) (m := m) (M := M) P V μ hμ weighted hn α W
+
+local notation "scoreAt" => bandScore (k := k) (m := m) (M := M) P V μ hμ weighted hn weight α
+local notation "gapAt" => bandGap (k := k) (m := m) (M := M) P V μ hμ weighted hn weight α (D := W)
+local notation "copyGapAt" => copyAt (k := k) (m := m) (M := M) P V μ hμ weighted hn weight α (D := W)
+local notation "keepAt" => packetKeep (k := k) (m := m) (M := M) P V μ hμ weighted hn α (D := W)
+local notation "look" => fun t : fullTuple => Prod.snd (Prod.snd (Prod.snd (Prod.snd t)))
+
+variable (weight)
+variable (C : Curves (k := k) (m := m) (M := M) P V μ hμ weighted hn α (D := W))
+    (pay : Payments (k := k) (m := m) (M := M) P V μ hμ weighted hn α (D := W))
+    (x : Flow.Tree (PacketTuple (k := k) (m := m) (M := M) P V μ hμ weighted hn α W))
+    (r : x.top.2.2.2.2.Roles)
+
+set_option quotPrecheck false
+local notation "pkt" => look x.top
+local notation "addr" => (pkt).location
+local notation "funAt" => scoreAt addr r (C addr r x)
+local notation "slotsAt" => pay addr (x.top.2.2.1,x.top.2.2.2.1) r x.branches
+local notation "topOn" => (src (pkt).tuple).2 ≠ none
+local notation "goOn" => 0 < level P V (pkt).tuple ∧ (pkt).More r
+set_option quotPrecheck true
+
+theorem band_value :
+    gapAt addr r (C addr r) x =
+      if topOn then
+        (if r.val.1.val = 0 then
+          (pkt).sourcePay weight r funAt - (pkt).population weight r funAt else 0) +
+        (if goOn then (pkt).keptPay weight r funAt - (pkt).sourcePay weight r funAt else 0)
+      else 0 := by
+  have he := PacketTuple.own_mean x.top r weight funAt
+  have hl := PacketTuple.own_list x.top r
+  unfold bandGap Lengths.initialGap Lengths.shortenGap
+  simp only [mul_sub]
+  rw [← he]
+  simp only [hl,Function.comp_apply]
+  unfold Packet.keptPay Packet.population
+  simp only [Packet.location,Packet.order,Packet.resolution,Equiv.symm_apply_apply]
+
+theorem copy_value :
+    copyGapAt pay (keepAt x.top) r x.branches x.top =
+      if topOn ∧ goOn then
+        (pkt).sidePay weight r slotsAt - (pkt).selectedPay weight r slotsAt else 0 := by
+  unfold copyAt copyGap
+  simp only [packetKeep,mul_sub]
+  rw [PacketTuple.own_selector x.top r]
+  rfl
+end
+end IntervalSums.TurnRead.Physical.Build.Closed.LegalPackets
