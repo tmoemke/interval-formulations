@@ -2,7 +2,7 @@
 
 **Tobias Mömke · University of Augsburg** · [ORCID](https://orcid.org/0000-0002-2509-6972)
 
-This branch compares the size bound in Theorem 1 and the lower bound in Theorem 3 of Tobias Mömke’s companion manuscript *A Framework for Interval Sums: Dynamic Programming, Linear Formulations, and Tight Bounds*. All 749 project modules used by these proofs are included here. The [complete development](https://github.com/tmoemke/interval-formulations/tree/3c2d845adedc0b0ba33d5af5852bb3156c9b7742) also covers adaptive cuts, capacity constraints and four-tape running times.
+This branch compares the size bound in Theorem 1 and the lower bound in Theorem 3 of Tobias Mömke’s companion manuscript *A Framework for Interval Sums: Dynamic Programming, Linear Formulations, and Tight Bounds*. All 749 project modules used by these proofs are included here. The [complete development](https://github.com/tmoemke/interval-formulations/tree/90c4ee00f20e32dd441c55e84531e22756470eba) also covers adaptive cuts, capacity constraints and four-tape running times.
 
 ## What the two statements say
 
@@ -32,4 +32,4 @@ lake build Challenge Solution
 
 Under the author’s direction, OpenAI ChatGPT and Codex helped develop the arguments, write the proofs and check the correspondence between the manuscript and the formal statements. The metadata records the review as agent-assisted.
 
-The proof sources and scripts use the [Apache License 2.0](LICENSE). This guide is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+This project is licensed under the [Apache License 2.0](LICENSE).

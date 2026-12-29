@@ -33,7 +33,6 @@ sources:
   - title: "A Framework for Interval Sums: Dynamic Programming, Linear Formulations, and Tight Bounds"
     authors: ["Tobias Mömke"]
     type: paper
-    license: CC-BY-4.0
     relationship: formalizes
     author_endorsement: participated
     location: "Companion manuscript, Section 2.1, Theorems 1 (size bound) and 3"
@@ -42,7 +41,7 @@ sources:
       The two results concern the number of inequalities in a formulation.
       The rational construction and its running time lie outside this comparison.
 related_formalizations:
-  - id: "https://github.com/tmoemke/interval-formulations/tree/3c2d845adedc0b0ba33d5af5852bb3156c9b7742"
+  - id: "https://github.com/tmoemke/interval-formulations/tree/90c4ee00f20e32dd441c55e84531e22756470eba"
     relationship: adapts
     note: >-
       The main release contains the full Lean 4.28 development.
