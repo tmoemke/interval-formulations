@@ -1,0 +1,13 @@
+/.lake/
+*.olean*
+*.ilean
+*.trace
+*.ir
+
+# Keep manuscript files and submission archives separate.
+/paper/
+/publication/
+*.pdf
+*.tex
+*.zip
+*.bundle

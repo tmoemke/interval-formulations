@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Upper and Lower Bounds for Approximate Linear Formulations of Interval Sums"
+  authors: ["Tobias Mömke"]
+  responsible_maintainers: ["Tobias Mömke"]
+  license: Apache-2.0
+  description: >-
+    Suppose each interval earns a reward that depends on the number of
+    selected positions it contains. Given the probability of selecting
+    each position, which vectors of expected rewards can a common
+    distribution realize? We give one linear formulation that approximates
+    this set for every choice of the marginals. The approximation works
+    in both directions and preserves the marginals exactly.
+    More generally a path in a layered graph gives nonnegative contributions.
+    Each query specifies an interval and a positive scale. At each requested
+    cut we divide the two partial sums by the scale, clip them to the unit
+    interval and apply a function that is 1-Lipschitz in the maximum norm.
+    We take the largest absolute error within each query, then the weighted
+    p-norm across queries, for any p from one to infinity.
+    For error ε, write Q = 1/ε and b(s) = min{p, log₂(1 + n/s)}, where n
+    is the word length. Apart from a polynomial factor in the combinatorial
+    input size, at most 2^{O(Q log₂(2 + min{b(Q), Q}))} inequalities suffice.
+    Conversely, for sufficiently large t = min{n, Q}, some families of
+    at most n equally weighted intervals on unrestricted binary words
+    require 2^{Ω(t log₂(2 + b(t)))} inequalities. The left endpoints
+    are distinct and each reward is just a clipped count with a positive
+    integer scale. All constants are independent of p and ε.
+classification:
+  arxiv: [cs.DS, math.CO]
+  msc2020: [90C27, 90C05, 03B35]
+sources:
+  - title: "A Framework for Interval Sums: Dynamic Programming, Linear Formulations, and Tight Bounds"
+    authors: ["Tobias Mömke"]
+    type: paper
+    license: CC-BY-4.0
+    relationship: formalizes
+    author_endorsement: participated
+    location: "Companion manuscript, Section 2.1, Theorems 1 (size bound) and 3"
+    note: >-
+      The companion manuscript is distributed separately.
+      The two results concern the number of inequalities in a formulation.
+      The rational construction and its running time lie outside this comparison.
+related_formalizations:
+  - id: "https://github.com/tmoemke/interval-formulations/tree/3c2d845adedc0b0ba33d5af5852bb3156c9b7742"
+    relationship: adapts
+    note: >-
+      The main release contains the full Lean 4.28 development.
+      This branch ports the proof dependencies of the two formulation
+      bounds to Lean 4.37 and states both results independently.
+      All project proofs for both statements are included in this repository.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4 and Mathlib
+      prompting_notes: >-
+        Under the author's research direction, AI assistance included developing
+        the arguments, formalizing the proofs, preparing the standalone
+        statements and checking the correspondence with the manuscript.
+review:
+  status: agent-reviewed
+  notes: >-
+    The two formal statements were checked against the definitions and
+    theorem statements in the manuscript. This records an AI-assisted
+    internal review. No independent review is claimed.
+status:
+  scope: >-
+    This comparison covers Theorem 1 (size) and Theorem 3.
+    It excludes the adaptive cuts, capacity results, algorithms and
+    running times proved in the full development. The upper bound counts one inequality
+    per nonnegative auxiliary variable, with affine equations free. The lower
+    bound permits affine projections and counts only slack inequalities.
+    The two deliberate theorem placeholders in Challenge.lean are excluded
+    from the proof counts. Solution.lean imports only the proof development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: IntervalSums.Palomar.upper
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: IntervalSums.Palomar.lower
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+fidelity:
+  divergences: >-
+    The upper theorem allows 0 < ε ≤ 1 and any Q ≥ 1/ε. The manuscript
+    uses ε ≤ 1/2 and Q = 1/ε. The Lean parameter N bounds the word length
+    and the numbers of states, letters, queries and addresses separately.
+    The manuscript's sum of table sizes also bounds these quantities after
+    tagging the letters by position. A transition predicate represents the
+    layered graph. Without accepting paths the joint hull is empty.
+    An empty family of addresses contributes zero error.
+    The lower theorem requires distinct left endpoints, a stronger
+    restriction than distinct intervals.
