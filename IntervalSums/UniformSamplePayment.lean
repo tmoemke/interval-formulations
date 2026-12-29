@@ -1,7 +1,17 @@
-import IntervalSums.PacketScoreBound
-import IntervalSums.UniformSampleTree
-import IntervalSums.UniformSampleFee
-import IntervalSums.PacketChargeSplit
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketScoreBound
+public import IntervalSums.UniformSampleTree
+public import IntervalSums.UniformSampleFee
+public import IntervalSums.PacketChargeSplit
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Sampled coded score against the true physical raw value

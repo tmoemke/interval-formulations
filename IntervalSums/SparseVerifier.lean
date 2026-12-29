@@ -1,7 +1,17 @@
-import IntervalSums.StableSearch
-import IntervalSums.CrossBudget
-import IntervalSums.StableSlots
-import IntervalSums.VerifiedEstimate
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.StableSearch
+public import IntervalSums.CrossBudget
+public import IntervalSums.StableSlots
+public import IntervalSums.VerifiedEstimate
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Verifying a full transcript against smaller probe budgets

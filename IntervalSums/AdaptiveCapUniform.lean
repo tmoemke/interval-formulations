@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveCapTapes
+module
+
+public import IntervalSums.AdaptiveCapTapes
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # A single machine for every grammar, coefficient vector and capacity
 

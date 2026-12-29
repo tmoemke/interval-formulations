@@ -1,6 +1,16 @@
-import IntervalSums.PacketPayments
-import IntervalSums.PacketVerifierTree
-import IntervalSums.PacketLabelsSubtree
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketPayments
+public import IntervalSums.PacketVerifierTree
+public import IntervalSums.PacketLabelsSubtree
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Cancellation of child payments on the whole tree

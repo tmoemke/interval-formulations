@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleFamily
-import IntervalSums.GramTestOps
+module
+
+public import IntervalSums.MachineSingleFamily
+public import IntervalSums.GramTestOps
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Constant and additive coordinates

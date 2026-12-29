@@ -1,8 +1,18 @@
-import IntervalSums.GramReaderCostFrame
-import IntervalSums.GramPriceSize
-import IntervalSums.GramParameters
-import IntervalSums.GramReadyProbe
-import IntervalSums.RationalBudget
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramReaderCostFrame
+public import IntervalSums.GramPriceSize
+public import IntervalSums.GramParameters
+public import IntervalSums.GramReadyProbe
+public import IntervalSums.RationalBudget
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Operand sizes for the reader loops

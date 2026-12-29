@@ -1,5 +1,15 @@
-import IntervalSums.UniformRankError
-import IntervalSums.UniformSampleFee
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformRankError
+public import IntervalSums.UniformSampleFee
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # From physical raw scores to the word on the sampled tree

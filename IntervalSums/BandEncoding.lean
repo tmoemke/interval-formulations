@@ -1,7 +1,17 @@
-import IntervalSums.BandOffsets
-import IntervalSums.BandIndices
-import IntervalSums.BandPaths
-import IntervalSums.PruneAgain
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.BandOffsets
+public import IntervalSums.BandIndices
+public import IntervalSums.BandPaths
+public import IntervalSums.PruneAgain
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Encoding a partial descriptor without a completion

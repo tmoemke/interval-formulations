@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineVectorGroups
+module
+
+public import IntervalSums.MachineVectorGroups
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Listing all last-event records

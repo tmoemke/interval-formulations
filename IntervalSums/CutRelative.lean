@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.CutCounterLower
+module
+
+public import IntervalSums.CutCounterLower
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Relative estimates of uncapped counts at one cut

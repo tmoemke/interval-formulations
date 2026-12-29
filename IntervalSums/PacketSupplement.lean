@@ -1,6 +1,16 @@
-import IntervalSums.PacketSignedMean
-import IntervalSums.PacketSignedSiteRecords
-import IntervalSums.PacketSignedEstimate
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketSignedMean
+public import IntervalSums.PacketSignedSiteRecords
+public import IntervalSums.PacketSignedEstimate
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Supplemental columns fixed independently of the objective

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveCapPivotEnum
-import IntervalSums.MixedCodes
+module
+
+public import IntervalSums.AdaptiveCapPivotEnum
+public import IntervalSums.MixedCodes
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Enumerating legal pivots from an ordinary request tape -/
 namespace IntervalSums.MixedPivot.Case

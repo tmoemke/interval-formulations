@@ -1,5 +1,15 @@
-import IntervalSums.AnchorCells
-import IntervalSums.ComparisonSearch
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.AnchorCells
+public import IntervalSums.ComparisonSearch
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Weighted endpoint tests on a physical cover

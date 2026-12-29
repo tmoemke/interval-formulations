@@ -1,6 +1,16 @@
-import IntervalSums.PacketRankValue
-import IntervalSums.GramGeoPacketExactSelection
-import IntervalSums.GramGeoPacketVerifierPayoff
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketRankValue
+public import IntervalSums.GramGeoPacketExactSelection
+public import IntervalSums.GramGeoPacketVerifierPayoff
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Selection from the rank vector alone

@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineGramBind
-import IntervalSums.MachineLPMainPT
-import IntervalSums.MachineYieldFinal
+module
+
+public import IntervalSums.MachineGramBind
+public import IntervalSums.MachineLPMainPT
+public import IntervalSums.MachineYieldFinal
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Generating every scalar reader from the rational input -/
 namespace IntervalSums.Machine.GramLP

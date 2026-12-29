@@ -1,6 +1,16 @@
-import IntervalSums.Decorated
-import IntervalSums.TestTransport
-import IntervalSums.TerminalLabels
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Decorated
+public import IntervalSums.TestTransport
+public import IntervalSums.TerminalLabels
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Transport of a fixed address down the target block

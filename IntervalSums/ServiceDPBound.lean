@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.ServiceDPInput
-import IntervalSums.ServiceDPMarks
-import IntervalSums.MixedOriginal
+module
+
+public import IntervalSums.ServiceDPInput
+public import IntervalSums.ServiceDPMarks
+public import IntervalSums.MixedOriginal
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Size of every subtree, including unreachable ones

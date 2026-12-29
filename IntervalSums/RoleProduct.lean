@@ -1,4 +1,14 @@
-import IntervalSums.SamplingCopy
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.SamplingCopy
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Independent choices for roles with different sample spaces
@@ -24,7 +34,7 @@ theorem together_prod (f : ∀ i, X i → ℝ) :
     (g := fun i => f i ((w i).draw (z i)))).symm).trans (Fintype.prod_sum g).symm
 
 theorem together_normal (h : ∀ i, (w i).Normal) : (together w).Normal := by
-  simpa only [prod_const_one, Law.avg_const _ (h _)] using together_prod w (fun _ _ => 1)
+  simpa only [Law.Normal, prod_const_one, Law.avg_const _ (h _)] using together_prod w (fun _ _ => 1)
 
 theorem eq_together [∀ i, Fintype (X i)] (L : Law (∀ i, X i))
     (h : ∀ f : ∀ i, X i → ℝ, L.avg (fun z => ∏ i, f i (z i)) = ∏ i, (w i).avg (f i))

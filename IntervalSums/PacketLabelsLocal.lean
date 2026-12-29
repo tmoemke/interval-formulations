@@ -1,6 +1,16 @@
-import IntervalSums.PacketLabelsSubtree
-import IntervalSums.PacketLabelsBand
-import IntervalSums.PacketWitness
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketLabelsSubtree
+public import IntervalSums.PacketLabelsBand
+public import IntervalSums.PacketWitness
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The local continuation used by the installed packet experiment

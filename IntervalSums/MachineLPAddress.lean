@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPPlace
-import IntervalSums.MachineLPRole
-import IntervalSums.MachineGramCoords
+module
+
+public import IntervalSums.MachineLPPlace
+public import IntervalSums.MachineLPRole
+public import IntervalSums.MachineGramCoords
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # At a physical address, pass a row of coordinates to a separated query -/
 namespace IntervalSums.Machine.Gate

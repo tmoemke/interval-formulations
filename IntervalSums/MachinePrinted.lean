@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.CorollaryRates
-import IntervalSums.GramConstruction
-import IntervalSums.MachineMatrix
+module
+
+public import IntervalSums.CorollaryRates
+public import IntervalSums.GramConstruction
+public import IntervalSums.MachineMatrix
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Access to the rational formulation at the capped rate

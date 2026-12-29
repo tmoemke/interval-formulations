@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineYieldBuckets
-import IntervalSums.MachinePhysicalRoom
-import IntervalSums.MachineLPSlot
+module
+
+public import IntervalSums.MachineYieldBuckets
+public import IntervalSums.MachinePhysicalRoom
+public import IntervalSums.MachineLPSlot
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Bounds for the maximum resolution at each distance -/
 namespace IntervalSums.Machine.Yield

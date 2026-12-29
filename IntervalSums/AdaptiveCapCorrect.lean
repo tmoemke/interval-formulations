@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveCapGrammar
+module
+
+public import IntervalSums.AdaptiveCapGrammar
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Capacity tests are sound and keep all derivations with slack
 
@@ -96,7 +105,6 @@ private theorem keep_forest {ps ts ws} (h : Derives G ps ts ws) (σ : S → Stor
         intro z h1 h2
         have := ok z h1 h2
         rw [load_cons,load_append] at this
-        dsimp only
         omega)
     obtain ⟨rs,dr,er⟩ := ih' σ f (fun s h => r s (List.mem_cons_of_mem _ h)) (by
       intro z h1 h2

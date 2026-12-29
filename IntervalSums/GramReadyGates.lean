@@ -1,5 +1,15 @@
-import IntervalSums.GramConjunction
-import IntervalSums.UniformKey
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramConjunction
+public import IntervalSums.UniformKey
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Assembling a header gate from its individual positions

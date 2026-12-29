@@ -1,6 +1,16 @@
-import IntervalSums.GramEnumerateOrderKey
-import IntervalSums.GramEnumerateFrame
-import IntervalSums.GramEnumerateCoverage
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramEnumerateOrderKey
+public import IntervalSums.GramEnumerateFrame
+public import IntervalSums.GramEnumerateCoverage
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Ordered runtime lists for the exact slot alphabets
@@ -39,6 +49,10 @@ variable (p : SlotPlan n M j) (B : Allocation (m-j.val/2))
 instance flat : Flat (p.Entry B) := by
   change Flat (Option (Slice.Row (m-j.val/2) (D M j.val) p.d p.f p.cell.real
     B.selected B.excess (U M j.val)))
+  -- Only the retained pivot indices enter the key. Unfold the descriptor
+  -- so the real cell data appear solely in its proof predicate.
+  letI (K : Key (m-j.val/2)) := Slice.Rational.keptFintype (Comparison.Pivot.Band.perfect (m-j.val/2)) K
+  unfold Slice.Row Comparison.Pivot.Band.Cells.Naming.Data Comparison.Pivot.Band.Cells.Descriptor
   infer_instance
 
 def candidates : List (p.Entry B) :=

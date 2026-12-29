@@ -1,7 +1,17 @@
-import IntervalSums.FlowSymmetrization
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Analysis.Convex.Jensen
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.FlowSymmetrization
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Analysis.Convex.Jensen
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The absolute finite-class Rademacher bound
@@ -50,7 +60,7 @@ theorem exp_dotSign_le {x : I → ℝ} {A : ℝ} (hx : ∀ i, |x i| ≤ A) (t : 
     (Law.uniform (I → Bool)).avg (fun σ => exp (t * dotSign x σ)) ≤
       exp (Fintype.card I * ((t*A)^2 / 2)) := by
   rw [exp_dotSign, Real.exp_nat_mul, ← card_univ, ← prod_const]
-  refine prod_le_prod (fun i _ => (cosh_pos _).le) fun i _ =>
+  refine prod_le_prod₀ (fun i _ => (cosh_pos _).le) fun i _ =>
     (cosh_le_exp_half_sq _).trans (exp_le_exp.mpr ?_)
   rw [mul_pow, mul_pow]
   exact div_le_div_of_nonneg_right

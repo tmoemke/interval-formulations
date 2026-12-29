@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSinglePhysical
+module
+
+public import IntervalSums.MachineSinglePhysical
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Dependent tables over a bit or pair of bits -/
 namespace IntervalSums.Machine.Single

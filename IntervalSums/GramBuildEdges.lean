@@ -1,6 +1,16 @@
-import IntervalSums.GramInputReadersEdges
-import IntervalSums.GridWatch
-import IntervalSums.CertifiedRouting
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramInputReadersEdges
+public import IntervalSums.GridWatch
+public import IntervalSums.CertifiedRouting
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Placement, verification and matching physical data on legal trees

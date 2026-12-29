@@ -1,6 +1,16 @@
-import IntervalSums.Model
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.Data.Fintype.Pi
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Model
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Data.Fintype.Pi
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Linear formulations over finite sets of witnesses

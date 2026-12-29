@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineRatPT
-import IntervalSums.MachineTabulatePT
-import IntervalSums.MachineDotWidth
+module
+
+public import IntervalSums.MachineRatPT
+public import IntervalSums.MachineTabulatePT
+public import IntervalSums.MachineDotWidth
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Sums of variable-length tables of signed rationals

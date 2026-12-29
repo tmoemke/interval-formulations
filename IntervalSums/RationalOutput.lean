@@ -1,6 +1,16 @@
-import IntervalSums.RationalPlan
-import IntervalSums.RationalJudge
-import IntervalSums.RationalPrice
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.RationalPlan
+public import IntervalSums.RationalJudge
+public import IntervalSums.RationalPrice
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Rational objective and solver

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScaleCoord
-import IntervalSums.MachineLookupPT
+module
+
+public import IntervalSums.MachineScaleCoord
+public import IntervalSums.MachineLookupPT
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Preparing the records used for scalar prices

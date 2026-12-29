@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MixedData
-import IntervalSums.AdaptiveCapCommon
-import IntervalSums.MachineVectorNamedTapes
-import IntervalSums.AdaptiveTrimPT
+module
+
+public import IntervalSums.MixedData
+public import IntervalSums.AdaptiveCapCommon
+public import IntervalSums.MachineVectorNamedTapes
+public import IntervalSums.AdaptiveTrimPT
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The rational data for both directions of incidence
 Only one coordinate is needed. Its exact prefix bound at position j is j.

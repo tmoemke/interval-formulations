@@ -1,6 +1,16 @@
-import Mathlib.Logic.Equiv.Fin.Basic
-import IntervalSums.PatternRolesWatchRoute
-import IntervalSums.RankArms
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import IntervalSums.PatternRolesWatchRoute
+public import IntervalSums.RankArms
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Four slots per distance and step on the paths to a meeting

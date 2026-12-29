@@ -1,5 +1,15 @@
-import IntervalSums.GramMarginalFrames
-import IntervalSums.UniformBinRecord
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramMarginalFrames
+public import IntervalSums.UniformBinRecord
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Recovering counts by summing over the header

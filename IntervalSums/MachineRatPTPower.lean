@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineRatPTSum
-import IntervalSums.MachineRatPTTicks
+module
+
+public import IntervalSums.MachineRatPTSum
+public import IntervalSums.MachineRatPTTicks
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Powers, scalar multiples and clipping

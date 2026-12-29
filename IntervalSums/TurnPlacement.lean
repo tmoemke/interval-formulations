@@ -1,6 +1,16 @@
-import IntervalSums.GridEdge
-import IntervalSums.CanonicalCuts
-import IntervalSums.CanonicalOccurrence
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GridEdge
+public import IntervalSums.CanonicalCuts
+public import IntervalSums.CanonicalOccurrence
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The placement on the actual shifted turn grammar

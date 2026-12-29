@@ -1,7 +1,17 @@
-import IntervalSums.GramRationalProbe
-import IntervalSums.GramRationalRawBits
-import IntervalSums.GramAllowance
-import IntervalSums.RationalSize
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalProbe
+public import IntervalSums.GramRationalRawBits
+public import IntervalSums.GramAllowance
+public import IntervalSums.RationalSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Visits in a physical reader

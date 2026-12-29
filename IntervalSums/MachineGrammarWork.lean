@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineFormulation
-import IntervalSums.GramEmit
+module
+
+public import IntervalSums.MachineFormulation
+public import IntervalSums.GramEmit
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The interval printer from its expanded tensor transitions

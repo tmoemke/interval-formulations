@@ -1,6 +1,16 @@
-import IntervalSums.GramRawReader
-import IntervalSums.GramSite
-import IntervalSums.PacketSignedSiteRecords
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRawReader
+public import IntervalSums.GramSite
+public import IntervalSums.PacketSignedSiteRecords
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reading a signed site record

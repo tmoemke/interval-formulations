@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.CutStreams
-import Mathlib.Algebra.BigOperators.Intervals
+module
+
+public import IntervalSums.CutStreams
+public import Mathlib.Algebra.BigOperators.Intervals
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Corollary 8. Local tests and changes of decision

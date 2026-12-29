@@ -1,6 +1,16 @@
-import IntervalSums.GramEnumerateFrameList
-import IntervalSums.GramLayerSize
-import IntervalSums.GramEnumerateRawCost
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramEnumerateFrameList
+public import IntervalSums.GramLayerSize
+public import IntervalSums.GramEnumerateRawCost
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Prefilter proposal counts across padded layers
@@ -34,7 +44,7 @@ theorem slot_le (p : LayerPlan n m M) (i : Source m) :
 theorem candidates_le (p : LayerPlan n m M) : p.candidates.length ≤ proposals m M := by
   letI : ∀ i, Fintype ((p i).Entry (budget i)) := fun i => (p i).alphabet _
   rw [length,Column,Nat.card_pi]
-  exact prod_le_prod (fun _ _ => Nat.zero_le _) (fun i _ => slot_le p i)
+  exact prod_le_prod₀ (fun _ _ => Nat.zero_le _) (fun i _ => slot_le p i)
 
 theorem proposals_bound (m M : ℕ) :
     proposals m M ≤ 2^(1000*2^m + 3* ∑ i : Source m, envelopeAt M i) := by
@@ -43,7 +53,7 @@ theorem proposals_bound (m M : ℕ) :
     change 2^(3*envelopeAt M i)+1 ≤ _
     rw [pow_add,pow_one,two_mul]
     exact Nat.add_le_add_left Nat.one_le_two_pow _
-  refine (prod_le_prod (s:=univ) (fun _ _ => Nat.zero_le _) (fun i _ => hc i)).trans ?_
+  refine (prod_le_prod₀ (s:=univ) (fun _ _ => Nat.zero_le _) (fun i _ => hc i)).trans ?_
   rw [prod_pow_eq_pow_sum,sum_add_distrib,sum_const,card_univ,smul_eq_mul,mul_one,← mul_sum]
   exact Nat.pow_le_pow_right (by decide) (Nat.add_le_add_right (source_count m) _)
 
@@ -95,7 +105,7 @@ theorem candidates_le (p : FramePlan n m M e) :
   letI : ∀ b, ∀ s, Fintype (p s b).Column := fun b s => (p s b).alphabet
   rw [length,Column,Nat.card_pi,proposals]
   conv_rhs => rw [← Fintype.card_fin e,← card_univ (α := Fin e),← prod_const]
-  apply prod_le_prod (fun _ _ => Nat.zero_le _)
+  apply prod_le_prod₀ (fun _ _ => Nat.zero_le _)
   intro b _
   rw [Nat.card_sigma]
   refine (sum_le_card_nsmul _ _ _ (fun s _ =>

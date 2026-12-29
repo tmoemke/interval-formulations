@@ -1,9 +1,19 @@
-import IntervalSums.GramBuildExperiment
-import IntervalSums.GramGeoPacketTrueTest
-import IntervalSums.GramGeoPacketTrueTotals
-import IntervalSums.GramGeoPacketTruthfulRank
-import IntervalSums.GramGeoPacketRankValue
-import IntervalSums.GramGeoPacketTruthful
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramBuildExperiment
+public import IntervalSums.GramGeoPacketTrueTest
+public import IntervalSums.GramGeoPacketTrueTotals
+public import IntervalSums.GramGeoPacketTruthfulRank
+public import IntervalSums.GramGeoPacketRankValue
+public import IntervalSums.GramGeoPacketTruthful
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The exact objective identity on truthful input trees

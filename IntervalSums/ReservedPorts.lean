@@ -1,6 +1,16 @@
-import IntervalSums.StateOnce
-import IntervalSums.PatternRolesReserve
-import IntervalSums.CertifiedRouting
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.StateOnce
+public import IntervalSums.PatternRolesReserve
+public import IntervalSums.CertifiedRouting
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Fixed injections of all incoming lists into the reserved roles

@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MixedNames
+module
+
+public import IntervalSums.MixedNames
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Dispatch by the actual command bits of a first-open production -/
 namespace IntervalSums.MixedPivot.Case
@@ -51,7 +60,7 @@ theorem by_act (h : PT R x (fun i => (D i).input)) (a : PT R x (fun i => (D i).r
     choose u he using ex
     have v := (a.pull ix).eq (z := fun j => Frame.encode [true]
       (Frame.encode [(u j).isRight] ((D (ix j)).raw (.inr (u j)) |>.drop 6)))
-      (by intro j; rw [he]; dsimp only; rcases u j with ⟨p,k,y⟩|p <;> rfl)
+      (by intro j; rw [he]; rcases u j with ⟨p,k,y⟩|p <;> rfl)
     apply v.right.left.split
     · let J := {j : I // (u j).isRight = false}
       let iy := fun j : J => ix j.val

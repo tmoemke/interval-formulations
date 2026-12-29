@@ -1,5 +1,15 @@
-import IntervalSums.AnchorCells
-import Mathlib.Data.Nat.Log
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.AnchorCells
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Quantile bins for the refined local positions

@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineWordsCount
-import IntervalSums.MachineRatPTSum
-import IntervalSums.CutTables
+module
+
+public import IntervalSums.MachineWordsCount
+public import IntervalSums.MachineRatPTSum
+public import IntervalSums.CutTables
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Computing cumulative masses and cut values

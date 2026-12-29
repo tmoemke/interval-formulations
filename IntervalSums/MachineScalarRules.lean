@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScalarEdges
-import IntervalSums.MachineOrdReady
-import IntervalSums.MachineScalarRawTime
+module
+
+public import IntervalSums.MachineScalarEdges
+public import IntervalSums.MachineOrdReady
+public import IntervalSums.MachineScalarRawTime
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # From a raw instance to the complete priced grammar

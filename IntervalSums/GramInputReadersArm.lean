@@ -1,5 +1,15 @@
-import IntervalSums.GramInputReadersArmBase
-import IntervalSums.GramSiteBits
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramInputReadersArmBase
+public import IntervalSums.GramSiteBits
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Bit weights for the upward-arm tests

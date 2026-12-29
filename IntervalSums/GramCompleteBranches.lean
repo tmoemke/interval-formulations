@@ -1,12 +1,22 @@
-import IntervalSums.PacketAll
-import IntervalSums.GramMarginalKeys
-import IntervalSums.GramDelivered
-import IntervalSums.GramMarginalRegion
-import IntervalSums.GramForwardClosed
-import IntervalSums.GramBatchUniform
-import IntervalSums.GramInputReadersPrint
-import IntervalSums.GramReadyWork
-import IntervalSums.GramInterpretClosed
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketAll
+public import IntervalSums.GramMarginalKeys
+public import IntervalSums.GramDelivered
+public import IntervalSums.GramMarginalRegion
+public import IntervalSums.GramForwardClosed
+public import IntervalSums.GramBatchUniform
+public import IntervalSums.GramInputReadersPrint
+public import IntervalSums.GramReadyWork
+public import IntervalSums.GramInterpretClosed
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Guarantees for the actual output of each printer

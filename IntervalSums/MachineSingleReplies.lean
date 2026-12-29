@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSinglePanel
-import IntervalSums.MachineGramCheck
+module
+
+public import IntervalSums.MachineSinglePanel
+public import IntervalSums.MachineGramCheck
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Checking all recorded probes at a retained pivot -/
 namespace IntervalSums.Machine.Single.Names

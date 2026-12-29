@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleChart
-import IntervalSums.MachineYieldOrders
+module
+
+public import IntervalSums.MachineSingleChart
+public import IntervalSums.MachineYieldOrders
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Enumerating the local and compressed site columns -/
 namespace IntervalSums.Machine.GramLP

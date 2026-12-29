@@ -1,6 +1,16 @@
-import IntervalSums.PacketZero
-import IntervalSums.PacketTariffTree
-import IntervalSums.PacketLabelsExit
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketZero
+public import IntervalSums.PacketTariffTree
+public import IntervalSums.PacketLabelsExit
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Exact payment of the zero-source term at a stop

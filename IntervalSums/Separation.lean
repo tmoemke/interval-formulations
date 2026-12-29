@@ -1,7 +1,17 @@
-import IntervalSums.Reuse
-import Mathlib.Analysis.LocallyConvex.Separation
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Algebra.Group.Pointwise
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Reuse
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Algebra.Group.Pointwise
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Separation for the mixed error ball
@@ -155,7 +165,7 @@ theorem support_greatest (hP : IsCompact P) (hP' : P.Nonempty)
     (c : E →L[ℝ] ℝ) (w : D → ℝ) :
     IsGreatest (objective c w '' P) (support P c w) := by
   have hc : Continuous (objective c w) := by
-    exact (c.continuous.comp continuous_fst).add (continuous_finset_sum univ fun d _ =>
+    exact (c.continuous.comp continuous_fst).add (continuous_finsetSum univ fun d _ =>
       continuous_const.mul ((continuous_apply d).comp continuous_snd))
   obtain ⟨x,hx,hmax⟩ := hP.exists_isMaxOn hP' hc.continuousOn
   have H : IsGreatest (objective c w '' P) (objective c w x) := by

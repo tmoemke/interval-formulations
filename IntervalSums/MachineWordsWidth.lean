@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineWordsLists
-import IntervalSums.CutSize
+module
+
+public import IntervalSums.MachineWordsLists
+public import IntervalSums.CutSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Width of the counter-list index in binary logarithms

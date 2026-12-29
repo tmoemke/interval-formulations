@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPPlan
-import IntervalSums.MachineLPNodes
-import IntervalSums.MachineLPRules
-import IntervalSums.MachineGramBudget
+module
+
+public import IntervalSums.MachineLPPlan
+public import IntervalSums.MachineLPNodes
+public import IntervalSums.MachineLPRules
+public import IntervalSums.MachineGramBudget
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Compiling the exact turn grammar from the input tape

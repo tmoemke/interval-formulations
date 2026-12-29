@@ -1,5 +1,15 @@
-import IntervalSums.Route
-import IntervalSums.Blocks
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Route
+public import IntervalSums.Blocks
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Verifying a group from the meeting

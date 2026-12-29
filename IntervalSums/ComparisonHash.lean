@@ -1,8 +1,18 @@
-import IntervalSums.ComparisonBits
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.NumberTheory.Bertrand
-import Mathlib.Data.Fintype.BigOperators
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.ComparisonBits
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.NumberTheory.Bertrand
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Short randomized tests for equality of prefixes
@@ -49,7 +59,7 @@ noncomputable def poly (p : ℕ) (y : Number d) (e : ℕ) : (ZMod p)[X] :=
 
 theorem poly_eval (y : Number d) (e : ℕ) (z : ZMod p) :
     (poly p y e).eval z = value y e z := by
-  rw [poly,eval_finset_sum]
+  rw [poly,eval_finsetSum]
   refine sum_congr rfl fun i _ => ?_
   split <;> simp
 
@@ -57,7 +67,7 @@ variable [Fact p.Prime]
 
 theorem poly_coeff (y : Number d) {e i : ℕ} (hi : i < e) :
     (poly p y e).coeff i = if bit y i then 1 else 0 := by
-  rw [poly,finset_sum_coeff,sum_eq_single_of_mem i (mem_range.mpr hi)]
+  rw [poly,finsetSum_coeff,sum_eq_single_of_mem i (mem_range.mpr hi)]
   · split <;> simp
   intro j _ hj
   split <;> simp [coeff_X_pow,Ne.symm hj]
@@ -79,7 +89,6 @@ theorem roots_le (y a : Number d) {e : ℕ} (hd : e ≤ d) (he : lcp y a < e) :
     refine ⟨hd,(head_eq y a hd).mpr ?_⟩
     intro i hi
     have hc := congrArg (fun f : (ZMod p)[X] => f.coeff i) (sub_eq_zero.mp h)
-    dsimp only at hc
     rw [poly_coeff y hi,poly_coeff a hi] at hc
     cases hy : bit y i <;> cases ha : bit a i <;> simp_all only [ite_true, Bool.false_eq_true,
       ite_false,one_ne_zero,zero_ne_one]
@@ -100,7 +109,6 @@ private theorem residue_ordered {x y : ZMod p} (h : residue x = residue y) (hy :
   have he : x.val = y.val + 1024*k := by unfold k; omega
   refine ⟨⟨k,by unfold k; omega⟩,?_⟩
   have he' := congrArg (fun i : ℕ => (i : ZMod p)) he
-  dsimp only at he'
   push_cast at he'
   rw [ZMod.natCast_zmod_val,ZMod.natCast_zmod_val] at he'
   exact sub_eq_iff_eq_add'.mpr he'

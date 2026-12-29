@@ -1,6 +1,16 @@
-import IntervalSums.UniformScalarBound
-import IntervalSums.UniformSelectCost
-import IntervalSums.UniformRisk
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformScalarBound
+public import IntervalSums.UniformSelectCost
+public import IntervalSums.UniformRisk
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The cost of comparing the two proxy values for fixed ranks

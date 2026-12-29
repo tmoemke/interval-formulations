@@ -1,6 +1,16 @@
-import IntervalSums.PacketRawPair
-import IntervalSums.PacketRawLabels
-import IntervalSums.PacketVerifierPayoff
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketRawPair
+public import IntervalSums.PacketRawLabels
+public import IntervalSums.PacketVerifierPayoff
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # An absolute payoff before randomized comparisons

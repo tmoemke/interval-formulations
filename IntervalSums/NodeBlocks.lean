@@ -1,5 +1,15 @@
-import IntervalSums.NodeRoutes
-import IntervalSums.BlockCoordinates
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.NodeRoutes
+public import IntervalSums.BlockCoordinates
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Physical descriptions for all verification paths at a node

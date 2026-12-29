@@ -1,7 +1,17 @@
-import IntervalSums.GramReaderCostTable
-import IntervalSums.GramReaderCostInput
-import IntervalSums.GramWork
-import IntervalSums.RationalBudget
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramReaderCostTable
+public import IntervalSums.GramReaderCostInput
+public import IntervalSums.GramWork
+public import IntervalSums.RationalBudget
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Executing the Gram program with materialized readers

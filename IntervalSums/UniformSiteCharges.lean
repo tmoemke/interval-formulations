@@ -1,5 +1,15 @@
-import IntervalSums.UniformSite
-import IntervalSums.UniformSelectCost
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformSite
+public import IntervalSums.UniformSelectCost
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Viewing selection errors and policy mass as packet site fees

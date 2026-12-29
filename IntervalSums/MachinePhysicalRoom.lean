@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineGramAllocation
-import IntervalSums.MachineForestTrees
+module
+
+public import IntervalSums.MachineGramAllocation
+public import IntervalSums.MachineForestTrees
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Per-source search bounds including the auxiliary tree list -/
 namespace IntervalSums.Machine.Physical

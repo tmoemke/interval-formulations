@@ -1,6 +1,16 @@
-import IntervalSums.RationalReduction
-import IntervalSums.RationalFee
-import IntervalSums.EnumerateBound
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.RationalReduction
+public import IntervalSums.RationalFee
+public import IntervalSums.EnumerateBound
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Rational input to the dynamic program

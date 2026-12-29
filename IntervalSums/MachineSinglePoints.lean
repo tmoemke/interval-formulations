@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleSequences
-import IntervalSums.MachinePhysicalKey
-import IntervalSums.MachineBitRows
+module
+
+public import IntervalSums.MachineSingleSequences
+public import IntervalSums.MachinePhysicalKey
+public import IntervalSums.MachineBitRows
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Boundaries, leaf bits and the dyadic raw answer -/
 namespace IntervalSums.Machine.Single.Names

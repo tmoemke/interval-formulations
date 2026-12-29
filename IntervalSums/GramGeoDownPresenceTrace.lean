@@ -1,5 +1,15 @@
-import IntervalSums.DownPresenceTrace
-import IntervalSums.GramGeoDownPresenceEdge
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.DownPresenceTrace
+public import IntervalSums.GramGeoDownPresenceEdge
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Identical inherited traces in different child contexts

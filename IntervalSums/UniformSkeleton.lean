@@ -1,5 +1,15 @@
-import IntervalSums.UniformKey
-import IntervalSums.BlockRoutes
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformKey
+public import IntervalSums.BlockRoutes
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Endpoint codes leave the route and physical subdivision fixed
@@ -48,7 +58,7 @@ theorem mask_eq (h : skeleton W = skeleton W') : mask W = mask W' := by
   funext j
   have he := congrArg Option.isSome (same_entry W W' h
     (position j.1 (Route.source j.2)) (Route.source j.2).1)
-  simpa only [Option.isSome_map] using he
+  simpa only [Option.isSome_map] using! he
 
 variable {B : Type} (turn : B → Fin (2^L)) (u : ℕ) (b : B) (c : Fin 16 ↪ Fin e)
 

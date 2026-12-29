@@ -1,8 +1,18 @@
-import IntervalSums.FlowRenewal
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Perm
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.FlowRenewal
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Perm
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Symmetrization with dependent records

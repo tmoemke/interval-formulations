@@ -1,6 +1,16 @@
-import IntervalSums.GramDistances
-import IntervalSums.GramBlocks
-import IntervalSums.UniformCoverSeed
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramDistances
+public import IntervalSums.GramBlocks
+public import IntervalSums.UniformCoverSeed
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # An eight-state automaton for each physical site

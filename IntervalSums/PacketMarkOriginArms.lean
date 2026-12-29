@@ -1,5 +1,15 @@
-import IntervalSums.PacketExactEnabled
-import IntervalSums.PacketPolicyGate
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketExactEnabled
+public import IntervalSums.PacketPolicyGate
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Descending slots for an actual neighboring pair

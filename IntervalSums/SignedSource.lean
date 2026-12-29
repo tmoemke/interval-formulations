@@ -1,7 +1,17 @@
-import IntervalSums.SignedLabels
-import IntervalSums.PhysicalJoint
-import IntervalSums.JointSourceRaw
-import IntervalSums.FullSource
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.SignedLabels
+public import IntervalSums.PhysicalJoint
+public import IntervalSums.JointSourceRaw
+public import IntervalSums.FullSource
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Signed representations at a full physical source

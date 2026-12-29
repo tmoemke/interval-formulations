@@ -1,6 +1,16 @@
-import IntervalSums.ComparisonCode
-import IntervalSums.GramReadyProbe
-import IntervalSums.RationalSize
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.ComparisonCode
+public import IntervalSums.GramReadyProbe
+public import IntervalSums.RationalSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Prime selection and the inner loop of a prefix probe
@@ -85,7 +95,9 @@ theorem fuel_le {B : ℕ} (hB : 1024 ≤ B) (hW : Within B W 65) :
 theorem script_probe {r : ℕ} (x : Upper.Uniform.Script U r) (hu : 1 < U)
     (l : Fin (Nat.clog 2 (r+1))) (j : Slot (steps U)) (q : Probe (steps U)) (y : Reply)
     (h : (x l).val j = some (q,y)) : Comparison.index q ≤ 2*U := by
-  obtain ⟨w,_,hw⟩ := mem_image.mp (x l).property
+  have hx := (x l).property
+  simp only [requests, Finset.mem_image] at hx
+  obtain ⟨w,_,hw⟩ := hx
   rw [← hw] at h
   exact (enumeration hu).2 w j q y h
 

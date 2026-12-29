@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineDivCore
+module
+
+public import IntervalSums.MachineDivCore
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Division with canonical input and output
@@ -34,10 +43,10 @@ theorem read_body (first : Bool) (bits xs buf dst : Tape) :
     cases first
     · specialize ih (b :: buf) dst
       simpa only [kept, Bool.not_false, Bool.false_eq_true, ↓reduceIte,
-        List.append_assoc, List.singleton_append] using ih
+        List.append_assoc, List.singleton_append] using! ih
     · specialize ih buf (b :: dst)
       simpa only [kept, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
-        List.append_assoc, List.singleton_append] using ih
+        List.append_assoc, List.singleton_append] using! ih
 
 theorem read_field (first : Bool) (n : Nat) (xs dst : Tape) :
     machine.run (2 * digits n + 2) (header first, ⟨field n ++ xs, [], [], dst⟩) =

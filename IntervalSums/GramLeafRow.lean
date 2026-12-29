@@ -1,7 +1,17 @@
-import IntervalSums.GramLeafName
-import IntervalSums.GramLeafCounts
-import IntervalSums.IndexedRows
-import IntervalSums.PhysicalRows
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramLeafName
+public import IntervalSums.GramLeafCounts
+public import IntervalSums.IndexedRows
+public import IntervalSums.PhysicalRows
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Decomposition of a truthful physical row

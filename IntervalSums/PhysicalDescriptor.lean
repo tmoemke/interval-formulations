@@ -1,8 +1,18 @@
-import IntervalSums.PhysicalNames
-import IntervalSums.Located
-import IntervalSums.LocatedGrid
-import IntervalSums.AnchorWitness
-import IntervalSums.BandSize
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PhysicalNames
+public import IntervalSums.Located
+public import IntervalSums.LocatedGrid
+public import IntervalSums.AnchorWitness
+public import IntervalSums.BandSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # From a rank subdivision to the descriptor of its pivot tree

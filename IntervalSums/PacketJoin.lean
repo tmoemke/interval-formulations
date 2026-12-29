@@ -1,5 +1,15 @@
-import IntervalSums.PacketWitness
-import IntervalSums.ListAccess
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketWitness
+public import IntervalSums.ListAccess
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Joining witnessed packets across a sampled edge

@@ -1,6 +1,16 @@
-import IntervalSums.PacketPopulation
-import IntervalSums.PacketIncidenceMean
-import IntervalSums.PacketReplacement
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketPopulation
+public import IntervalSums.PacketIncidenceMean
+public import IntervalSums.PacketReplacement
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Error between the additive score and the proxy corrections

@@ -1,5 +1,15 @@
-import IntervalSums.GramRationalCert
-import IntervalSums.EnumerateScaleBits
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalCert
+public import IntervalSums.EnumerateScaleBits
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Size of the rational two-root grid
@@ -35,7 +45,7 @@ theorem rootWidth_le (E : Heights n I H) (h : ℕ) (T : ℕ → ℚ)
     (rootDepth_le E h T hT hn l u r s hu hs)).trans ?_
   have h₀ : 1 < 5*n := by omega
   have hp := Nat.clog_pos (by decide : 1 < 2) h₀
-  have he := Nat.pow_pred_clog_lt_self (by decide : 1 < 2) h₀
+  have he := Nat.pow_pred_clog_lt_self 2 h₀
   rw [Nat.pred_eq_sub_one] at he
   rw [show Nat.clog 2 (5*n) = Nat.clog 2 (5*n) - 1 + 1 by omega, pow_succ]
   omega

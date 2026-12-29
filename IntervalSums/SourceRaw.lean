@@ -1,5 +1,15 @@
-import IntervalSums.BandRisk
-import IntervalSums.BandHonest
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.BandRisk
+public import IntervalSums.BandHonest
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Raw marginals for one source with several cells

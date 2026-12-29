@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineVectorBudget
+module
+
+public import IntervalSums.MachineVectorBudget
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Comparing rank bounds before computing an accuracy power
@@ -28,9 +37,6 @@ theorem testPT (hu : PT R x (fun i => field (u i)))
   apply (f.ltNat (w.addNat one)).eq
   intro i
   congr 1
-  apply Bool.eq_iff_iff.mpr
-  simp only [decide_eq_true_eq,Nat.lt_succ_iff]
-  all_goals exact Iff.rfl
 
 
 theorem finitePT (hu : PT R x (fun i => field (u i)))

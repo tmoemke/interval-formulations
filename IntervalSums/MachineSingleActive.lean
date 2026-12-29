@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleBlock
-import IntervalSums.MachineScalePending
-import IntervalSums.MachineScaleAll
-import IntervalSums.GramSliceMark
+module
+
+public import IntervalSums.MachineSingleBlock
+public import IntervalSums.MachineScalePending
+public import IntervalSums.MachineScaleAll
+public import IntervalSums.GramSliceMark
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Routing a mark using the stored turn suffix -/
 namespace IntervalSums.Machine.Single
@@ -85,7 +94,6 @@ theorem source_pt (hh : PT R x (fun i => ticks (h i)))
     TestsPT R x (fun i => source (h i) (s i,b i)) := by
   have empty := (hb.same (PT.const hb.input [false])).eq (z := fun i =>
     [ScalePT.bit ((b i).isSome ≠ true)]) (fun i => by
-      dsimp only
       cases b i <;> simp [Catalog.opt])
   exact ((hs.ordLevel.countNat.decNatEq hh.countNat).truth.andBit
     (bit_not empty)).iffBit (fun i => by dsimp only [source]; cases b i <;> simp)

@@ -1,6 +1,16 @@
-import IntervalSums.PacketVerifierSingleton
-import IntervalSums.GramPayoffPopulationProxy
-import IntervalSums.GramGeoPacketVerifierSource
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketVerifierSingleton
+public import IntervalSums.GramPayoffPopulationProxy
+public import IntervalSums.GramGeoPacketVerifierSource
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Canonical predictions on a singleton target

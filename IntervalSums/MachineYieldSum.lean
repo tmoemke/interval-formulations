@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineYieldCharge
-import IntervalSums.MachineLPAddress
+module
+
+public import IntervalSums.MachineYieldCharge
+public import IntervalSums.MachineLPAddress
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Compiling the two sums of site charges -/
 namespace IntervalSums.Machine.Yield

@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSinglePresent
+module
+
+public import IntervalSums.MachineSinglePresent
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The common checks for a panel or a sparse transcript -/
 namespace IntervalSums.Machine.Single.Names

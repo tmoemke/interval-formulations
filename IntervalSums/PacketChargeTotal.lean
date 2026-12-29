@@ -1,6 +1,16 @@
-import IntervalSums.PacketChargePick
-import IntervalSums.PacketChargeSplit
-import IntervalSums.PacketPairBound
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketChargePick
+public import IntervalSums.PacketChargeSplit
+public import IntervalSums.PacketPairBound
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Grouping the total pair loss by query incidence

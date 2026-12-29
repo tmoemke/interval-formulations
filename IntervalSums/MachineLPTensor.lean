@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPPi
-import IntervalSums.MachineSingleSigma
+module
+
+public import IntervalSums.MachineLPPi
+public import IntervalSums.MachineSingleSigma
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Simultaneous execution of an input-dependent family of readers

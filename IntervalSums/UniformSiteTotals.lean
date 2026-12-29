@@ -1,5 +1,15 @@
-import IntervalSums.UniformSite
-import IntervalSums.PacketExactTargets
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformSite
+public import IntervalSums.PacketExactTargets
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Each realized site is charged exactly once by the sampled tree

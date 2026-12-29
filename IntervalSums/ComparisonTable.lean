@@ -1,5 +1,15 @@
-import IntervalSums.ComparisonCode
-import IntervalSums.ComparisonRead
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.ComparisonCode
+public import IntervalSums.ComparisonRead
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A comparison is a legal adaptive table read
@@ -91,7 +101,7 @@ include hw in
 theorem script_total :
     (∑ y, W.mass (entry (record (script h t a) univ y))) = W.mass (entry (fun _ => none)) := by
   have he := script_marginal h t a W entry hw (s := ∅) (by simp [Closed]) (fun _ => 0)
-  simpa [completions,record] using he
+  simpa [completions,record] using! he
 
 end
 end IntervalSums.Comparison

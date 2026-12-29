@@ -1,6 +1,16 @@
-import IntervalSums.RationalTime
-import IntervalSums.EnumerateBitBounds
-import IntervalSums.EnumerateIndexBits
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.RationalTime
+public import IntervalSums.EnumerateBitBounds
+public import IntervalSums.EnumerateIndexBits
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A common bit budget

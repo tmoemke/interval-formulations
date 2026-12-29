@@ -1,6 +1,16 @@
-import IntervalSums.StableLaw
-import IntervalSums.SparseVerifier
-import IntervalSums.SourceTest
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.StableLaw
+public import IntervalSums.SparseVerifier
+public import IntervalSums.SourceTest
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reading a full-source disagreement with one raw mark and one pivot path

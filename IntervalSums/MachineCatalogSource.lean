@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineCatalogBase
-import IntervalSums.MachineCatalogTag
+module
+
+public import IntervalSums.MachineCatalogBase
+public import IntervalSums.MachineCatalogTag
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The complete scalar state and candidate lists in enumeration order -/
 namespace IntervalSums.Machine.Catalog

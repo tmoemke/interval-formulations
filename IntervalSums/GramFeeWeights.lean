@@ -1,5 +1,15 @@
-import IntervalSums.GramFeeReader
-import IntervalSums.GramSiteBits
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramFeeReader
+public import IntervalSums.GramSiteBits
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Common denominators for both incidence fees
@@ -72,7 +82,7 @@ private theorem anchor_bound (hd : 0 < d) (hk : 2^m ∣ d) (hb : feeBound m d �
     rw [hq]
     push_cast
     field_simp
-  simpa using (Nat.mul_le_mul (by unfold Full.cap; omega : 18 ≤ 16 + 8 * Full.cap m) hqd).trans hb
+  simpa using! (Nat.mul_le_mul (by unfold Full.cap; omega : 18 ≤ 16 + 8 * Full.cap m) hqd).trans hb
 
 private theorem price_bound (hd : 0 < d) (hk : 2^m ∣ d) (hb : d ≤ b) (i : ℕ) :
     Bound d 1 b (-(1/2^(m-i))) := by

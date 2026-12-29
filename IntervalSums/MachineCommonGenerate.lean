@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineCommonStep
+module
+
+public import IntervalSums.MachineCommonStep
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Generating every plan of a rule of bounded arity
@@ -30,7 +39,7 @@ theorem consPT (ih : Generate r)
     (hz : PT R x (fun i => (d i).part (z i))) :
     PT R x (fun i => (d i).paths (z i :: ps i) (u i)) := by
   have t := hz.eq (z := fun i => Frame.encode [letter (z i)] (payload (d i) (z i)))
-    (by intro i; dsimp only; cases z i <;> rfl)
+    (by intro i; cases z i <;> rfl)
   apply t.left.split
   · let idx := fun j : {i // letter (z i) = false} => j.val
     have hh (j) : ∃ s, z (idx j) = Sum.inl s := by

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineJointCorrect
-import IntervalSums.MachineScalarRawTime
+module
+
+public import IntervalSums.MachineJointCorrect
+public import IntervalSums.MachineScalarRawTime
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # An original input for the joint signed optimization problem

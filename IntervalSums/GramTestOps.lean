@@ -1,5 +1,15 @@
-import IntervalSums.GramGrammar
-import IntervalSums.GramMany
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramGrammar
+public import IntervalSums.GramMany
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Combining rational tests and bounding the size of the result

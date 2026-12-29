@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveCapRaw
+module
+
+public import IntervalSums.AdaptiveCapRaw
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Emitting one rule copy
 The test on a reachable source is made on the integer counter before
@@ -52,7 +61,7 @@ theorem part_pt {p : (i : ι) → S i ⊕ A i}
     PT q x (fun i => Listing.part (B i).node (B i).ak
       (Layout.decorate ((L i).next (P i) (t i)) (p i))) := by
   have tag := hp.eq (z := fun i => Frame.encode [(p i).isRight]
-    (Sum.elim (B i).state (B i).ak (p i))) (by intro i; dsimp only; cases p i <;> rfl)
+    (Sum.elim (B i).state (B i).ak (p i))) (by intro i; cases p i <;> rfl)
   apply tag.left.split
   · let J := {i // (p i).isRight = false}
     have ex (j : J) : ∃ s, p j.val = .inl s := by

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineVectorUniform
-import IntervalSums.MachineVectorFinite
+module
+
+public import IntervalSums.MachineVectorUniform
+public import IntervalSums.MachineVectorFinite
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Both inclusions for the printed network formulations

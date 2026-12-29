@@ -1,6 +1,16 @@
-import IntervalSums.NotedSampler
-import IntervalSums.SavedDraw
-import IntervalSums.ListAccess
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.NotedSampler
+public import IntervalSums.SavedDraw
+public import IntervalSums.ListAccess
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Recovering an occupied local packet from the signed sampler

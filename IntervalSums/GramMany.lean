@@ -1,5 +1,15 @@
-import IntervalSums.GramTests
-import Mathlib.Algebra.BigOperators.Ring.Finset
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramTests
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Finite sums and products of rational tree automata

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MixedService
-import IntervalSums.ServiceHull
+module
+
+public import IntervalSums.MixedService
+public import IntervalSums.ServiceHull
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Corollary 18 for the original service problem
@@ -78,11 +87,11 @@ theorem thin_hull (hη : 0 ≤ η) (hη' : η ≤ 1)
   · funext j
     cases j with
     | inl t =>
-      simpa only [M, Law.pure_avg] using (he (fun p => X.coord p t)).symm
+      simpa only [M, Law.pure_avg] using! (he (fun p => X.coord p t)).symm
     | inr i =>
-      simpa only [M, Law.pure_avg, mul_one] using (hr i (fun _ => 1)).symm
+      simpa only [M, Law.pure_avg, mul_one] using! (hr i (fun _ => 1)).symm
   · funext i
-    simpa only [M, Law.pure_avg] using (hr i (fun p => X.gain p i)).symm
+    simpa only [M, Law.pure_avg] using! (hr i (fun p => X.gain p i)).symm
 
 /-- Some inner solution on the same path retains the required fraction
 of any fixed objective. -/

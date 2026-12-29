@@ -1,4 +1,14 @@
-import IntervalSums.TreeGramIntermediate
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.TreeGramIntermediate
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Bit sizes for a pair of rational tree automata and for the matrix

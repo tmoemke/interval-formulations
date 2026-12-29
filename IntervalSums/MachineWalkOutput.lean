@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineWalkPlans
+module
+
+public import IntervalSums.MachineWalkPlans
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Generating exactly the records visible to a pivot set -/
 namespace IntervalSums.Machine.Physical.Walk

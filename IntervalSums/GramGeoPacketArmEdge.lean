@@ -1,6 +1,16 @@
-import IntervalSums.PacketArmEdge
-import IntervalSums.GramGeoPacketArmRoute
-import IntervalSums.GramGeoPacketVerifierScaleEdge
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketArmEdge
+public import IntervalSums.GramGeoPacketArmRoute
+public import IntervalSums.GramGeoPacketVerifierScaleEdge
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The data carried by an occupied arm

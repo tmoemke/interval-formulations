@@ -1,6 +1,16 @@
-import IntervalSums.Scale
-import IntervalSums.TreeRanks
-import IntervalSums.RankData
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Scale
+public import IntervalSums.TreeRanks
+public import IntervalSums.RankData
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # From real input tables to exact integer ranks

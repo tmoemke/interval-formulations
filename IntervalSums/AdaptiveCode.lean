@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveTokens
-import IntervalSums.MachineFoldPT
+module
+
+public import IntervalSums.AdaptiveTokens
+public import IntervalSums.MachineFoldPT
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Theorem 12: a binary code with self-delimiting counts
 Arbitrarily large multiplicities at a leaf are not expanded. We charge
@@ -57,7 +66,7 @@ theorem code_prefix {t w : Tree} {a b : Tape} (h : t.code ++ a = w.code ++ b) :
     | node p s l r =>
       simp only [code_nil,code_node,frame_append] at h
       have := congrArg List.length (frame_pair h).1
-      simp at this; omega
+      simp at this
   | node p s l r il ir =>
     cases w with
     | nil =>

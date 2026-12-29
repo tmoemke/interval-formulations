@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineReaderModel
-import IntervalSums.MachineAddressPT
+module
+
+public import IntervalSums.MachineReaderModel
+public import IntervalSums.MachineAddressPT
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Numbering reader objects by their position in an input enumeration -/
 namespace IntervalSums.Machine

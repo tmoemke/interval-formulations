@@ -1,6 +1,16 @@
-import IntervalSums.MovingCuts
-import IntervalSums.BandEnumeration
-import IntervalSums.SourceRaw
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.MovingCuts
+public import IntervalSums.BandEnumeration
+public import IntervalSums.SourceRaw
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Error of all marks in one source description

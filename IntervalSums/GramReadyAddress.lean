@@ -1,4 +1,14 @@
-import IntervalSums.GramReadySingle
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramReadySingle
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Mapping a padded position to its physical role
@@ -67,7 +77,6 @@ theorem ordinary_value (j : Index) (z : Option (ShortHeader.Code n m M)) :
   refine address_value T P V μ hμ w hn hk v ω hv j (fun f a => ShortHeader.Query.exactCode f a z)
     (fun j => z = (place).choose M ω j.1 j.2) ?_ ?_
   · intro h
-    dsimp only
     rw [(place).unused ω h]
     exact ShortHeader.Query.exactCode_missing ..
   intro b i

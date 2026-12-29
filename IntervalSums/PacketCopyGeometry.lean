@@ -1,5 +1,15 @@
-import IntervalSums.PacketTransferSupport
-import IntervalSums.PacketLabelsLocal
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketTransferSupport
+public import IntervalSums.PacketLabelsLocal
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Shared rank parameters for a copied record

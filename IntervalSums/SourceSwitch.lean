@@ -1,5 +1,15 @@
-import IntervalSums.PathReading
-import IntervalSums.ReadSlot
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PathReading
+public import IntervalSums.ReadSlot
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Switching from a neighboring comparison to the descending copy

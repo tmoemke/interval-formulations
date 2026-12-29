@@ -1,6 +1,16 @@
-import IntervalSums.GramLegalObservations
-import IntervalSums.GramPacketLocal
-import IntervalSums.GramPacketCriterion
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramLegalObservations
+public import IntervalSums.GramPacketLocal
+public import IntervalSums.GramPacketCriterion
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reduction to a comparison of scores

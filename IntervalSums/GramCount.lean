@@ -1,4 +1,14 @@
-import IntervalSums.PacketRawLabels
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketRawLabels
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Testing a function of one raw label
@@ -50,7 +60,7 @@ theorem prefix_range (hz : Monotone z) (x : ℝ) :
       have h := Nat.le_of_lt_succ (mem_range.mp hi)
       exact mem_filter.mpr ⟨mem_range.mpr (h.trans_lt (mem_range.mp hj)),
         (W.anchor_mono hz h (mem_range.mp hj)).trans hx⟩
-    simpa only [card_range] using card_le_card hs
+    simpa only [card_range] using! card_le_card hs
   rw [card_range,W.prefix_eq]
 
 theorem evaluate_count (hz : Monotone z) (x : ℝ) (F : ℕ → ℚ) :

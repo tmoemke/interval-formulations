@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleRank
-import IntervalSums.MachineSingleSites
+module
+
+public import IntervalSums.MachineSingleRank
+public import IntervalSums.MachineSingleSites
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Checking a leaf name from the recorded boundary counts -/
 namespace IntervalSums.Machine.Single.Names

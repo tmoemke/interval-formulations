@@ -1,4 +1,14 @@
-import IntervalSums.PacketRawSelected
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketRawSelected
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Pointwise comparison for the selected address
@@ -98,7 +108,6 @@ theorem proxy_raw {z : Z} (hz : (topP).targets z) (hnz : weight z ≠ 0) :
     _ ((topP).rawCharge H.ranks z) ((topP).coarseCharge_nonneg _)
       ((topP).rawCharge_nonneg _ _) ?_
   intro b hb
-  dsimp only
   rw [H.selected_proxy t ht hz hnz p rfl b hb,(topP).rawCharge_active H.ranks p z b rfl hb,
     (topP).coarseCharge_active p z rfl]
   exact ((topP).rawPair H.ranks z b).prediction_raw coords levelAt ((topP).forecastDistance p b)
@@ -142,7 +151,6 @@ theorem proxy_exact {z : Z} (hz : (topP).targets z) (hnz : weight z ≠ 0) :
     _ (fun b => (topP).rawCharge H.ranks z b + (topP).ambiguityCharge H.ranks z b)
     ((topP).coarseCharge_nonneg _) hf ?_
   intro b hb
-  dsimp only
   rw [H.selected_proxy t ht hz hnz p rfl b hb,(topP).rawCharge_active H.ranks p z b rfl hb,
     (topP).ambiguityCharge_active H.ranks p z b rfl hb,(topP).coarseCharge_active p z rfl]
   exact ((topP).rawPair H.ranks z b).prediction_exact coords levelAt ((topP).forecastDistance p b)

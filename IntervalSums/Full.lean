@@ -1,6 +1,16 @@
-import IntervalSums.Corrections
-import IntervalSums.Marks
-import IntervalSums.Shift
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Corrections
+public import IntervalSums.Marks
+public import IntervalSums.Shift
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Full evaluation at the meetings

@@ -1,7 +1,17 @@
-import IntervalSums.GramCompile
-import IntervalSums.GramWeights
-import IntervalSums.GramMatrix
-import IntervalSums.TreeGramSubtrees
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramCompile
+public import IntervalSums.GramWeights
+public import IntervalSums.GramMatrix
+public import IntervalSums.TreeGramSubtrees
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The dense coefficient table on the decorated turn grammar

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScaleFamily
-import IntervalSums.MachineCatalog
+module
+
+public import IntervalSums.MachineScaleFamily
+public import IntervalSums.MachineCatalog
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The scalar price from the tag's packet contents

@@ -1,7 +1,17 @@
-import IntervalSums.GramPayoffListPlanFixed
-import IntervalSums.PacketTrueTest
-import IntervalSums.GramGeoPacketTrueLocal
-import IntervalSums.GramGeoPacketTruthful
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramPayoffListPlanFixed
+public import IntervalSums.PacketTrueTest
+public import IntervalSums.GramGeoPacketTrueLocal
+public import IntervalSums.GramGeoPacketTruthful
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Replacing terminal lists by their complete address distributions
@@ -48,6 +58,13 @@ private theorem average_factor {D : Type} (L : Law D) (a : ℝ) (f : D → ℝ) 
     L.avg (fun x => a * f x) = a * L.avg f := by
   simp only [Law.avg,Finset.mul_sum,mul_left_comm a]
 
+omit [Fintype (Legal (TurnRead.base P V k))] [Fintype (Choice P V k)] [Fintype S] [Fintype W] in
+private theorem average_sum_congr {D U : Type} [Fintype U] (L : Law D) {f g : D → U → ℝ}
+    (h : ∀ a, L.avg (fun x => f x a) = L.avg (fun x => g x a)) :
+    L.avg (fun x => ∑ a, f x a) = L.avg (fun x => ∑ a, g x a) := by
+  rw [Law.avg_sum, Law.avg_sum]
+  exact Finset.sum_congr rfl fun a _ => h a
+
 set_option maxHeartbeats 650000 in
 omit [Fintype (Legal (TurnRead.base P V k))] [Fintype (Choice P V k)] [Fintype S] [Fintype W] in
 theorem true_test (v : Choice P V k) (b : PhysicalSeeds m M)
@@ -70,8 +87,7 @@ theorem true_test (v : Choice P V k) (b : PhysicalSeeds m M)
       saveProbe,savePacket,Ports.make,Packet.sourcePay,Packet.truePay,Packet.schedule,
       Packet.context,Packet.truthfulCode,Packet.location,Packet.total,Packet.exitCurve,
       Packet.More,Packet.resolution,Packet.Inputs,Packet.Roles]
-    rw [Law.avg_sum,Law.avg_sum]
-    refine Finset.sum_congr rfl fun a _ => ?_
+    refine average_sum_congr _ (fun a => ?_)
     by_cases h : (src v).2 ≠ none ∧ ¬(0 < level P V v ∧
         a.val.1.val < common (distances P V m v) (level P V v) a.val)
     · simp only [if_pos h]

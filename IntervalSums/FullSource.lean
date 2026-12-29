@@ -1,5 +1,15 @@
-import IntervalSums.PhysicalDescriptor
-import IntervalSums.SourceRisk
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PhysicalDescriptor
+public import IntervalSums.SourceRisk
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A source using the full dyadic pivot budget

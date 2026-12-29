@@ -1,7 +1,17 @@
-import IntervalSums.Storage
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Nat.Log
-import Mathlib.Tactic.IntervalCases
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Storage
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # State space for the rounded packets
@@ -61,7 +71,7 @@ private theorem close_clog {n : ℕ} (hn : 0 < n) :
     2^Nat.clog 2 n ≤ 2*n := by
   by_cases h : 1 < n
   · have hh := Nat.clog_pos (by decide : 1 < 2) h
-    have hv := Nat.pow_pred_clog_lt_self (by decide : 1 < 2) h
+    have hv := Nat.pow_pred_clog_lt_self 2 h
     rw [Nat.pred_eq_sub_one] at hv
     rw [show Nat.clog 2 n = Nat.clog 2 n - 1 + 1 by omega,pow_succ]
     omega

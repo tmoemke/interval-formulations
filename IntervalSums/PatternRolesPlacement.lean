@@ -1,5 +1,15 @@
-import Mathlib.Logic.Equiv.Fin.Basic
-import IntervalSums.PatternRolesPair
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import IntervalSums.PatternRolesPair
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Simultaneous placement including unused arguments

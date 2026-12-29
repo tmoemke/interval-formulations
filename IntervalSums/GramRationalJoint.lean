@@ -1,6 +1,16 @@
-import IntervalSums.GramJointSites
-import IntervalSums.GramRationalSite
-import IntervalSums.GramRationalSmall
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramJointSites
+public import IntervalSums.GramRationalSite
+public import IntervalSums.GramRationalSmall
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Computing joint tests from rational coordinates
@@ -24,7 +34,7 @@ local notation "Tuple" => Decor P X δ H D (TurnRead.rules k)
 variable (T : ℕ → ℕ → ℚ) (ht : ∀ h i, (T h i : ℝ) = E.T h i)
 include ht
 
-def rationalJoint : Test Tuple :=
+@[macro_inline] def rationalJoint : Test Tuple :=
   Test.allOf fun b =>
     Raw.smallBelow (T (G b).h.val) (G b).lo (G b).h.val 0 0 (G b).d M
       (G b).lo.val ((G b).hi.val+1) (G b).left.val ((G b).right.val+1)

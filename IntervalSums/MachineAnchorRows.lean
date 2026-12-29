@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineAnchorSelect
+module
+
+public import IntervalSums.MachineAnchorSelect
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Replacing input masses by endpoint representatives on tape -/
 namespace IntervalSums.Machine.GramLP

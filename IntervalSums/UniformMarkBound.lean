@@ -1,5 +1,15 @@
-import IntervalSums.UniformMarkMean
-import IntervalSums.UniformSitePairs
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformMarkMean
+public import IntervalSums.UniformSitePairs
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Sampled internal mark errors at the chosen endpoint seed

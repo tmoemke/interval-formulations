@@ -1,7 +1,17 @@
-import IntervalSums.CorollaryEstimate
-import IntervalSums.PacketSignedFirst
-import IntervalSums.PacketTruthfulJoint
-import IntervalSums.PacketAugmentedApprox
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.CorollaryEstimate
+public import IntervalSums.PacketSignedFirst
+public import IntervalSums.PacketTruthfulJoint
+public import IntervalSums.PacketAugmentedApprox
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Both supporting inequalities for the same packet plan

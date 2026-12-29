@@ -1,5 +1,15 @@
-import IntervalSums.SignedShifts
-import IntervalSums.Turns
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.SignedShifts
+public import IntervalSums.Turns
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Shift inequalities at arbitrary anchors

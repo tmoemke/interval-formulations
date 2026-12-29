@@ -1,5 +1,15 @@
-import IntervalSums.AnnotatedExperiment
-import IntervalSums.SourceTurn
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.AnnotatedExperiment
+public import IntervalSums.SourceTurn
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Common observations in the rounding sampler

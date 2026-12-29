@@ -1,6 +1,16 @@
-import IntervalSums.GramClosedExtra
-import IntervalSums.GramInputReaders
-import IntervalSums.GramEmit
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramClosedExtra
+public import IntervalSums.GramInputReaders
+public import IntervalSums.GramEmit
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Printing the two rational LPs from the frame plans and header tests

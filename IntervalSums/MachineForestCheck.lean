@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineForestTables
-import IntervalSums.MachinePhysicalRoom
-import IntervalSums.MachineRatPTPower
+module
+
+public import IntervalSums.MachineForestTables
+public import IntervalSums.MachinePhysicalRoom
+public import IntervalSums.MachineRatPTPower
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Checking the subdivision constraints at every occupied level -/
 namespace IntervalSums.Machine.Physical.Forest

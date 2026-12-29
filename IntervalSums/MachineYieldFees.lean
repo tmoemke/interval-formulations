@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineYieldSum
-import IntervalSums.MachineYieldOutput
+module
+
+public import IntervalSums.MachineYieldSum
+public import IntervalSums.MachineYieldOutput
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The LP columns for anchor and shift fees and for overlap -/
 namespace IntervalSums.Machine.GramLP
@@ -49,7 +58,6 @@ theorem endpoint {j : (i : ι) → I i × Bool}
   have l := queryData (u := fun i => (j i).1) h hj.left
   have a : PT R x (fun i => field ((p i).d.endpoints (j i))) :=
     (hj.right.ite l.right.right.right l.right.right.left).eq (fun i => by
-      dsimp only
       cases j i with
       | mk u v => cases v <;> rfl)
   exact a.ticksNat (b.mono (fun i => by

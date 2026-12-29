@@ -1,6 +1,16 @@
-import IntervalSums.LowerAsymptotic
-import IntervalSums.Parity
-import IntervalSums.ThresholdRank
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.LowerAsymptotic
+public import IntervalSums.Parity
+public import IntervalSums.ThresholdRank
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Matching LP lower bound for clipped interval counts

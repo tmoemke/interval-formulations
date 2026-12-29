@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineProduct
-import Mathlib.Algebra.Order.Ring.Unbundled.Rat
+module
+
+public import IntervalSums.MachineProduct
+public import Mathlib.Algebra.Order.Ring.Unbundled.Rat
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Comparing arbitrary signed fractions
@@ -43,7 +52,7 @@ theorem test_correct (s t : Bool) (a b c d : Nat) (hb : 0 < b) (hd : 0 < d) :
       (if t then -((b*c : Nat) : Int) else ((b*c : Nat) : Int)) := by
     rw [← not_le, value, value, Rat.divInt_le_divInt (Int.natCast_pos.mpr hd)
       (Int.natCast_pos.mpr hb), not_le, Nat.mul_comm b c, Int.natCast_mul, Int.natCast_mul]
-    cases s <;> cases t <;> simp
+    cases s <;> cases t <;> simp [Int.neg_mul]
   cases s <;> cases t <;> simp only [test,left,right, Bool.xor_false, Bool.xor_true,
     Bool.not_true, Bool.not_false, Bool.false_eq_true, if_true, if_false]
   all_goals

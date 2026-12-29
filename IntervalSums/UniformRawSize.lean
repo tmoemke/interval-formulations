@@ -1,6 +1,16 @@
-import IntervalSums.UniformResources
-import IntervalSums.UniformRaw
-import IntervalSums.PacketSignedSizeRows
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformResources
+public import IntervalSums.UniformRaw
+public import IntervalSums.PacketSignedSizeRows
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Cardinality of a raw source recorded by physical cuts

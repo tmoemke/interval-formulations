@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveCapUniform
-import IntervalSums.MachineCommonTime
+module
+
+public import IntervalSums.AdaptiveCapUniform
+public import IntervalSums.MachineCommonTime
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Synchronizing a capacity-constrained recursion with a graph
 

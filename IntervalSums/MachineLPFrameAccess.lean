@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPFrameRead
+module
+
+public import IntervalSums.MachineLPFrameRead
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Access to physical parameters from a compact frame plan -/
 namespace IntervalSums.Machine.GramLP.FrameData

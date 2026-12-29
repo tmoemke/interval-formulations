@@ -1,5 +1,15 @@
-import IntervalSums.TreeGramBits
-import IntervalSums.Decorated
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.TreeGramBits
+public import IntervalSums.Decorated
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Bit-size certificates from bounds on valid derivations

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineYieldDirect
-import IntervalSums.MachineYieldBelow
+module
+
+public import IntervalSums.MachineYieldDirect
+public import IntervalSums.MachineYieldBelow
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The rational test for both endpoint records -/
 namespace IntervalSums.Machine.GramLP

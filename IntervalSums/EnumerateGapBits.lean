@@ -1,5 +1,15 @@
-import IntervalSums.EnumerateBitBounds
-import IntervalSums.EnumerateProducts
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.EnumerateBitBounds
+public import IntervalSums.EnumerateProducts
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Arithmetic at ordinary transitions

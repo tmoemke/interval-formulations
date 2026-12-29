@@ -1,6 +1,16 @@
-import IntervalSums.GramPanel
-import IntervalSums.GramTestOps
-import IntervalSums.PacketSignedObservation
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramPanel
+public import IntervalSums.GramTestOps
+public import IntervalSums.PacketSignedObservation
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A joint reader for one physical source

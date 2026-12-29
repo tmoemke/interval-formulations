@@ -1,7 +1,17 @@
-import IntervalSums.GramGeoVerificationNote
-import IntervalSums.PacketPopulationBands
-import IntervalSums.GramPayoffEntry
-import IntervalSums.GramGeoPacketVerifierTree
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramGeoVerificationNote
+public import IntervalSums.PacketPopulationBands
+public import IntervalSums.GramPayoffEntry
+public import IntervalSums.GramGeoPacketVerifierTree
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Common proxy labels at a target

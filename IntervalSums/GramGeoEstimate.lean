@@ -1,7 +1,17 @@
-import IntervalSums.GramGeoUniformTruthful
-import IntervalSums.GramPayoffEstimate
-import IntervalSums.GramLegalPayment
-import IntervalSums.GramGeoInputScore
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramGeoUniformTruthful
+public import IntervalSums.GramPayoffEstimate
+public import IntervalSums.GramLegalPayment
+public import IntervalSums.GramGeoInputScore
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Comparing the signed and sampled values of a fixed objective

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineCompare
-import IntervalSums.MachineBatch
+module
+
+public import IntervalSums.MachineCompare
+public import IntervalSums.MachineBatch
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Comparing signed path scores without losing the incumbent

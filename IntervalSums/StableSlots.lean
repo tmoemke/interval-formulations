@@ -1,4 +1,14 @@
-import IntervalSums.BandRestriction
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.BandRestriction
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Common probe names across walk budgets
@@ -17,6 +27,9 @@ abbrev Address (P T : ℕ) := (Fin P × ℕ) × Slot T
 abbrev Entry (P T : ℕ) := Record (Address P T) (Probe T) Reply
 
 variable {P R R' v v' T h : ℕ}
+
+local instance : DecidableEq (Slot T → Option (Probe T × Reply)) :=
+  fun f g => decidable_of_iff (∀ u, f u = g u) funext_iff.symm
 
 def address (j : Budget.Name P R × Slot T) : Address P T :=
   ((j.1.1,j.1.2.val),j.2)
@@ -69,7 +82,8 @@ def sparse (P R v h T : ℕ) :=
 
 private theorem blank_request (h T : ℕ) :
     (fun _ => none) ∈ requests h T := by
-  refine mem_image.mpr ⟨(fun _ => (false,false,false),fun _ => none),mem_univ _,?_⟩
+  rw [requests, mem_image]
+  refine ⟨(fun _ => (false,false,false),fun _ => none),mem_univ _,?_⟩
   rfl
 
 theorem sparse_spec {r : Budget.Entry P R T} (hr : r ∈ Budget.sparse P R v h T) :
@@ -120,8 +134,10 @@ def mask (A : Address P T → Prop) (r : Entry P T) : Entry P T :=
 theorem Legal.mask {r : Entry P T} (hleg : Legal h r) (A : Address P T → Prop) :
     Legal h (mask A r) := by
   intro i j
-  obtain ⟨⟨o,w⟩,_,he⟩ := mem_image.mp (hleg i j)
-  refine mem_image.mpr ⟨(o,fun u => if A ((i,j),u) then w u else none),mem_univ _,?_⟩
+  have hh := hleg i j
+  rw [requests, mem_image] at hh ⊢
+  obtain ⟨⟨o,w⟩,_,he⟩ := hh
+  refine ⟨(o,fun u => if A ((i,j),u) then w u else none),mem_univ _,?_⟩
   funext u
   by_cases ha : A ((i,j),u)
   · simpa only [Stable.mask,if_pos ha,decode] using congrFun he u

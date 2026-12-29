@@ -1,5 +1,15 @@
-import IntervalSums.GramRationalFrame
-import IntervalSums.GramPlacement
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalFrame
+public import IntervalSums.GramPlacement
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Coverage from physical header agreement

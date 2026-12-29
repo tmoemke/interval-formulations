@@ -1,6 +1,16 @@
-import IntervalSums.GramRationalPosition
-import IntervalSums.GramRationalGrid
-import IntervalSums.TurnPlacement
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalPosition
+public import IntervalSums.GramRationalGrid
+public import IntervalSums.TurnPlacement
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Computing a frame from the tuple and the header skeleton

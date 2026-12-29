@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineVectorGroups
-import IntervalSums.MachineVectorBudgetPT
-import IntervalSums.MachineVectorSparse
-import IntervalSums.MachineRatPTPower
+module
+
+public import IntervalSums.MachineVectorGroups
+public import IntervalSums.MachineVectorBudgetPT
+public import IntervalSums.MachineVectorSparse
+public import IntervalSums.MachineRatPTPower
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Printing the averaged formulation from rational query weights

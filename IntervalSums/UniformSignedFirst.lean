@@ -1,7 +1,17 @@
-import IntervalSums.UniformSignedCharge
-import IntervalSums.UniformPaymentEstimate
-import IntervalSums.UniformSelectCost
-import IntervalSums.PacketChargeSplit
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformSignedCharge
+public import IntervalSums.UniformPaymentEstimate
+public import IntervalSums.UniformSelectCost
+public import IntervalSums.PacketChargeSplit
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Signed score cost at the chosen endpoint seed

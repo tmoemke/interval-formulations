@@ -1,5 +1,15 @@
-import IntervalSums.PairBalance
-import IntervalSums.SourcePoint
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PairBalance
+public import IntervalSums.SourcePoint
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Shared edge laws from agreement at the tested word
@@ -88,7 +98,6 @@ theorem balanced_point (ht : t+1 ≤ d) (h : a.K ⊆ s.K) (h' : a'.K ⊆ s'.K)
       (R.μ l₀ mid' l₁) (R.v l₀ mid' l₁) lower .source).test ω f := by
   refine (balanced A B p p' s a s' a' hl ha hb gate header header' cut cut' u u' R
     ht h h' j lo mid hi mid' hlow hhigh h₁ h₂ ω f).trans ?_
-  dsimp only
   rw [observe_test (hμ := R.μ_normal _ _ _ h₁ h₂) (hv := R.v_normal _ mid' _),
       observe_test (hμ := R.μ_normal _ _ _ h₁ h₂) (hv := R.v_normal _ mid' _)]
   by_cases hω : gate ω

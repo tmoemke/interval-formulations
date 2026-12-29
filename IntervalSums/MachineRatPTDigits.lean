@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineRatPTRound
-import IntervalSums.MachineTabulatePT
-import Mathlib.Data.Nat.Log
+module
+
+public import IntervalSums.MachineRatPTRound
+public import IntervalSums.MachineTabulatePT
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Widths, rounded binary logarithms and dyadic powers

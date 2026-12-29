@@ -1,5 +1,15 @@
-import IntervalSums.ArmTransferEdge
-import IntervalSums.DownPresenceTrace
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.ArmTransferEdge
+public import IntervalSums.DownPresenceTrace
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Which child inherits an arm?

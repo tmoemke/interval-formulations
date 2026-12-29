@@ -1,6 +1,16 @@
-import IntervalSums.PacketPolicyGate
-import IntervalSums.PacketMarkAverage
-import IntervalSums.PacketVerifierPair
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketPolicyGate
+public import IntervalSums.PacketMarkAverage
+public import IntervalSums.PacketVerifierPair
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Single-mark averaging at the retained distance

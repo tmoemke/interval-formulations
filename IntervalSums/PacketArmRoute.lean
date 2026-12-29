@@ -1,4 +1,14 @@
-import IntervalSums.PacketArm
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketArm
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Required arm edges in the sampled packet tree
@@ -125,7 +135,7 @@ theorem index_bit (ht : 0 < T.count t) (hl : (src (pkg).tuple).2 ≠ none) :
   rw [← H.ranks_eq] at he
   rw [childBit,hc,he]
   have hk' : 1 ≤ k := by unfold Full.cap at hk; omega
-  simpa using Turns.suffix (K := k) (k := 1) hk' (H.blockIndex t)
+  simpa using! Turns.suffix (K := k) (k := 1) hk' (H.blockIndex t)
 
 theorem index_parent (ht : 0 < T.count t) (hu : 0 < T.count u)
     (b : Bool) (he : t.port (Wire.side b) = u.port .source) (hl : (src (kid).tuple).2 ≠ none) :

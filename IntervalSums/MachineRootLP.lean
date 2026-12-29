@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineRootSums
-import IntervalSums.MachineDotGram
-import IntervalSums.MachineGram
+module
+
+public import IntervalSums.MachineRootSums
+public import IntervalSums.MachineDotGram
+public import IntervalSums.MachineGram
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # All final Gram sums and the LP in one run

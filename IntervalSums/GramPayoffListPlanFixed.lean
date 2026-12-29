@@ -1,6 +1,16 @@
-import IntervalSums.ProbeDeletion
-import IntervalSums.GramBuildSaved
-import IntervalSums.GramInterpretAssigned
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.ProbeDeletion
+public import IntervalSums.GramBuildSaved
+public import IntervalSums.GramInterpretAssigned
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Lifting a retained test through the installed plan

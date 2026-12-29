@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineVectorSelect
-import IntervalSums.MachineVectorBudgetRows
+module
+
+public import IntervalSums.MachineVectorSelect
+public import IntervalSums.MachineVectorBudgetRows
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # One control for all exponents

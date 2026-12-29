@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineListingDep
-import IntervalSums.MachineGramSeeds
-import IntervalSums.GramEnumerateFrame
+module
+
+public import IntervalSums.MachineListingDep
+public import IntervalSums.MachineGramSeeds
+public import IntervalSums.GramEnumerateFrame
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The source roles and the physical seeds -/
 namespace IntervalSums.Machine.GramLP

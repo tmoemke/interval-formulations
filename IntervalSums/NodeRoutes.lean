@@ -1,7 +1,17 @@
-import IntervalSums.BlockRoutes
-import IntervalSums.ArmReferences
-import IntervalSums.ArmSlots
-import IntervalSums.DownSlots
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.BlockRoutes
+public import IntervalSums.ArmReferences
+public import IntervalSums.ArmSlots
+public import IntervalSums.DownSlots
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Simultaneous verification routes through a rank node

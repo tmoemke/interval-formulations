@@ -1,5 +1,15 @@
-import IntervalSums.AnchorSearch
-import Mathlib.Algebra.BigOperators.Fin
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.AnchorSearch
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A transcript on an ancestor-closed family of pivots

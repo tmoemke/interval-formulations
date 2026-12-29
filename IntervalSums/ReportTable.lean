@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.ReportRaw
+module
+
+public import IntervalSums.ReportRaw
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The tables printed on the finite and uniform branches have the required lifts. -/
 namespace IntervalSums.ReportRaw.Raw

@@ -1,7 +1,17 @@
-import IntervalSums.GramRationalCoordinate
-import IntervalSums.RationalData
-import IntervalSums.GramSwitch
-import IntervalSums.PacketSignedTag
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalCoordinate
+public import IntervalSums.RationalData
+public import IntervalSums.GramSwitch
+public import IntervalSums.PacketSignedTag
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Rational tables for the joint formulation
@@ -62,7 +72,7 @@ theorem coords_eq (hμ : ∀ i, 0 ≤ μ i) (weighted : Bool) (a i : ℕ) :
   Raw.coordinate_eq (heights P V μ hμ weighted) _ _ _ weighted
     (d.level_eq ε q h) d.mass_eq d.endpoints_eq (by cases weighted <;> simp [heights]) a i
 
-def prices : PriceData P (Scale.levels P V) (fun _ => 0) where
+@[macro_inline] def prices : PriceData P (Scale.levels P V) (fun _ => 0) where
   level z := d.level ε q (d.index z)
   cuts := d.cuts
   weight _ := 0
@@ -70,7 +80,6 @@ def prices : PriceData P (Scale.levels P V) (fun _ => 0) where
   score := d.score
   level_eq := by
     funext z
-    dsimp only
     rw [d.index_eq,d.level_eq ε q h]
     rfl
   cuts_eq := d.cuts_eq

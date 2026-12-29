@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineEndRequest
-import IntervalSums.MachineAnchorRows
+module
+
+public import IntervalSums.MachineEndRequest
+public import IntervalSums.MachineAnchorRows
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Writing the modified request and bounding the two branches -/
 namespace IntervalSums.Machine.GramLP.Endpoint

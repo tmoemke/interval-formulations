@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineTreeWord
-import IntervalSums.EnumerateWork
+module
+
+public import IntervalSums.MachineTreeWord
+public import IntervalSums.EnumerateWork
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The scalar dynamic program on a tape of priced productions

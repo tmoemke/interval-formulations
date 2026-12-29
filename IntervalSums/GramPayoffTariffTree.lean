@@ -1,6 +1,16 @@
-import IntervalSums.OccurrenceBalance
-import IntervalSums.GramPayoffTariff
-import IntervalSums.GramPayoffPaymentsTree
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.OccurrenceBalance
+public import IntervalSums.GramPayoffTariff
+public import IntervalSums.GramPayoffPaymentsTree
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # An exact identity for the population amounts

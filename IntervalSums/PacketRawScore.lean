@@ -1,5 +1,15 @@
-import IntervalSums.PacketRawAverage
-import IntervalSums.PacketScoreBound
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketRawAverage
+public import IntervalSums.PacketScoreBound
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Sampled additive score versus the deterministic raw score

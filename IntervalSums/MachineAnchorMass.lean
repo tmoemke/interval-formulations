@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineAnchorSelect
-import IntervalSums.CorollaryCells
+module
+
+public import IntervalSums.MachineAnchorSelect
+public import IntervalSums.CorollaryCells
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The mass on a layer is at most the number of distinct anchors -/
 namespace IntervalSums.Machine.GramLP.Request

@@ -1,6 +1,16 @@
-import IntervalSums.VerificationNote
-import IntervalSums.GramGeoDownPresenceTrace
-import IntervalSums.GramBuildPort
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.VerificationNote
+public import IntervalSums.GramGeoDownPresenceTrace
+public import IntervalSums.GramBuildPort
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Verification entries retained by a common state

@@ -1,6 +1,16 @@
-import IntervalSums.PacketLabelsRank
-import IntervalSums.RationalFee
-import IntervalSums.EnumerateArithmetic
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketLabelsRank
+public import IntervalSums.RationalFee
+public import IntervalSums.EnumerateArithmetic
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Rational target score for reported labels
@@ -37,7 +47,7 @@ theorem rationalArgument_eq (h : ℕ) (s : ℚ) (i : I) (hh : h = L.height i)
   | none => exact Rat.cast_one
   | some a => cases b <;> cases a <;> simp [Target.step,clip,hh,hs]
 
-def reported (F : PriceData P L w) (sel : Bool → Option Bool)
+@[macro_inline] def reported (F : PriceData P L w) (sel : Bool → Option Bool)
     (q : ℕ) (z : Z) (v u u' : ℕ) : ℚ :=
   F.score z (rationalArgument (F.level z) (F.scale z) sel q false v u)
     (rationalArgument (F.level z) (F.scale z) sel q true v u')
@@ -53,6 +63,6 @@ theorem reported_eq (F : PriceData P L w) (p : Pattern) (q : ℕ) (z : Z) (v u u
 theorem reported_none (F : PriceData P L w) (q : ℕ) (z : Z) (v u u' : ℕ) :
     (reported F (fun _ => none) q z v u u' : ℝ) = (P.addr z).score.eval 1 1 := by
   have he : (1:ℚ) ∈ Set.Icc (0:ℚ) 1 := ⟨zero_le_one,le_rfl⟩
-  simpa only [Rat.cast_one] using F.score_eq z 1 1 he he
+  simpa only [Rat.cast_one] using! F.score_eq z 1 1 he he
 
 end IntervalSums.Signed.Gram.Raw

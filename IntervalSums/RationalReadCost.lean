@@ -1,5 +1,15 @@
-import IntervalSums.RationalPrice
-import IntervalSums.RationalJudge
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.RationalPrice
+public import IntervalSums.RationalJudge
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Arithmetic work in the annotation and price routines

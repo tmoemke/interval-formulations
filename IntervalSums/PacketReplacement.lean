@@ -1,5 +1,15 @@
-import IntervalSums.PacketRenewal
-import IntervalSums.PacketTelescope
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketRenewal
+public import IntervalSums.PacketTelescope
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Replacing all proxy band differences with sampled terminal scores

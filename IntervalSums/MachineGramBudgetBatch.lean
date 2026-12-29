@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineGramBudgetKeys
-import IntervalSums.MachineGramBudgetOracle
+module
+
+public import IntervalSums.MachineGramBudgetKeys
+public import IntervalSums.MachineGramBudgetOracle
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Bounds for the complete batches, including rejected proposals

@@ -1,7 +1,17 @@
-import IntervalSums.UniformOffers
-import IntervalSums.UniformCandidate
-import IntervalSums.UniformCanonical
-import IntervalSums.PacketVerifierPayoff
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformOffers
+public import IntervalSums.UniformCandidate
+public import IntervalSums.UniformCanonical
+public import IntervalSums.PacketVerifierPayoff
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The scalar value on every tree with coded endpoints

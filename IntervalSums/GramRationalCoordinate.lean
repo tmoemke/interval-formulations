@@ -1,5 +1,15 @@
-import IntervalSums.BlockCoordinates
-import IntervalSums.EnumerateArithmetic
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.BlockCoordinates
+public import IntervalSums.EnumerateArithmetic
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Rational coordinates for the two endpoints of every query

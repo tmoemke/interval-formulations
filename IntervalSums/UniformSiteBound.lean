@@ -1,5 +1,15 @@
-import IntervalSums.UniformSiteMean
-import IntervalSums.UniformSiteCharges
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformSiteMean
+public import IntervalSums.UniformSiteCharges
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Expected costs of coded endpoints in the packet sampler

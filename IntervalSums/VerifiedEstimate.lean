@@ -1,6 +1,16 @@
-import IntervalSums.VerifierAnswer
-import IntervalSums.RoutedSource
-import IntervalSums.PhysicalEstimate
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.VerifierAnswer
+public import IntervalSums.RoutedSource
+public import IntervalSums.PhysicalEstimate
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Error of sampled source ranks from the local verifier checks

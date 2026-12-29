@@ -1,5 +1,15 @@
-import IntervalSums.PacketIncidence
-import IntervalSums.PacketVerifierTree
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketIncidence
+public import IntervalSums.PacketVerifierTree
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # From local packet budgets to the cuts of the projected tree

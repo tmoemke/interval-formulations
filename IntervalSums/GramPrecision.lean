@@ -1,6 +1,16 @@
-import IntervalSums.GramLimits
-import IntervalSums.GramProgram
-import IntervalSums.TreeGramBits
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramLimits
+public import IntervalSums.GramProgram
+public import IntervalSums.TreeGramBits
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Bit precision for the Gram recurrence and all final equations

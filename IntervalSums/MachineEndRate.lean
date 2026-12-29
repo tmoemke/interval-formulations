@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineEndSwitch
+module
+
+public import IntervalSums.MachineEndSwitch
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The cost of using the ordinary printer with the adjusted parameters -/
 namespace IntervalSums.Machine.GramLP.Endpoint

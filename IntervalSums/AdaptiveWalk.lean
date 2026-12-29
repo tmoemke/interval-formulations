@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveCode
-import IntervalSums.MachineMapPT
-import IntervalSums.MachineRatPTDyadic
+module
+
+public import IntervalSums.AdaptiveCode
+public import IntervalSums.MachineMapPT
+public import IntervalSums.MachineRatPTDyadic
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # A stack scan of the sparse preorder code
 A frame is consumed for every tree record, including an empty subtree.

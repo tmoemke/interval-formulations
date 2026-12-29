@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineGather
-import IntervalSums.MachineLoad
-import IntervalSums.MachineRound
-import IntervalSums.MachineBits
+module
+
+public import IntervalSums.MachineGather
+public import IntervalSums.MachineLoad
+public import IntervalSums.MachineRound
+public import IntervalSums.MachineBits
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A fixed list of literals and table references

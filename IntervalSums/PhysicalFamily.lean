@@ -1,4 +1,14 @@
-import IntervalSums.PhysicalBudget
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PhysicalBudget
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Counting physical rows across an allocation family
@@ -68,7 +78,7 @@ private theorem tuple {ι : Type} [Fintype ι] {A : ι → Type} {cost : ι → 
   letI : ∀ i, Finite (A i) := fun i => (h i).1
   refine ⟨inferInstance,?_⟩
   rw [Nat.card_pi,Nat.cast_prod,mul_sum,Real.rpow_sum_of_pos (by norm_num : (0:ℝ) < 2)]
-  exact prod_le_prod (fun _ _ => Nat.cast_nonneg _) (fun i _ => (h i).2)
+  exact prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun i _ => (h i).2)
 
 private theorem tuple_range {n : ℕ} {A : Fin n → Type} {cost : ℕ → ℝ}
     (h : ∀ i : Fin n, Bounded (A i) (cost i)) :
@@ -146,7 +156,7 @@ theorem physical_seed_count (m P : ℕ) :
     (Nat.card (PhysicalSeeds m P) : ℝ) ≤ (2:ℝ)^(3584 * seeds P m) := by
   rw [PhysicalSeeds,Nat.card_pi,Nat.cast_prod,seeds,← Fin.sum_univ_eq_sum_range,mul_sum,
     Real.rpow_sum_of_pos (by norm_num : (0:ℝ) < 2)]
-  refine prod_le_prod (fun _ _ => Nat.cast_nonneg _) ?_
+  refine prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) ?_
   intro k _
   obtain ⟨_,h,_⟩ := Comparison.comparison_by_prefix_tests (digits P k)
   rw [Nat.card_eq_fintype_card,← Nat.cast_ofNat (R := ℝ) (n := 3584),

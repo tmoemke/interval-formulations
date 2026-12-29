@@ -1,6 +1,16 @@
-import IntervalSums.EnumerateSolveCost
-import IntervalSums.EnumerateRecovery
-import IntervalSums.EnumerateSolution
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.EnumerateSolveCost
+public import IntervalSums.EnumerateRecovery
+public import IntervalSums.EnumerateSolution
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Combined operation bound for the compact solver

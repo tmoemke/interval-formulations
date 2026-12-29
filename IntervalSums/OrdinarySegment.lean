@@ -1,4 +1,14 @@
-import IntervalSums.Ordinary
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Ordinary
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Local semantics of an ordinary state
@@ -263,7 +273,9 @@ theorem split (hleft : Reads P X δ v T c) (hright : Reads P X δ u R d)
     have hg₂ := hy.gaps
     rw [l,hL] at hg₁
     rw [hu,hR,r] at hg₂
-    rw [h,distances,← hg₁,← hg₂,if_neg (by omega),if_neg (by omega)]
+    rw [h,distances,← hg₁,← hg₂]
+    dsimp only
+    rw [if_neg (by omega),if_neg (by omega)]
     exact g
   · rw [hqL _ hv,← l,hx.first,f]
   · rw [hqR _ hw,← r,hy.last,b]

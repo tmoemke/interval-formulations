@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineTreeOffer
+module
+
+public import IntervalSums.MachineTreeOffer
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Updating the table and the best accepted root on tape
@@ -68,7 +77,7 @@ theorem insert_pt (h : PT R x (fun i => (d i).rule (t i)))
   have hc := lookup_pt g.left h.right.left
   have hu := (best_pt he hc).eq (z := fun i =>
     encode (view (d i).message (System.better (offer i) ((a i).lookup ((d i).G.src (t i))))))
-    (fun i => by dsimp only; rw [view_better])
+    (fun i => by rw [view_better])
   have hl := put_pt g.left h.right.left hu
   have hr := h.right.right.left.ite (best_pt he g.right) g.right
   apply (hl.pair hr).eq

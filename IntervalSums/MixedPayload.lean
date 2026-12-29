@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MixedCodes
-import IntervalSums.ServiceDPMarks
+module
+
+public import IntervalSums.MixedCodes
+public import IntervalSums.ServiceDPMarks
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Exact and rational payloads of each original production
 The LP printer writes the charge, an optional reward coordinate and

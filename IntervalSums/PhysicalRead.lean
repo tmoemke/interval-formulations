@@ -1,7 +1,17 @@
-import IntervalSums.PhysicalJoint
-import IntervalSums.PhysicalAnswer
-import IntervalSums.StableSearch
-import IntervalSums.PointLabels
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PhysicalJoint
+public import IntervalSums.PhysicalAnswer
+public import IntervalSums.StableSearch
+public import IntervalSums.PointLabels
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Deterministic reads on a physical subdivision

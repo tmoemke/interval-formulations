@@ -1,5 +1,15 @@
-import IntervalSums.PacketExactMixed
-import IntervalSums.PacketIncidenceMean
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketExactMixed
+public import IntervalSums.PacketIncidenceMean
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Exact sampled-target error on the packet law
@@ -112,12 +122,15 @@ theorem packet_rank_shifts :
     a g s ht hp t ((Nat.le_add_left _ _).trans hk) (Nat.le_succ_of_le hh) b j hj
   refine le_trans (le_of_eq ?_) he
   refine Finset.sum_congr rfl fun i _ => ?_
+  change (F₀).law.Ω at i
   rcases ((F₀).law.nonneg i).eq_or_lt with hz|hi
   · simp [Law.map,← hz]
   have hw := packet_derivation P V hε hε' μ hμ weighted hn weight α hk raw probe x₀ score
     a g s ht hp i hi
   dsimp only [Law.map]
-  rw [hw.packetRanks_eq,hw.ranks_eq]
+  exact congrArg (fun r => if Shift.Records V.H h (Full.cap m) r b (j+1)
+    then (F₀).law.weight i else 0)
+    ((congrArg (fun d => d.r t) hw.packetRanks_eq).trans (hw.ranks_eq t))
 
 local notation "projection" => Ports.erase (TurnRead.base P V k) (envAt) (saved)
 

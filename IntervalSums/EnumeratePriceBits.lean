@@ -1,5 +1,15 @@
-import IntervalSums.EnumerateArithmetic
-import IntervalSums.RationalPrice
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.EnumerateArithmetic
+public import IntervalSums.RationalPrice
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Bit lengths of the local score arguments and corrections
@@ -105,6 +115,6 @@ theorem income_bits {W : ℕ} (hs : D.Oracle m b c) (hv : ∀ z, Bits b (D.scale
       D.bill_bits hs hv (mem_range.mp hk) e l r f z p)
   have hc := Bits.sum univ _ (fun z _ =>
     (hw z).mul (Bits.sum (range (Full.cap m)) _ (hp z)))
-  simpa only [incomeBits,card_univ,Fintype.card_fin,card_range] using hc
+  simpa only [incomeBits,card_univ,Fintype.card_fin,card_range] using! hc
 
 end IntervalSums.Enumerate.PriceData

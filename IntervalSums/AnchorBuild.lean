@@ -1,5 +1,15 @@
-import IntervalSums.AnchorCells
-import IntervalSums.AnchorSublist
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.AnchorCells
+public import IntervalSums.AnchorSublist
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Construction of a coarse tree and its local refinements
@@ -41,10 +51,10 @@ def refineCell (c : Cell) (k : ℕ) (x : ℝ) : Cell :=
 /-- Exact recursive rule for the stored shape and the final assignments. -/
 inductive Builds (z : J → ℝ) (D m L : ℕ) (g : ℝ) :
     ℕ → ℕ → Finset J → Cell → Shape → (J → Cell) → Prop
-  | leaf {d f s c} (h : ¬ need D m d g s c) :
+  | leaf {d f : ℕ} {s : Finset J} {c : Cell} (h : ¬ need D m d g s c) :
       Builds z D m L g d f s c (.leaf s.card)
         (fun i => refineCell c (levels D L f s) (z i))
-  | fork {d f s c x y a b} (h : need D m d g s c)
+  | fork {d f : ℕ} {s : Finset J} {c : Cell} {x y : Shape} {a b : J → Cell} (h : need D m d g s c)
       (hl : Builds z D m L g (d+1) f (Lset s z c) (left c) x a)
       (hr : Builds z D m L g (d+1) f (Rset s z c) (right c) y b) :
       Builds z D m L g d (f+1) s c (.fork x y) (merge z c a b)

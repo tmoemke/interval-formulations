@@ -1,6 +1,16 @@
-import IntervalSums.TurnPlacement
-import IntervalSums.NodeIndex
-import IntervalSums.CanonicalMemory
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.TurnPlacement
+public import IntervalSums.NodeIndex
+public import IntervalSums.CanonicalMemory
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Shared physical sources on the shifted grammar

@@ -1,4 +1,14 @@
-import IntervalSums.GramLegalArmJoin
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramLegalArmJoin
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Parent edges and uniqueness of a cut owner
@@ -112,7 +122,6 @@ theorem owner_unique {x : Flow.Tree (plan).T} (hx : (plan).system.Accepted x)
   rw [Flow.Tree.map_total,← Flow.Tree.sum_nodes] at he
   refine Eq.trans ?_ he
   refine sum_congr rfl fun j _ => ?_
-  dsimp only
   unfold Tally.owns observe localRead
   cases (src (v₀ (x.tupleAt j))).2 <;> simp [g,level,eq_comm]
 

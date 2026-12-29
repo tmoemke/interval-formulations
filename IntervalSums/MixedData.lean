@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MixedCommon
-import IntervalSums.MachineCommonData
-import IntervalSums.MachineRatPTNat
+module
+
+public import IntervalSums.MixedCommon
+public import IntervalSums.MachineCommonData
+public import IntervalSums.MachineRatPTNat
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The binary interface between the report graph and the pivot rules -/
 namespace IntervalSums.MixedPivot

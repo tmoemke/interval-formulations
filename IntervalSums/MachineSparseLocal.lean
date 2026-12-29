@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSparseRound
+module
+
+public import IntervalSums.MachineSparseRound
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Accuracy and structural size of the ordinary branch with new norm weights -/
 namespace IntervalSums.TurnRead.Physical.Build.Closed

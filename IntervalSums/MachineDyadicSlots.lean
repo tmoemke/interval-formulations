@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineDyadicPeak
-import IntervalSums.MachineDyadicSource
-import IntervalSums.CutSizeSlots
+module
+
+public import IntervalSums.MachineDyadicPeak
+public import IntervalSums.MachineDyadicSource
+public import IntervalSums.CutSizeSlots
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Computing the slot map by summing the earlier largest increments

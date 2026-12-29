@@ -1,4 +1,14 @@
-import IntervalSums.SignedLabels
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.SignedLabels
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Deterministic experiments and signed label tests
@@ -151,7 +161,6 @@ theorem parallel {Q D : Type} {S : Experiment Q D} {w : D → ℝ} {y : Q → �
   refine sum_congr rfl fun z _ => ?_
   have hz := congrArg (fun r => w (S.code K.toRight z) * r * S.factor K.toRight z)
     (he (S.value K.toRight z))
-  dsimp only at hz
   simp only [mean,mul_sum,sum_mul] at hz
   refine Eq.trans ?_ (hz.trans ?_)
   · exact sum_congr rfl fun i _ => by ring

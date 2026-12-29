@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineOrdRaw
-import IntervalSums.MachineTreeScalar
-import IntervalSums.RationalDP
-import IntervalSums.MachineCatalogSource
+module
+
+public import IntervalSums.MachineOrdRaw
+public import IntervalSums.MachineTreeScalar
+public import IntervalSums.RationalDP
+public import IntervalSums.MachineCatalogSource
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Emission and exact rational charge of a scalar rule -/
 namespace IntervalSums.Machine.ScalarRaw

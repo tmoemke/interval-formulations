@@ -1,6 +1,16 @@
-import IntervalSums.GramEnumerateBranch
-import IntervalSums.GramEnumerateExtraList
-import IntervalSums.RationalSize
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramEnumerateBranch
+public import IntervalSums.GramEnumerateExtraList
+public import IntervalSums.RationalSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Multiplicities in the source and address enumerators
@@ -30,7 +40,7 @@ theorem prod_bound {J : Type} [Fintype J] {f : J → ℕ}
     (hc : Fintype.card J = k) (hf : ∀ j, Within (2^u) (f j) l) :
     Within (2^u) (∏ j, f j) (l*k) := by
   rw [Within,pow_mul,← hc,← card_univ,← prod_const]
-  exact prod_le_prod (fun _ _ => Nat.zero_le _) (fun j _ => hf j)
+  exact prod_le_prod₀ (fun _ _ => Nat.zero_le _) (fun j _ => hf j)
 
 def candidates (small : Bool) (n M : ℕ) (d : Fin (IntervalSums.Full.cap m))
     (W : PhysicalHeader) : ℕ :=

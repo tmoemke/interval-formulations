@@ -1,5 +1,15 @@
-import IntervalSums.Flow
-import Mathlib.Algebra.BigOperators.Fin
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Flow
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Recovering three labels from six mark requests
@@ -117,7 +127,7 @@ theorem recover (h : Consistent Q C) {a b c : ℕ} (ha : a ≤ Q) (hb : b ≤ Q)
   rw [sum_tail (fun i => C i b c) a ha,h.last₁,sub_zero]
 
 theorem total (h : Consistent Q C) : (law h).avg (fun _ => 1) = C 0 0 0 := by
-  simpa [tail] using recover h (Nat.zero_le _) (Nat.zero_le _) (Nat.zero_le _)
+  simpa [show @tail Q 0 0 0 = fun _ => 1 by funext x; simp [tail]] using recover h (Nat.zero_le _) (Nat.zero_le _) (Nat.zero_le _)
 
 def bitAt (i u : ℕ) : ℝ := if i ≤ u then 1 else 0
 

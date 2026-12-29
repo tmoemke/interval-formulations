@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineYieldRoom
-import IntervalSums.MachineYieldRecord
-import IntervalSums.MachineSinglePhysical
+module
+
+public import IntervalSums.MachineYieldRoom
+public import IntervalSums.MachineYieldRecord
+public import IntervalSums.MachineSinglePhysical
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Compiling a record at the full resolution of one distance -/
 namespace IntervalSums.Machine.Yield

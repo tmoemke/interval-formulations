@@ -1,6 +1,16 @@
-import IntervalSums.PairTarget
-import IntervalSums.PairAddressCopy
-import IntervalSums.PairLengths
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PairTarget
+public import IntervalSums.PairAddressCopy
+public import IntervalSums.PairLengths
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Shared observations and address labels at the two ends of an edge

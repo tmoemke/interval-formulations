@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineRatPT
-import Mathlib.Data.Rat.Lemmas
+module
+
+public import IntervalSums.MachineRatPT
+public import Mathlib.Data.Rat.Lemmas
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reciprocal and division

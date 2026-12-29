@@ -1,4 +1,14 @@
-import IntervalSums.BandRestriction
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.BandRestriction
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Search agreement across different walk budgets
@@ -183,8 +193,8 @@ theorem one_path (hi : i ∈ x.kept K) (hi' : i ∈ x.kept J)
     (hp : Compatible x {i} {i} p q y z) :
     proxy x p t m y i = proxy x q t m z i ∧
       entry t F hk p y i = entry t G hj q z i := by
-  have h₁ : ({i} : Finset (Fin x.size)).card ≤ s := by simpa using F.pos
-  have h₂ : ({i} : Finset (Fin x.size)).card ≤ s' := by simpa using G.pos
+  have h₁ : ({i} : Finset (Fin x.size)).card ≤ s := by simpa using Nat.succ_le_of_lt F.pos
+  have h₂ : ({i} : Finset (Fin x.size)).card ≤ s' := by simpa using Nat.succ_le_of_lt G.pos
   have hm := x.subset_kept {i} (mem_singleton_self i)
   refine ⟨same t F G h₁ h₂ hp hm hm,?_⟩
   exact (entry_eq t F F hk h₁ (Compatible.refl ..) hi hm).trans

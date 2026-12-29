@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.ReportBranches
-import IntervalSums.ReportRateChoice
-import IntervalSums.MixedMachine
+module
+
+public import IntervalSums.ReportBranches
+public import IntervalSums.ReportRateChoice
+public import IntervalSums.MixedMachine
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The LP, the one-objective grammar and the recovered solution
 The sign of the penalty is important. A witness for the smaller capacities

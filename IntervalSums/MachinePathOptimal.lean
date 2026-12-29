@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachinePathDP
-import IntervalSums.CutLongest
+module
+
+public import IntervalSums.MachinePathDP
+public import IntervalSums.CutLongest
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Exact scores, path witnesses and infeasibility

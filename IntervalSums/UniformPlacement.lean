@@ -1,6 +1,16 @@
-import IntervalSums.UniformSkeleton
-import IntervalSums.GridWatch
-import IntervalSums.UniformFamilySize
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformSkeleton
+public import IntervalSums.GridWatch
+public import IntervalSums.UniformFamilySize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The same physical rows for all endpoint codes

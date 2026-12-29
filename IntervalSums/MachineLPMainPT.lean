@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPMain
-import IntervalSums.MachineLPFrameBuild
+module
+
+public import IntervalSums.MachineLPMain
+public import IntervalSums.MachineLPFrameBuild
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Tape compilation of both main column families -/
 namespace IntervalSums.Machine.GramLP

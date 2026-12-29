@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveBatchPT
-import IntervalSums.AdaptiveScaleTapes
+module
+
+public import IntervalSums.AdaptiveBatchPT
+public import IntervalSums.AdaptiveScaleTapes
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Theorem 12 on four tapes
 All input numbers are binary. In particular neither the padded height nor

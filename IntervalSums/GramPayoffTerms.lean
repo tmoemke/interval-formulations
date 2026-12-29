@@ -1,5 +1,15 @@
-import IntervalSums.GramPayoffCopy
-import IntervalSums.GramBuildWitness
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramPayoffCopy
+public import IntervalSums.GramBuildWitness
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Support and cancellation in the signed tuple table

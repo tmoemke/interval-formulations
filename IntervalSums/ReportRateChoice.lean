@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.ReportTable
-import IntervalSums.MixedSize
-import IntervalSums.AdaptiveCapTapes
-import IntervalSums.MachineVectorBudgetRational
+module
+
+public import IntervalSums.ReportTable
+public import IntervalSums.MixedSize
+public import IntervalSums.AdaptiveCapTapes
+public import IntervalSums.MachineVectorBudgetRational
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The binary decision between finite and maximum-norm reports
 The integer q is zero for exact uniform reports. On the finite branch

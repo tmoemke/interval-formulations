@@ -1,5 +1,15 @@
-import IntervalSums.BandTable
-import IntervalSums.BandRisk
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.BandTable
+public import IntervalSums.BandRisk
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Realizing the local equations by deterministic assignments

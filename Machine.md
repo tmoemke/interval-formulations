@@ -654,9 +654,9 @@ The [license text](LICENSE) accompanies the adaptation.
 
 [WTAP's tidy machine](https://github.com/Alimi-Moemke-Research/wtap-lean/blob/6df0fc79ac653f3561065491e1ebe4af4421e2c4/Uniform/Frontier/Tidy.lean)
 and [MAP's polynomial time contract](https://github.com/Alimi-Moemke-Research/map-lean/blob/d1fac5a05e76a8e84a28f5813fb21806037dd7a6/Challenge.lean)
-use the Cslib multitape development in Lean 4.37. The interval project pins
-Lean 4.28. The local machine semantics and simulation proof use the standard
-library of this version. No equivalence to a Cslib machine is assumed.
+use the Cslib multitape development in Lean 4.37. Here the local machine
+semantics and simulation proof use the Lean 4.37 standard library. No
+equivalence to a Cslib machine is assumed.
 
 Build the entry points from the repository root with
 

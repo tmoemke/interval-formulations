@@ -1,5 +1,15 @@
-import IntervalSums.PacketExactArms
-import IntervalSums.GramGeoPacketVerifierPrediction
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketExactArms
+public import IntervalSums.GramGeoPacketVerifierPrediction
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Every actual neighboring pair has an enabled arm

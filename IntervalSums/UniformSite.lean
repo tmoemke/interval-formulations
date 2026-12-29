@@ -1,6 +1,16 @@
-import IntervalSums.PacketSignedTag
-import IntervalSums.PacketSignedSites
-import IntervalSums.PacketMarkOriginStart
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketSignedTag
+public import IntervalSums.PacketSignedSites
+public import IntervalSums.PacketMarkOriginStart
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Recovering site fees from a single source block

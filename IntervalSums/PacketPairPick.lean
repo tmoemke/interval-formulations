@@ -1,7 +1,17 @@
-import IntervalSums.PacketPairSample
-import IntervalSums.PacketMarkGate
-import IntervalSums.PacketSelectedNodes
-import IntervalSums.PacketMarkOriginArms
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketPairSample
+public import IntervalSums.PacketMarkGate
+public import IntervalSums.PacketSelectedNodes
+public import IntervalSums.PacketMarkOriginArms
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The source occurrences used in the comparison estimate

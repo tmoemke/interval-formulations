@@ -1,6 +1,16 @@
-import IntervalSums.PivotDeletion
-import IntervalSums.Overlay
-import IntervalSums.WideAllocation
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PivotDeletion
+public import IntervalSums.Overlay
+public import IntervalSums.WideAllocation
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Several overlapping lists of one description

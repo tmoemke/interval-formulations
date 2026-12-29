@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineDyadicPack
-import IntervalSums.MachineWordsSolve
+module
+
+public import IntervalSums.MachineDyadicPack
+public import IntervalSums.MachineWordsSolve
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Signed optimization from the original increments

@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineYieldDirectReady
-import IntervalSums.MachineSingleSite
-import IntervalSums.MachineYieldRows
+module
+
+public import IntervalSums.MachineYieldDirectReady
+public import IntervalSums.MachineSingleSite
+public import IntervalSums.MachineYieldRows
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Joining address, incidence and cost readers -/
 namespace IntervalSums.Machine.GramLP

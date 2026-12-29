@@ -1,5 +1,15 @@
-import IntervalSums.ListCode
-import Mathlib.Data.Nat.Sqrt
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.ListCode
+public import Mathlib.Data.Nat.Sqrt
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Number of retained nodes in a pruned anchor description
@@ -75,7 +85,7 @@ private theorem block_sum (hD : 0 < D) (M B : ℕ) (v : ℕ → ℕ)
     (h : ∀ i < M, D * 2 ^ (i / (4 * D)) * v i ≤ B) :
     ∑ i ∈ range M, v i ≤ 8 * B := by
   induction M using Nat.strong_induction_on generalizing v B with
-  | h M ih =>
+  | ind M ih =>
     by_cases hm : M ≤ 4 * D
     · exact (initial_block hD v hm h).trans (by omega)
     have h₁ := initial_block (B := B) hD v (le_refl (4 * D))

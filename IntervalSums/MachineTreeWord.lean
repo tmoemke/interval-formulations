@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineTreeSolve
-import IntervalSums.MachinePathEdges
-import IntervalSums.EnumerateRecovery
+module
+
+public import IntervalSums.MachineTreeSolve
+public import IntervalSums.MachinePathEdges
+public import IntervalSums.EnumerateRecovery
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Recovering the word from the optimal derivation

@@ -143,18 +143,31 @@ the projection to original arc names.
 With Lean installed through elan, run the following commands at the repository root.
 
 ```sh
-lake exe cache get
+lake exe cache get IntervalSums.lean Challenge.lean Solution.lean
 lake build
 lake env lean Checks.lean
 ```
 
-The project pins Lean and mathlib to v4.28.0. The only direct mathematical dependency is [mathlib](https://github.com/leanprover-community/mathlib4/tree/v4.28.0), which uses the Apache 2.0 license. [Checks.lean](Checks.lean) inspects the axiom dependencies of the project's theorem declarations and tests examples with tied marks, negative costs, an infeasible transition, binary multiplicities and the two-pivot example in Section 2.3.
+The project pins Lean and mathlib to v4.37.0. The only direct mathematical dependency is [mathlib](https://github.com/leanprover-community/mathlib4/tree/v4.37.0), which uses the Apache 2.0 license. [Checks.lean](Checks.lean) inspects the axiom dependencies of the project's theorem declarations and tests examples with tied marks, negative costs, an infeasible transition, binary multiplicities and the two-pivot example in Section 2.3.
+
+## Palomar
+
+The same project provides the [independent statements](Challenge.lean) and [their proofs](Solution.lean). The [comparison](comparator.json) checks two results.
+
+| Declaration | Scope |
+| --- | --- |
+| `IntervalSums.Palomar.upper` | Theorem 1, the size of the joint formulation with exact letter marginals |
+| `IntervalSums.Palomar.lower` | Theorem 3, the lower bound for binary instances with distinct left endpoints |
+
+Both proofs use the library built above. The full library also contains the adaptive cuts, capacity constraints and four-tape running times. These results lie outside the two statements selected for comparison. The [metadata](formalization.yaml) gives the precise hypotheses.
+
+To build the comparison, run `lake build Challenge Solution`. The two modules declare the same names in separate environments. The Challenge uses only mathlib and leaves two proof placeholders. The Solution imports the library and proves both statements independently of the Challenge. The default `lake build` builds the library and Solution.
+
+On Linux with bubblewrap available, run [`bash check-palomar.sh`](check-palomar.sh) from the repository root. Set `RUN_NANODA=1` for the additional NanoDa replay. The [manual preflight](.github/workflows/palomar-preflight.yml) runs on `main`.
 
 ## Citation and reuse
 
 The [citation file](CITATION.cff) records version 1.0.0 of the Lean formalization. Please cite the version or commit you checked.
-
-The [Palomar comparison](https://github.com/tmoemke/interval-formulations/tree/palomar) covers the size bound in Theorem 1 and the lower bound in Theorem 3 on Lean 4.37. The full development on `main` uses Lean 4.28 and includes the adaptive cuts, capacities and four-tape running times.
 
 This project is licensed under the [Apache License 2.0](LICENSE). The [notices](NOTICE) describe reuse from the WTAP project.
 

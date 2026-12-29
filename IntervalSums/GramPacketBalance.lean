@@ -1,7 +1,17 @@
-import IntervalSums.GramLegalScore
-import IntervalSums.GramOrdinaryMarkTransfer
-import IntervalSums.GramOrdinaryMarks
-import IntervalSums.GramLegalMarksDecode
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramLegalScore
+public import IntervalSums.GramOrdinaryMarkTransfer
+public import IntervalSums.GramOrdinaryMarks
+public import IntervalSums.GramLegalMarksDecode
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Comparing sampled scores under the same seed

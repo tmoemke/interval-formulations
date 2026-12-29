@@ -1,5 +1,15 @@
-import IntervalSums.PairAddressUnary
-import IntervalSums.PairLengths
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PairAddressUnary
+public import IntervalSums.PairLengths
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Deleting both outgoing lists at a terminal computation

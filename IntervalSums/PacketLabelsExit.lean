@@ -1,6 +1,16 @@
-import IntervalSums.PacketLabelsLocal
-import IntervalSums.PacketOwn
-import IntervalSums.PacketVerifierTree
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketLabelsLocal
+public import IntervalSums.PacketOwn
+public import IntervalSums.PacketVerifierTree
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Terminal contributions read from one tuple

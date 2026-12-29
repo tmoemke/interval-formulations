@@ -1,5 +1,15 @@
-import IntervalSums.DistanceMeet
-import IntervalSums.GridPhysical
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.DistanceMeet
+public import IntervalSums.GridPhysical
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The source of a live computation

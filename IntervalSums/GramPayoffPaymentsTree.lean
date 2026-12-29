@@ -1,6 +1,16 @@
-import IntervalSums.PacketLabelsSubtree
-import IntervalSums.GramPayoffPayments
-import IntervalSums.GramGeoPacketVerifierTree
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketLabelsSubtree
+public import IntervalSums.GramPayoffPayments
+public import IntervalSums.GramGeoPacketVerifierTree
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Cancellation of child payments on the whole tree

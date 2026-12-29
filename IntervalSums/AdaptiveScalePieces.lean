@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveScaleTree
-import IntervalSums.AdaptiveCellPT
+module
+
+public import IntervalSums.AdaptiveScaleTree
+public import IntervalSums.AdaptiveCellPT
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Emitting one weighted breakpoint per occupied node -/
 namespace IntervalSums.AdaptiveScale.Carry

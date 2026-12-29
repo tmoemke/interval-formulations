@@ -1,4 +1,14 @@
-import IntervalSums.Comparison
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Comparison
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Request indices and joint codes
@@ -57,7 +67,7 @@ theorem height_bound (hU : 1 < U) : 2^Nat.clog 2 U ≤ 2*U := by
     by_contra! h
     rw [show Nat.clog 2 U = 0 by omega,pow_zero] at hu
     omega
-  have hp := Nat.pow_pred_clog_lt_self (by decide : 1 < 2) hU
+  have hp := Nat.pow_pred_clog_lt_self 2 hU
   rw [← Nat.succ_pred_eq_of_pos hh,pow_succ']
   exact Nat.mul_le_mul_left 2 hp.le
 

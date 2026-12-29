@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MixedChoose
+module
+
+public import IntervalSums.MixedChoose
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The common letter certifies the service decision and the reported value -/
 namespace IntervalSums.MixedPivot
@@ -66,6 +75,7 @@ theorem length_le (ts : List (Act X B)) (i : I) :
   | nil => simp
   | cons t ts ih =>
     rw [List.filterMap_cons,List.map_cons,List.sum_cons]
+    simp only [ticket] at ih
     rcases t with ⟨p,e⟩|⟨p,k,y⟩|p <;> simp only [ticket,visit]
     · exact ih.trans (Nat.le_add_left _ _)
     · by_cases he : p.offers.get k = i

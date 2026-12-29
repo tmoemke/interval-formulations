@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineEndResult
-import IntervalSums.CorollaryParameters
+module
+
+public import IntervalSums.MachineEndResult
+public import IntervalSums.CorollaryParameters
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Time and space at the endpoint rate -/
 namespace IntervalSums.Machine.GramLP.Endpoint

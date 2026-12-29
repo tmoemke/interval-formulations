@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSparseFirst
-import IntervalSums.MachineSparseSecond
+module
+
+public import IntervalSums.MachineSparseFirst
+public import IntervalSums.MachineSparseSecond
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Decoding the complete ordinary and supplemental test families -/
 namespace IntervalSums.TurnRead.Physical.Build.AnchorProof

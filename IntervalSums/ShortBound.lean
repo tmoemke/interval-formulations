@@ -1,5 +1,15 @@
-import IntervalSums.ExactFlow
-import IntervalSums.CompactSize
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.ExactFlow
+public import IntervalSums.CompactSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The common formulation for short words

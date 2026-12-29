@@ -1,6 +1,16 @@
-import IntervalSums.InheritedNotes
-import IntervalSums.GramGeoVerificationNote
-import IntervalSums.GramGeoArmPresenceTrace
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.InheritedNotes
+public import IntervalSums.GramGeoVerificationNote
+public import IntervalSums.GramGeoArmPresenceTrace
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Inherited verification entries across arbitrary joins

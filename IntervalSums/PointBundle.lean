@@ -1,5 +1,15 @@
-import IntervalSums.JointBundle
-import IntervalSums.PointLabels
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.JointBundle
+public import IntervalSums.PointLabels
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reading a deterministic family with different source types

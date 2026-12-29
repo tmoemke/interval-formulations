@@ -1,6 +1,16 @@
-import IntervalSums.SourceAssembly
-import IntervalSums.OccurrenceOnce
-import IntervalSums.RolePlan
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.SourceAssembly
+public import IntervalSums.OccurrenceOnce
+public import IntervalSums.RolePlan
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The tuple catalogue on the shifted interval grammar

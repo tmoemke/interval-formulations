@@ -1,6 +1,16 @@
-import IntervalSums.GramTestOps
-import IntervalSums.GramSite
-import IntervalSums.PacketSignedTag
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramTestOps
+public import IntervalSums.GramSite
+public import IntervalSums.PacketSignedTag
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Physical spans and rank buckets at fixed addresses

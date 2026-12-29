@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPMatrix
-import IntervalSums.MachineSingleTests
+module
+
+public import IntervalSums.MachineLPMatrix
+public import IntervalSums.MachineSingleTests
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Compiling the two families of application-specific readers

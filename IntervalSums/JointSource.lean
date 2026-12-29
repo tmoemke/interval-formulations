@@ -1,5 +1,15 @@
-import IntervalSums.JointTable
-import IntervalSums.PhysicalRows
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.JointTable
+public import IntervalSums.PhysicalRows
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Shared marks in a local table

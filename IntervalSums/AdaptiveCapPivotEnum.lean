@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MixedPivot
-import IntervalSums.MachineSingleSum
-import IntervalSums.AdaptiveCapProductPT
+module
+
+public import IntervalSums.MixedPivot
+public import IntervalSums.MachineSingleSum
+public import IntervalSums.AdaptiveCapProductPT
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Enumerating first-open pivots, scan positions and decisions
 The finite lists include all legal pivots. A scan enumerates just the

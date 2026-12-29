@@ -1,6 +1,16 @@
-import IntervalSums.Separation
-import IntervalSums.CompactLP
-import IntervalSums.CompactSize
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Separation
+public import IntervalSums.CompactLP
+public import IntervalSums.CompactSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # An alternative bound when a query has few addresses

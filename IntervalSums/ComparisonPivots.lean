@@ -1,6 +1,16 @@
-import IntervalSums.ComparisonSearch
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.ComparisonSearch
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Pivot errors under local pair marginals
@@ -76,7 +86,7 @@ theorem propagate {depth : Fin n → ℕ} {e b : Fin n → ℝ} (hb : ∀ i, 0 �
   have aux (r : ℕ) (u : Fin n) (hu : depth u < r) :
       e u ≤ ∑ j ∈ univ.filter (fun j => depth j < r), b j := by
     induction r using Nat.strong_induction_on generalizing u with
-    | h r ih =>
+    | ind r ih =>
       cases r with
       | zero => omega
       | succ r =>

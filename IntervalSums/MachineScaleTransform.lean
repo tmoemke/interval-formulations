@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScaleCompress
-import IntervalSums.MachineScalePrepare
-import IntervalSums.RationalGrid
+module
+
+public import IntervalSums.MachineScaleCompress
+public import IntervalSums.MachineScalePrepare
+public import IntervalSums.RationalGrid
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Accesses to the prepared scale table

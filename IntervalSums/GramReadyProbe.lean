@@ -1,6 +1,16 @@
-import IntervalSums.GramReadyPosition
-import IntervalSums.GramReadyScript
-import IntervalSums.UniformBinSize
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramReadyPosition
+public import IntervalSums.GramReadyScript
+public import IntervalSums.UniformBinSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reading a proposed endpoint response using rational arithmetic

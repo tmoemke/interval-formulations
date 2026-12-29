@@ -1,5 +1,15 @@
-import IntervalSums.GramRationalAlphabet
-import IntervalSums.UniformResources
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalAlphabet
+public import IntervalSums.UniformResources
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Counting the padded layer and frame alphabets
@@ -88,7 +98,7 @@ theorem frame_bound (p : FramePlan n m M e) (R : Resources n m M N Q u) :
   letI : ∀ b, ∀ s, Fintype (p s b).Column := fun b s => (p s b).alphabet
   rw [Column,Nat.card_pi,Nat.mul_comm e,pow_mul]
   conv_rhs => rw [← Fintype.card_fin e,← card_univ,← prod_const]
-  apply prod_le_prod (fun _ _ => Nat.zero_le _) (fun b _ => ?_)
+  apply prod_le_prod₀ (fun _ _ => Nat.zero_le _) (fun b _ => ?_)
   rw [Nat.card_sigma]
   refine (sum_le_card_nsmul _ _ _ (fun s _ => (p s b).layer_bound R)).trans ?_
   rw [card_univ,smul_eq_mul,← Nat.card_eq_fintype_card]

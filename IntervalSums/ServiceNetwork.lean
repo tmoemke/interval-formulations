@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.ServiceBase
-import IntervalSums.ServiceIntegral
+module
+
+public import IntervalSums.ServiceBase
+public import IntervalSums.ServiceIntegral
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Intervals as a circulation

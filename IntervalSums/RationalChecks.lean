@@ -1,4 +1,14 @@
-import IntervalSums.RationalDemand
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.RationalDemand
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Bounded loops for the annotation checks
@@ -45,7 +55,6 @@ def checkCorrect (b : Tag n m) (T : Marks.Tree) (e l u : ℕ) :
   unfold Protocol.correct
   refine checkAll m e (fun k d p i => (task P L w b e l k d p i).holds T e l u) ?_
   intro k d p i
-  dsimp only
   rw [← C.request_eq]
   exact checkHolds ..
 

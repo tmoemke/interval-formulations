@@ -1,4 +1,14 @@
-import IntervalSums.CatalogueRound
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.CatalogueRound
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The inside estimate follows from the outside estimate
@@ -29,7 +39,9 @@ theorem letter_extreme (x : Word n A) {u : D → ℝ}
     let j := (i,y.val i)
     have h := congrArg (fun z => z.1 j) he
     change (Lift.mean p (features X)).1 j = letters x j at h
-    simp only [Lift.mean,features,Prod.fst_sum,Prod.smul_fst,sum_apply,Pi.smul_apply,
+    simp only [Lift.mean,features,Prod.fst_sum,Prod.smul_fst] at h
+    rw [Finset.sum_apply] at h
+    simp only [Pi.smul_apply,
       smul_eq_mul] at h
     have hu := single_le_sum (f := fun z => p z * letters z.val j)
       (fun z _ => mul_nonneg (hp.nonneg _) (by unfold letters; split <;> norm_num)) (mem_univ y)

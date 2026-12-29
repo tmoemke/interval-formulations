@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineWordsTests
-import IntervalSums.MachineDyadicQuery
-import IntervalSums.MachinePathNames
+module
+
+public import IntervalSums.MachineWordsTests
+public import IntervalSums.MachineDyadicQuery
+public import IntervalSums.MachinePathNames
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Computing the penalty on an expanded transition

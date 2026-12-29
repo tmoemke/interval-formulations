@@ -1,6 +1,16 @@
-import IntervalSums.PacketTrueFlow
-import IntervalSums.PacketTrueAverage
-import IntervalSums.PacketScore
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketTrueFlow
+public import IntervalSums.PacketTrueAverage
+public import IntervalSums.PacketScore
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The population price of a truthful derivation

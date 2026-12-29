@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.CutVector
-import IntervalSums.CutWordFlow
+module
+
+public import IntervalSums.CutVector
+public import IntervalSums.CutWordFlow
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Theorem 17. From an acyclic recursion to the joint formulation
@@ -136,7 +145,9 @@ theorem output_eq {w : X → Result T A} {y : X → Y} {fail : X → I → ℕ}
        ((fun d => ∑ t, a t * O.exact d t), (fun i => ∑ t, a t * O.reward i t)) := by
   apply Prod.ext
   · funext d
-    simp only [mean,Prod.fst_sum,Prod.smul_mk,sum_apply,Pi.smul_apply,smul_eq_mul]
+    simp only [mean,Prod.fst_sum,Prod.smul_mk]
+    rw [Finset.sum_apply]
+    simp only [Pi.smul_apply,smul_eq_mul]
     rw [← ha]
     exact sum_congr rfl fun x _ => congrArg (π x * ·) ((read x).exact d).symm
   · funext i

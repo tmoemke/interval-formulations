@@ -1,11 +1,21 @@
-import IntervalSums.GramReaderCostProgram
-import IntervalSums.GramReaderCostGrammar
-import IntervalSums.GramReaderCostVisits
-import IntervalSums.GramReaderCostWidth
-import IntervalSums.GramReaderCostBatch
-import IntervalSums.GramBatchUniform
-import IntervalSums.GramInputReadersPrint
-import IntervalSums.GramReadyInput
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramReaderCostProgram
+public import IntervalSums.GramReaderCostGrammar
+public import IntervalSums.GramReaderCostVisits
+public import IntervalSums.GramReaderCostWidth
+public import IntervalSums.GramReaderCostBatch
+public import IntervalSums.GramBatchUniform
+public import IntervalSums.GramInputReadersPrint
+public import IntervalSums.GramReadyInput
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The two rational printer branches with the complete table charge

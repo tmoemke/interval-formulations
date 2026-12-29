@@ -1,6 +1,16 @@
-import IntervalSums.GramDivisor
-import IntervalSums.GramReaderSigns
-import IntervalSums.GramDirect
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramDivisor
+public import IntervalSums.GramReaderSigns
+public import IntervalSums.GramDirect
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A common weight bound for the direct and output coordinates

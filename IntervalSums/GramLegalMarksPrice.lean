@@ -1,6 +1,16 @@
-import IntervalSums.GramLegalMarksPool
-import IntervalSums.GramLegalMarks
-import IntervalSums.GramPacketPrice
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramLegalMarksPool
+public import IntervalSums.GramLegalMarks
+public import IntervalSums.GramPacketPrice
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Mark search bounds for the projected packet sampler

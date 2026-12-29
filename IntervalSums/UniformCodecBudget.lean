@@ -1,5 +1,15 @@
-import IntervalSums.UniformCodecLoss
-import IntervalSums.PacketSignedMean
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformCodecLoss
+public import IntervalSums.PacketSignedMean
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Signed budgets for the coded endpoint policy

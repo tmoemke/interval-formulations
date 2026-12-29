@@ -1,5 +1,15 @@
-import IntervalSums.GramLegalTallyPlan
-import IntervalSums.GramSliceRoute
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramLegalTallyPlan
+public import IntervalSums.GramSliceRoute
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # One verifier per occupied block in an arbitrary legal tree

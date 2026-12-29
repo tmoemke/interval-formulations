@@ -1,5 +1,15 @@
-import IntervalSums.GramRationalNonneg
-import IntervalSums.UniformFamilyKey
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalNonneg
+public import IntervalSums.UniformFamilyKey
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Coverage of the compressed endpoint table by padded readers
@@ -55,7 +65,7 @@ theorem offer_compressed (F : GridFit.Family m M 16 Ω Label Key)
     _ g (hv v) (ha v w z.1 z.2.1) hh (fun ω => by
       dsimp only [key_table,GridFit.Family.table,Uniform.records,GridFit.Family.records,
         GridFit.Family.On,g,u,v,w]
-      rw [hk]
+      simp only [hk]
       split
       · rename_i h
         split

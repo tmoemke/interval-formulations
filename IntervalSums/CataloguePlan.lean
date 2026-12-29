@@ -1,6 +1,16 @@
-import IntervalSums.CatalogueEdges
-import IntervalSums.CatalogueRound
-import IntervalSums.TurnReadExact
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.CatalogueEdges
+public import IntervalSums.CatalogueRound
+public import IntervalSums.TurnReadExact
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Constructing a rounding plan from decorated interval transitions

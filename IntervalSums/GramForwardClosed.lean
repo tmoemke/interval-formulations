@@ -1,7 +1,17 @@
-import IntervalSums.GramForward
-import IntervalSums.GramEmit
-import IntervalSums.GramInputReaders
-import IntervalSums.PacketCommon
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramForward
+public import IntervalSums.GramEmit
+public import IntervalSums.GramInputReaders
+public import IntervalSums.PacketCommon
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Accuracy for all convex combinations of accepted words

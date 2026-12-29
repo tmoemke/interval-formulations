@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineDyadicSolve
-import IntervalSums.CutJointSolve
+module
+
+public import IntervalSums.MachineDyadicSolve
+public import IntervalSums.CutJointSolve
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Scalar optimization on the generated vector graph

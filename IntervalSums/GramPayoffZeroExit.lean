@@ -1,6 +1,16 @@
-import IntervalSums.PacketZero
-import IntervalSums.GramPayoffTariffTree
-import IntervalSums.GramPayoffLabelsExit
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketZero
+public import IntervalSums.GramPayoffTariffTree
+public import IntervalSums.GramPayoffLabelsExit
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Exact payment of the zero-source term at a stop

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScalePass
-import IntervalSums.MachineWordsLookup
+module
+
+public import IntervalSums.MachineScalePass
+public import IntervalSums.MachineWordsLookup
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reading a scalar report

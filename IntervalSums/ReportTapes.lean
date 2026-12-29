@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.ReportPipeline
-import IntervalSums.ReportRateRows
+module
+
+public import IntervalSums.ReportPipeline
+public import IntervalSums.ReportRateRows
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Theorem 17 and Corollary 18 on four tapes
 The exponent and finite control are uniform over an entire family
@@ -41,7 +50,7 @@ tape. The final time bounds use the length of that tape itself. -/
 theorem source_length (c : ℕ) :
     n + Fintype.card I + 2 ≤ (p.sourceTape c).length := by
   have t {A : Type} (e : A → Tape) (l : List A) : l.length ≤ (table e l).length := by
-    simpa only [List.length_map] using rows_length (l.map e)
+    simpa only [List.length_map] using! rows_length (l.map e)
   have f : n+1 ≤ p.capacities.length := by
     unfold capacities
     apply le_trans _ (t _ _)

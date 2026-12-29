@@ -1,5 +1,15 @@
-import IntervalSums.PacketRawPayoff
-import IntervalSums.PacketRawArgument
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketRawPayoff
+public import IntervalSums.PacketRawArgument
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Comparing one predicted, raw or exact argument

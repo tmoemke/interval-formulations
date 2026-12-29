@@ -1,10 +1,20 @@
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.List.Nodup
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.List.FinRange
-import Mathlib.Tactic.Ring
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.List.Nodup
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Executable complete lists

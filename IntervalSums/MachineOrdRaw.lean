@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineOrdRule
-import IntervalSums.MachineScalarRawGraph
+module
+
+public import IntervalSums.MachineOrdRule
+public import IntervalSums.MachineScalarRawGraph
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Ordinary legality from the original scalar request

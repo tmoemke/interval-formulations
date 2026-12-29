@@ -1,6 +1,16 @@
-import IntervalSums.PatternRolesEdge
-import IntervalSums.TurnRead
-import IntervalSums.FlowObserve
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PatternRolesEdge
+public import IntervalSums.TurnRead
+public import IntervalSums.FlowObserve
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # List indices at the three ports of an occupied tuple

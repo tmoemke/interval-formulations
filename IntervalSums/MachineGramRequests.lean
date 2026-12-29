@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineGramDecode
+module
+
+public import IntervalSums.MachineGramDecode
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The list of distinct comparison requests
@@ -15,12 +24,16 @@ noncomputable section
 set_option exponentiation.threshold 8192
 
 def realize (U : ℕ) (v : Code (steps U)) : Upper.Uniform.Request U :=
-  ⟨decode (Nat.clog 2 U) v,Finset.mem_image.mpr ⟨v,Finset.mem_univ _,rfl⟩⟩
+  ⟨decode (Nat.clog 2 U) v,by
+    simp only [Comparison.requests, Finset.mem_image]
+    exact ⟨v,Finset.mem_univ _,rfl⟩⟩
 
 def distinct (U : ℕ) := ((patterns (steps U)).values.entries.map (realize U)).dedup
 
 theorem distinct_complete (U : ℕ) (r : Upper.Uniform.Request U) : r ∈ distinct U := by
-  obtain ⟨v,_,hv⟩ := Finset.mem_image.mp r.property
+  have hr := r.property
+  simp only [Comparison.requests, Finset.mem_image] at hr
+  obtain ⟨v,_,hv⟩ := hr
   exact List.mem_dedup.mpr (List.mem_map.mpr
     ⟨v,(patterns (steps U)).values.listed v,Subtype.ext hv⟩)
 

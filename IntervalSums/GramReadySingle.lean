@@ -1,7 +1,17 @@
-import IntervalSums.GramReadyDown
-import IntervalSums.GramReadyCheck
-import IntervalSums.GramInputReadersArmBase
-import IntervalSums.GramInputReadersSite
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramReadyDown
+public import IntervalSums.GramReadyCheck
+public import IntervalSums.GramInputReadersArmBase
+public import IntervalSums.GramInputReadersSite
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The gate at any physical position of a legal derivation

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachinePathOptimal
-import IntervalSums.MachineDivApply
+module
+
+public import IntervalSums.MachinePathOptimal
+public import IntervalSums.MachineDivApply
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Unpacking a path on tape

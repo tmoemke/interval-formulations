@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveTapes
-import IntervalSums.AdaptiveScaleMidpoint
+module
+
+public import IntervalSums.AdaptiveTapes
+public import IntervalSums.AdaptiveScaleMidpoint
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Theorem 12 along every history of adaptive choices
 The induction is on the path to the state. Neither the order of visiting
@@ -72,7 +81,8 @@ def limit (exactCap : Bool) (C n T : ℕ) :=
 the physical load. In either convention it is imposed only at each pivot. -/
 inductive Reach (exactCap : Bool) (C n T : ℕ) : Cell → View → Load → Prop
   | start : Reach exactCap C n T ⟨1,n⟩ View.zero (fun _ _ => 0)
-  | next {J v f j l} (path : Reach exactCap C n T J v f) (hj : J.Has j)
+  | next {J : Cell} {v : View} {f : Load} {j : ℕ} {l : List Choice}
+      (path : Reach exactCap C n T J v f) (hj : J.Has j)
       (ok : legal J j l)
       (cap : (if exactCap then f true j + f false j else v.total (padded n) j) +
          introduced l j ≤ T) (d : Bool) :

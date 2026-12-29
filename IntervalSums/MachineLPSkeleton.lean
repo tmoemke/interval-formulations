@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPPlace
-import IntervalSums.MachineGramDecode
+module
+
+public import IntervalSums.MachineLPPlace
+public import IntervalSums.MachineGramDecode
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Projecting the public part of a header -/
 namespace IntervalSums.Machine.Gate

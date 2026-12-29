@@ -1,5 +1,15 @@
-import IntervalSums.BandDescriptors
-import Mathlib.Data.List.NodupEquivFin
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.BandDescriptors
+public import Mathlib.Data.List.NodupEquivFin
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Paths of the retained marks, in mark order

@@ -1,5 +1,15 @@
-import IntervalSums.UniformRaw
-import IntervalSums.PacketSupplement
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformRaw
+public import IntervalSums.PacketSupplement
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A finite alphabet for all nonzero supplemental observations

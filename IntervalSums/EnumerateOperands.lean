@@ -1,8 +1,18 @@
-import IntervalSums.EnumerateScaleProducts
-import IntervalSums.EnumerateScanProducts
-import IntervalSums.EnumerateGridProducts
-import IntervalSums.EnumerateLabelBits
-import IntervalSums.EnumerateCached
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.EnumerateScaleProducts
+public import IntervalSums.EnumerateScanProducts
+public import IntervalSums.EnumerateGridProducts
+public import IntervalSums.EnumerateLabelBits
+public import IntervalSums.EnumerateCached
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Common polynomial budget for the numerical routines

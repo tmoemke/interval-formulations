@@ -1,5 +1,15 @@
-import IntervalSums.EnumerateScaleBits
-import IntervalSums.RationalNames
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.EnumerateScaleBits
+public import IntervalSums.RationalNames
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Bit lengths of grid coordinates and names

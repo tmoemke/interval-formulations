@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineWalkFill
-import IntervalSums.MachineGramRequests
+module
+
+public import IntervalSums.MachineWalkFill
+public import IntervalSums.MachineGramRequests
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Enumerating the cut vectors and shared request lists -/
 namespace IntervalSums.Machine.Physical.Walk

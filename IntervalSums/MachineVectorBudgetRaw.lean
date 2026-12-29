@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineVectorGraph
-import IntervalSums.MachineDyadicSolve
+module
+
+public import IntervalSums.MachineVectorGraph
+public import IntervalSums.MachineDyadicSolve
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Vector formulation input without a slot map

@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSinglePanel
+module
+
+public import IntervalSums.MachineSinglePanel
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Monotone sequence bound including an empty pivot budget -/
 namespace IntervalSums.Machine.Single

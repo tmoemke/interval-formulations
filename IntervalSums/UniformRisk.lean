@@ -1,5 +1,15 @@
-import IntervalSums.UniformPaymentBound
-import IntervalSums.UniformCanonicalBase
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformPaymentBound
+public import IntervalSums.UniformCanonicalBase
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Internal mark losses on realized sites

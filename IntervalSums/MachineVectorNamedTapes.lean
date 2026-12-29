@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineVectorBudgetRational
+module
+
+public import IntervalSums.MachineVectorBudgetRational
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The printed formulation with the original address order and arc names
@@ -27,7 +36,7 @@ theorem namedSpecification (μ : I → ℚ) (r : Exponent)
     ∃ T ω δ, (program p (bits p r) T ω δ).encode = result p μ r ∧
       Good p (program p (bits p r) T ω δ) (fun i => (μ i:ℝ)) r := by
   have hm := maximum_good p (fun i => (μ i:ℝ)) r
-    (fun i => by dsimp; exact_mod_cast hμ i) (by dsimp; exact_mod_cast hs)
+    (fun i => by exact_mod_cast hμ i) (by exact_mod_cast hs)
   rw [bits_eq,result]
   split
   next h => rw [if_pos h]; exact ⟨_,_,_,rfl,hm⟩

@@ -1,5 +1,15 @@
-import IntervalSums.AnchorCode
-import Mathlib.Data.Nat.Log
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.AnchorCode
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Inclusive pivot searches and their cost
@@ -78,7 +88,7 @@ theorem logarithm (e b : ℕ) :
     calc
       _ ≤ 2^b * 2^r := Nat.mul_le_mul_left _ Nat.lt_two_pow_self
       _ = 2^k.pred := by rw [← pow_add, Nat.pred_eq_sub_one]; congr 1; unfold r; omega
-      _ ≤ e := Nat.le_of_lt_succ (Nat.pow_pred_clog_lt_self (by decide : 1 < 2) he)
+      _ ≤ e := Nat.le_of_lt_succ (Nat.pow_pred_clog_lt_self 2 he)
   change 2^b * k ≤ _
   rw [show k = b + (r+1) by unfold r; omega, Nat.mul_add]
   exact Nat.add_le_add_left hp _

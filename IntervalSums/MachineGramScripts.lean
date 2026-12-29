@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineGramRequests
-import IntervalSums.MachineGramBudgetKeys
+module
+
+public import IntervalSums.MachineGramRequests
+public import IntervalSums.MachineGramBudgetKeys
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Constructing the common seed and all endpoint scripts -/
 namespace IntervalSums.Machine.GramLP

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleSiteOrder
-import IntervalSums.MachineYieldBelow
+module
+
+public import IntervalSums.MachineSingleSiteOrder
+public import IntervalSums.MachineYieldBelow
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Compiling site indicators with their seed-dependent records -/
 namespace IntervalSums.Machine.GramLP

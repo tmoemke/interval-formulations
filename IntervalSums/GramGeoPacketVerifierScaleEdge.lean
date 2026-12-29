@@ -1,5 +1,15 @@
-import IntervalSums.PacketVerifierScaleEdge
-import IntervalSums.GramGeoPacketVerifierTerminal
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketVerifierScaleEdge
+public import IntervalSums.GramGeoPacketVerifierTerminal
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Both scale exponents over the verification arms

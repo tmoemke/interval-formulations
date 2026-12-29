@@ -1,7 +1,17 @@
-import IntervalSums.GramReaderCostRecord
-import IntervalSums.GramInputReadersPlan
-import IntervalSums.GramEnumerateFrame
-import IntervalSums.GramReadyScript
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramReaderCostRecord
+public import IntervalSums.GramInputReadersPlan
+public import IntervalSums.GramEnumerateFrame
+public import IntervalSums.GramReadyScript
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Physical frames and endpoint scripts

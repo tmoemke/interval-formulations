@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleSelect
+module
+
+public import IntervalSums.MachineSingleSelect
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Explicit names, enumeration and dispatch for disjoint unions -/
 namespace IntervalSums.Machine.Single
@@ -100,7 +109,7 @@ theorem Prepared.byOption {o : (i : ι) → Option (Q i)}
       Prepared (R ∘ ix) (x ∘ ix) (fun i => t (ix i)) (fun i => B (ix i))) :
     Prepared R x t B := by
   have hh := (h.same (PT.const h.input [false])).eq (z := fun i => [(o i).isNone])
-    (fun i => by dsimp only; cases o i <;> simp [Catalog.opt])
+    (fun i => by cases o i <;> simp [Catalog.opt])
   apply Prepared.select hh
   · let ix := fun z : {i // (o i).isNone = false} => z.val
     have hex (z : {i // (o i).isNone = false}) : ∃ v, o (ix z) = some v := by

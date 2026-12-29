@@ -1,7 +1,17 @@
-import IntervalSums.AnchorBuild
-import IntervalSums.AnchorEnergy
-import IntervalSums.AnchorQuantile
-import IntervalSums.AnchorPivots
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.AnchorBuild
+public import IntervalSums.AnchorEnergy
+public import IntervalSums.AnchorQuantile
+public import IntervalSums.AnchorPivots
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Short anchor descriptions
@@ -153,8 +163,8 @@ def from_blocks (hn : 0 < n) (hμ : 0 < μ) (hg : 0 ≤ g) (hP : 0 < P) (hd : P 
     fun x => if active x.1 x.2 then e x.1 x.2 else 0,
     fun x => (v x.1).ambiguous (cut x.2), fun x => decide (¬ ok x.1 x.2),
     ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro x; dsimp only; split <;> simp [abs_nonneg]
-  · intro x; dsimp only; split <;> first | exact (he _ _).1 | exact le_rfl
+  · intro x; split <;> simp [abs_nonneg]
+  · intro x; split <;> first | exact (he _ _).1 | exact le_rfl
   · intro x; exact Nat.cast_nonneg _
   · rintro ⟨j,i⟩
     simp only [decide_eq_true_eq]

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.CutWordFlow
-import IntervalSums.MachineTreeSolve
+module
+
+public import IntervalSums.CutWordFlow
+public import IntervalSums.MachineTreeSolve
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Binary ordered grammars as signed tree programs
 
@@ -75,7 +84,7 @@ theorem assemble (hb : Binary Γ) (t : T) {ss ts} (eq : children (Γ.parts t) = 
     | @cons u us vs y hy hu =>
       cases hu with
       | nil => exact ⟨_,.split t (by simp [machine,eq,branch]) hx hy,by simp [preorder]⟩
-      | cons => have := hb t; simp [eq] at this;omega
+      | cons => have := hb t; simp [eq] at this
 
 theorem build (hb : Binary Γ) {ps ts ws} (h : Derives Γ ps ts ws) :
     Forest Γ (children ps) ts := by
@@ -84,7 +93,7 @@ theorem build (hb : Binary Γ) {ps ts ws} (h : Derives Γ ps ts ws) :
   | letter _ _ ih => exact ih
   | child t _ _ ih it =>
     obtain ⟨x,hx,e⟩ := assemble hb t rfl ih
-    simpa only [e,List.cons_append] using Forest.cons hx it
+    simpa only [e,List.cons_append] using! Forest.cons hx it
 
 
 theorem to_tree (hb : Binary Γ) {ts ws} (h : Accepted Γ ts ws) :
@@ -133,7 +142,7 @@ theorem shape (hb : Binary Γ) {t : T} {b : Branch S} (e : (machine Γ).kids t =
   generalize children (Γ.parts t) = ss at *
   match ss with
   | [] | [_] | [_,_] => rfl
-  | _ :: _ :: _ :: _ => simp at hh; omega
+  | _ :: _ :: _ :: _ => simp at hh
 
 theorem single (t : T) {ts} (h : Children Γ (children (Γ.parts t)) ts) :
     ∃ w, Derives Γ [.inl (Γ.src t)] (t :: ts) w := by
@@ -150,13 +159,13 @@ theorem to_word (hb : Binary Γ) {x : Flow.Tree T} {s : S}
     obtain ⟨_,h⟩ := ih
     apply single t
     rw [shape hb e]
-    simpa using Children.cons h .nil
+    simpa using! Children.cons h .nil
   | split t e _ _ il ir =>
     obtain ⟨_,l⟩ := il
     obtain ⟨_,r⟩ := ir
     apply single t
     rw [shape hb e]
-    simpa using Children.cons l (.cons r .nil)
+    simpa using! Children.cons l (.cons r .nil)
 
 theorem from_tree (hb : Binary Γ) {x : Flow.Tree T} (h : (machine Γ).Accepted x) :
     ∃ w, Accepted Γ (preorder x) w := by

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachinePhysicalRetained
-import IntervalSums.MachinePhysicalCompatible
+module
+
+public import IntervalSums.MachinePhysicalRetained
+public import IntervalSums.MachinePhysicalCompatible
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Checking leaf bounds and unpacking offsets -/
 namespace IntervalSums.Machine.Physical

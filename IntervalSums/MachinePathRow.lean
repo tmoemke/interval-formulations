@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachinePathStep
-import IntervalSums.MachineAssemble
+module
+
+public import IntervalSums.MachinePathStep
+public import IntervalSums.MachineAssemble
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Maximizing over the outgoing arcs of each vertex

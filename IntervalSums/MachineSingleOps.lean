@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleTotal
-import IntervalSums.MachineSinglePlus
+module
+
+public import IntervalSums.MachineSingleTotal
+public import IntervalSums.MachineSinglePlus
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Local closure of the rational test operations -/
 namespace IntervalSums.Machine.Single

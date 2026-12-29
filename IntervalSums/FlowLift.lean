@@ -1,5 +1,15 @@
-import IntervalSums.FlowGlue
-import IntervalSums.Weighted
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.FlowGlue
+public import IntervalSums.Weighted
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Replacing columns by transition flows
@@ -93,7 +103,9 @@ theorem Encodes.projection (F : J ⊕ D ⊕ R → T → ℝ) (h : Encodes G F (c
     refine ⟨p, ⟨hp,hs,fun r => (hb (.inr (.inr r))).symm.trans_le (hr r)⟩, ?_⟩
     apply Prod.ext
     · funext j
-      simp only [Lift.mean, Prod.fst_sum, Prod.smul_mk, sum_apply, Pi.smul_apply, smul_eq_mul]
+      simp only [Lift.mean, Prod.fst_sum, Prod.smul_mk]
+      rw [Finset.sum_apply]
+      simp only [Pi.smul_apply, smul_eq_mul]
       exact (hb (.inl j)).symm.trans (hj j)
     · funext d
       rw [Lift.mean_eval]
@@ -102,7 +114,9 @@ theorem Encodes.projection (F : J ⊕ D ⊕ R → T → ℝ) (h : Encodes G F (c
     obtain ⟨ρ,a,ha,hb⟩ := h.encode _ _ _ p hp.nonneg hp.total
     refine ⟨ρ,a,ha,fun r => (hb (.inr (.inr r))).trans_le (hp.bound r), ?_, ?_⟩
     · intro j
-      simp only [Lift.mean, Prod.fst_sum, Prod.smul_mk, sum_apply, Pi.smul_apply, smul_eq_mul]
+      simp only [Lift.mean, Prod.fst_sum, Prod.smul_mk]
+      rw [Finset.sum_apply]
+      simp only [Pi.smul_apply, smul_eq_mul]
       exact hb (.inl j)
     · intro d
       rw [Lift.mean_eval]

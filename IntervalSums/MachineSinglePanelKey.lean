@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachinePhysicalKey
-import IntervalSums.GramRationalPanel
+module
+
+public import IntervalSums.MachinePhysicalKey
+public import IntervalSums.GramRationalPanel
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Markings as optional leaf and value pairs -/
 namespace IntervalSums.Machine.Physical

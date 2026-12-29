@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineDotWidth
-import IntervalSums.MachineBits
-import IntervalSums.TreeGramBits
+module
+
+public import IntervalSums.MachineDotWidth
+public import IntervalSums.MachineBits
+public import IntervalSums.TreeGramBits
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Dot products in the Gram recurrence
@@ -94,7 +103,6 @@ theorem roots_dot (ss : Input S) (qs : Input Q) (d : ℕ) :
   rw [Work.sum_val]
   apply Finset.sum_congr rfl
   intro s _
-  dsimp only
   by_cases h : G.root s <;> simp [h,dot_map,Work.sum_val,Work.times]
 
 variable (B : Automaton T R) [Fintype R] [DecidableEq R]

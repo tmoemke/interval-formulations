@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineIterate
-import IntervalSums.MachineTensor
-import IntervalSums.MachineRootSums
+module
+
+public import IntervalSums.MachineIterate
+public import IntervalSums.MachineTensor
+public import IntervalSums.MachineRootSums
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A single four-tape machine for all table rounds and the final LP

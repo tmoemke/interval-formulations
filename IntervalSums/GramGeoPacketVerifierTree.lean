@@ -1,6 +1,16 @@
-import IntervalSums.GramPayoffPartition
-import IntervalSums.PacketVerifierTree
-import IntervalSums.GramBuildPacketGroup
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramPayoffPartition
+public import IntervalSums.PacketVerifierTree
+public import IntervalSums.GramBuildPacketGroup
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Occupied verification edges in the legal derivation

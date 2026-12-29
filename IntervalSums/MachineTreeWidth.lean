@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineTreeInsert
-import IntervalSums.FlowSolveOrdinary
-import IntervalSums.MachineDotWidth
+module
+
+public import IntervalSums.MachineTreeInsert
+public import IntervalSums.FlowSolveOrdinary
+public import IntervalSums.MachineDotWidth
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Width of every intermediate dynamic-programming table

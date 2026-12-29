@@ -1,6 +1,16 @@
-import IntervalSums.PacketSignedObjective
-import IntervalSums.PacketSignedSitesSum
-import IntervalSums.PacketChargeSplit
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketSignedObjective
+public import IntervalSums.PacketSignedSitesSum
+public import IntervalSums.PacketChargeSplit
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The signed comparison from projected scores to truthful scores

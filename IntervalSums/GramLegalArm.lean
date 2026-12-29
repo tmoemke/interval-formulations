@@ -1,6 +1,16 @@
-import IntervalSums.GramLegalKeys
-import IntervalSums.ArmPresenceEdge
-import IntervalSums.PacketVerifierScaleEdge
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramLegalKeys
+public import IntervalSums.ArmPresenceEdge
+public import IntervalSums.PacketVerifierScaleEdge
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Arm cells and scales through an arbitrary legal join

@@ -1,7 +1,17 @@
-import IntervalSums.Rounding
-import IntervalSums.ListCode
-import IntervalSums.ListBudget
-import IntervalSums.Full
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Rounding
+public import IntervalSums.ListCode
+public import IntervalSums.ListBudget
+public import IntervalSums.Full
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Bits for one family of ordered lists

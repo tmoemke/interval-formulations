@@ -1,5 +1,15 @@
-import IntervalSums.GramInterpretSigned
-import IntervalSums.GramInterpretData
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramInterpretSigned
+public import IntervalSums.GramInterpretData
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reduction to decoding the main columns

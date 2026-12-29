@@ -1,6 +1,16 @@
-import IntervalSums.PacketMarkData
-import IntervalSums.PacketRiskHeader
-import IntervalSums.PacketVerifierCells
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketMarkData
+public import IntervalSums.PacketRiskHeader
+public import IntervalSums.PacketVerifierCells
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Canonical leaf names at the source

@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachinePhysicalDecode
+module
+
+public import IntervalSums.MachinePhysicalDecode
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Generating the complete descriptor table from a pivot mask -/
 namespace IntervalSums.Machine.Physical

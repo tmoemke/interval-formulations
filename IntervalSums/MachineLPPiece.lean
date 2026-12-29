@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPAddress
-import IntervalSums.MachineLPCheck
+module
+
+public import IntervalSums.MachineLPAddress
+public import IntervalSums.MachineLPCheck
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Compiling one physical position from an ordinary or a compressed key -/
 namespace IntervalSums.Machine.Gate

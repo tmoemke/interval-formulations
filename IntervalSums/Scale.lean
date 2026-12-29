@@ -1,7 +1,17 @@
-import IntervalSums.Model
-import Mathlib.Data.Real.Archimedean
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Finset.Max
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Model
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Compressing scales and rounding contributions
@@ -158,8 +168,8 @@ theorem Compression.prepend (hR : 1 ≤ R) (hs : 0 < s) (ne : S.Nonempty)
 theorem exists_compression (hR : 1 ≤ R) (ne : S.Nonempty) (pos : ∀ y ∈ S, 0 < y) :
     ∃ f, Compression R S (S.min' ne) f := by
   induction S using Finset.induction_on_min with
-  | h0 => exact (not_nonempty_empty ne).elim
-  | step s S hmin ih =>
+  | empty => exact (not_nonempty_empty ne).elim
+  | insert s S hmin ih =>
     have hs := pos s (mem_insert_self ..)
     have eq : (insert s S).min' ne = s := by
       apply (min'_eq_iff ..).mpr

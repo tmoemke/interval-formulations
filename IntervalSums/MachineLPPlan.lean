@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineGramRequest
-import IntervalSums.MachineScalarRawGraph
-import IntervalSums.MachineLPCatalog
+module
+
+public import IntervalSums.MachineGramRequest
+public import IntervalSums.MachineScalarRawGraph
+public import IntervalSums.MachineLPCatalog
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Scale reduction for the LP on the original input

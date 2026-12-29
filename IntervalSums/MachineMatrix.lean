@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineQuery
-import IntervalSums.MachineBits
-import IntervalSums.TreeGramBits
+module
+
+public import IntervalSums.MachineQuery
+public import IntervalSums.MachineBits
+public import IntervalSums.TreeGramBits
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reading exact Gram entries on four binary stacks

@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineOrdExtra
-import IntervalSums.MachineScaleRules
-import IntervalSums.RationalDP
+module
+
+public import IntervalSums.MachineOrdExtra
+public import IntervalSums.MachineScaleRules
+public import IntervalSums.RationalDP
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Scalar legality from the original tape

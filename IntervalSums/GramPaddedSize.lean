@@ -1,5 +1,15 @@
-import IntervalSums.GramEnumerateFrame
-import IntervalSums.UniformKey
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramEnumerateFrame
+public import IntervalSums.UniformKey
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Size of the optional physical rows
@@ -36,7 +46,7 @@ theorem FramePlan.count_real (p : FramePlan n m M e) {B : ℝ}
   letI : ∀ b, ∀ s, Fintype (p s b).Column := fun b s => (p s b).alphabet
   rw [Column,Nat.card_pi,Nat.cast_prod]
   conv_rhs => rw [← Fintype.card_fin e,← card_univ,← prod_const]
-  refine prod_le_prod (fun _ _ => Nat.cast_nonneg _) ?_
+  refine prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) ?_
   intro b _
   rw [Nat.card_sigma,Nat.cast_sum]
   apply (sum_le_card_nsmul _ _ _ (fun s _ =>

@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineAnchorMass
-import IntervalSums.MachineDyadicMax
-import IntervalSums.MachineDistinctRows
-import IntervalSums.MachinePathOrder
+module
+
+public import IntervalSums.MachineAnchorMass
+public import IntervalSums.MachineDyadicMax
+public import IntervalSums.MachineDistinctRows
+public import IntervalSums.MachinePathOrder
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Determining the endpoint bound from the request

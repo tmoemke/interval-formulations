@@ -1,4 +1,14 @@
-import IntervalSums.JointRaw
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.JointRaw
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Shared keys in bounded raw panels
@@ -65,7 +75,7 @@ theorem mass_same {f : R → Q} {y : R → A} (hy : mass w f y ≠ 0)
 theorem truth_mass (v : Q → A) {f : R → Q} (hf : (keys f).card ≤ b) (y : R → A) :
     mass (truth b v) f y = if v ∘ f = y then 1 else 0 := by
   have e := truth_test v hf (fun z => if names f z = y then 1 else 0)
-  simpa [mass,push,mul_ite,← sum_filter,names,Function.comp_def] using e
+  simpa [mass,push,mul_ite,← sum_filter,names,Function.comp_def] using! e
 
 theorem Legal.mass_nonneg (h : Legal ord read w) (f : R → Q) (y : R → A) :
     0 ≤ mass w f y :=
@@ -196,7 +206,7 @@ theorem Legal.request_project (h : Legal ord read w) (f : R → Q)
     {K J : Finset R} (sub : K ⊆ J) (hj : (J.image f).card ≤ b) :
     push (rawRestrict sub) (requestMass w f J) = requestMass w f K := by
   rw [← keys_request] at hj
-  convert h.project hj (g := request f K) (fun i => ⟨i.val,sub i.property⟩) (fun _ => rfl) using 2
+  convert h.project hj (g := request f K) (fun i => ⟨i.val,sub i.property⟩) (fun _ => rfl) using 2 <;> rfl
 
 theorem Legal.request_common (h : Legal ord read w) (f g : R → Q) {K I J : Finset R}
     (si : K ⊆ I) (sj : K ⊆ J) (hi : (I.image f).card ≤ b) (hj : (J.image g).card ≤ b)

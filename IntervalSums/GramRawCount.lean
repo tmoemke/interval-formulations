@@ -1,6 +1,16 @@
-import IntervalSums.GramGate
-import IntervalSums.GramSliceMark
-import IntervalSums.GramMany
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramGate
+public import IntervalSums.GramSliceMark
+public import IntervalSums.GramMany
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # An automaton for a function of one raw label

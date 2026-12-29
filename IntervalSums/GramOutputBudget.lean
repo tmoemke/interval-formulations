@@ -1,5 +1,15 @@
-import IntervalSums.GramOutputSize
-import IntervalSums.RationalSize
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramOutputSize
+public import IntervalSums.RationalSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Polynomial state counts in the common enumeration budget

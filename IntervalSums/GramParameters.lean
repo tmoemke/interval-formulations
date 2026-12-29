@@ -1,5 +1,15 @@
-import IntervalSums.UpperParameters
-import IntervalSums.RationalGrid
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UpperParameters
+public import IntervalSums.RationalGrid
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Choosing both branches by exact rational arithmetic

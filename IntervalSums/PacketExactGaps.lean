@@ -1,4 +1,14 @@
-import IntervalSums.PacketArmRoute
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketArmRoute
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Exact extreme occupancy from truncated boundary ranks
@@ -69,7 +79,6 @@ theorem last_occupied (hc : R.Canonical T (h+t) j l u) (hne : l < u)
   have he' : (j+1)*2^t-1 = j*2^t+(2^t-1) := by rw [Nat.succ_mul]; omega
   have hj : (j+1)*2^t-1+1 = (j+1)*2^t := Nat.sub_add_cancel (Nat.mul_pos (Nat.succ_pos _) ht)
   have he'' := congrArg (· * 2^h) hj
-  dsimp only at he''
   rw [Nat.succ_mul (_ - 1) _] at he''
   constructor
   · intro hm
@@ -134,7 +143,6 @@ theorem Cross.arm {u : ℕ} (hc : R.Cross h t j) (hu : h+(t+1) = u)
   have hs : ∀ s, s < k.val → i / 2^s ≠ (i+1) / 2^s := by
     intro s he ha
     have hb := congrArg (· / 2^(t-s)) ha
-    dsimp only at hb
     rw [Nat.div_div_eq_div_mul,Nat.div_div_eq_div_mul,← pow_add,
       Nat.add_sub_of_le (by omega : s ≤ t),hl,hr] at hb
     omega

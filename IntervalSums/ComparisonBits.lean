@@ -1,6 +1,16 @@
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Nat.Log
-import Mathlib.Tactic.Linarith
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Binary prefixes and comparison

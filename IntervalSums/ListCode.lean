@@ -1,8 +1,18 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Finset.Prod
-import Mathlib.Tactic.Ring
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Counting ordered lists of cell indices
@@ -56,7 +66,7 @@ theorem encode_injective (h : C ≤ a * 2^b) :
   intro v u e
   have tags (n : ℕ) (i : Fin s) (hi : i.val = n) : tag b v i = tag b u i := by
     induction n using Nat.strong_induction_on generalizing i with
-    | h n ih =>
+    | ind n ih =>
       apply le_antisymm
       · obtain ⟨j, hj⟩ := image_inclusion h e.symm i
         rcases lt_or_ge j i with ht | ht

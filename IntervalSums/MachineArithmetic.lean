@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineMul
-import IntervalSums.MachineSubtract
-import IntervalSums.MachineFrame
+module
+
+public import IntervalSums.MachineMul
+public import IntervalSums.MachineSubtract
+public import IntervalSums.MachineFrame
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Arithmetic on two consecutive canonical fields
@@ -187,10 +196,10 @@ theorem read_emit (first : Bool) (xs w buf dst : Tape) :
     cases first
     · specialize ih (b :: w) dst
       simpa only [kept, Bool.not_false, Bool.false_eq_true, ↓reduceIte,
-        List.append_assoc, List.singleton_append] using ih
+        List.append_assoc, List.singleton_append] using! ih
     · specialize ih w (b :: dst)
       simpa only [kept, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
-        List.append_assoc, List.singleton_append] using ih
+        List.append_assoc, List.singleton_append] using! ih
 
 def raw (n : Nat) := word (digits n) n
 

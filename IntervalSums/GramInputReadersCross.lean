@@ -1,5 +1,15 @@
-import IntervalSums.NodePlacement
-import IntervalSums.BlockFold
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.NodePlacement
+public import IntervalSums.BlockFold
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Detecting an upward crossing at a fixed tuple
@@ -113,7 +123,7 @@ theorem locate {C : Cuts} (ok : C.Correct X m u x) (occ : x ∈ X.occupied u)
     rw [hij]
     change (if c.1 then X.index (u-t.val) R / _ else X.index (u-t.val) L / _) = x
     rw [← X.index_add,← X.index_add,hh]
-    split <;> rename_i h <;> simpa only [h,if_true,if_false] using hh'
+    split <;> rename_i h <;> simpa only [h,if_true,if_false] using! hh'
   let a : X.Arm m u x :=
     ⟨_,i,d,t.val,c.1,c.2,X.index_mem _ L,hij.symm ▸ X.index_mem (u-t.val) R,hh,
       by omega,fun s hs' => by rw [hij]; exact hs s hs',by rw [hij]; exact he,hn⟩
@@ -185,7 +195,7 @@ private theorem at_arm :
         rw [X.index_add]
         unfold z
         rw [apply_ite (X.index a.h),hl,hr]
-        split <;> rename_i h <;> simpa only [h,if_true,if_false] using a.node
+        split <;> rename_i h <;> simpa only [h,if_true,if_false] using! a.node
       rw [a.height] at hh'
       exact hh'
     have hh' := (X.mem_block occ z).mpr hz

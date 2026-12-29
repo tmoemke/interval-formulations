@@ -1,6 +1,16 @@
-import IntervalSums.GramSite
-import IntervalSums.GramMany
-import IntervalSums.PacketSignedBudget
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramSite
+public import IntervalSums.GramMany
+public import IntervalSums.PacketSignedBudget
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Summing local incidence costs before averaging shifts

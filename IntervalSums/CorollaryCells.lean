@@ -1,4 +1,14 @@
-import IntervalSums.CorollaryAnchors
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.CorollaryAnchors
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Exact cell tests with a bounded number of distinct anchors
@@ -49,7 +59,6 @@ theorem narrow {c : Anchor.Cell} (hn : 0 < n) (hu : (A:ℝ)/(2:ℝ)^m ≤ 2^M)
   have hx : (2:ℝ)^m / 2^(l.val/2) * 2^(l.val/2) = 2^m :=
     div_mul_cancel₀ _ (by positivity)
   have hg := congrArg (fun x => c.width * (2:ℝ)^4 * 2^M * x) hx
-  dsimp only at hg
   linarith [width R d h i j hn,mul_le_mul_of_nonneg_right hb c.nonneg]
 
 private theorem final_le_one {c : Anchor.Cell} {D k : ℕ} {g q : ℝ} (hf : Anchor.Final D g q k c)

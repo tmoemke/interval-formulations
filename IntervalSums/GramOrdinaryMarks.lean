@@ -1,6 +1,16 @@
-import IntervalSums.GramLegalMarksPool
-import IntervalSums.GramPacketPrice
-import IntervalSums.PacketSignedSitesSum
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramLegalMarksPool
+public import IntervalSums.GramPacketPrice
+public import IntervalSums.PacketSignedSitesSum
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Ordinary mark searches on a sampled rank vector

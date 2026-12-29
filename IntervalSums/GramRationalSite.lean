@@ -1,5 +1,15 @@
-import IntervalSums.GramRationalReader
-import IntervalSums.GramSiteBits
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalReader
+public import IntervalSums.GramSiteBits
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Compiling the site test from a rational coordinate table
@@ -27,7 +37,7 @@ theorem siteHeader_eq (G : Site n H m) :
   Raw.computedHeader_eq (T G.h.val) G.d M _ _ _ _ (hT G.h.val)
 
 include hT in
-def rationalSite (e : SiteColumns m M D) : Test (Decor P X δ H E (TurnRead.rules k)) :=
+@[macro_inline] def rationalSite (e : SiteColumns m M D) : Test (Decor P X δ H E (TurnRead.rules k)) :=
   let G := e.1
   (test (reader G id)).both
     (Raw.rationalBelow (T G.h.val) G.lo G.h.val 0 0 G.d M

@@ -1,5 +1,15 @@
-import IntervalSums.PatternRolesExperiment
-import IntervalSums.SourceOrigin
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PatternRolesExperiment
+public import IntervalSums.SourceOrigin
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Packing a different physical source at each grid coordinate

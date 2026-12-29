@@ -1,5 +1,15 @@
-import IntervalSums.CorollaryChoice
-import IntervalSums.PacketAll
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.CorollaryChoice
+public import IntervalSums.PacketAll
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Size parameters when the number of anchors replaces word length

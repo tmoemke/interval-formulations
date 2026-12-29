@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineYieldRoom
-import IntervalSums.MachineYieldRecord
+module
+
+public import IntervalSums.MachineYieldRoom
+public import IntervalSums.MachineYieldRecord
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Enumerating records from implicit headers -/
 namespace IntervalSums.Machine.Yield

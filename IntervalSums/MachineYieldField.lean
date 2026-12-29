@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineYieldKeys
-import IntervalSums.MachineSingleMasks
+module
+
+public import IntervalSums.MachineYieldKeys
+public import IntervalSums.MachineSingleMasks
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The cut positions and the rational price of one test -/
 namespace IntervalSums.Machine.GramLP

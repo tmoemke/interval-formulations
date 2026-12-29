@@ -1,9 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Data.Real.Archimedean
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Changing the scale at recursive cuts (Corollary 13)
@@ -81,11 +90,11 @@ def charge (L s : α) (u : Fin n → α) (r : Reports n W) (d : Extra α n)
 Take a restriction first if a scale changes on entry into a proper child. -/
 inductive Branch (L δ : α) (W : ℕ) :
     {n : ℕ} → α → Profile n → (Fin n → α) → Prop
-  | start {n} {s : α} (hs : 0 < s) : Branch L δ W s (.empty n) (fun _ => 0)
-  | restrict {n m} {s : α} {x : Profile n} {u : Fin n → α}
+  | start {n : ℕ} {s : α} (hs : 0 < s) : Branch L δ W s (.empty n) (fun _ => 0)
+  | restrict {n m : ℕ} {s : α} {x : Profile n} {u : Fin n → α}
       (h : Branch L δ W s x u) (σ : Fin m → Fin n) (hm : Monotone σ) :
       Branch L δ W s (x.restrict σ) (u ∘ σ)
-  | step {n} {s t : α} {x : Profile n} {u : Fin n → α}
+  | step {n : ℕ} {s t : α} {x : Profile n} {u : Fin n → α}
       (h : Branch L δ W s x u) (ht : 2*s ≤ t) (r : Reports n W) (d : Extra α n) :
       Branch L δ W t (change L δ s t x r d) (charge L s u r d)
 

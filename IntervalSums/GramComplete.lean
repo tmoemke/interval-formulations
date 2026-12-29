@@ -1,7 +1,17 @@
-import IntervalSums.GramInputReadersGates
-import IntervalSums.GramCompleteBranches
-import IntervalSums.GramMarginalClosed
-import IntervalSums.GramInputReadersPlan
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramInputReadersGates
+public import IntervalSums.GramCompleteBranches
+public import IntervalSums.GramMarginalClosed
+public import IntervalSums.GramInputReadersPlan
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Choosing and printing a rational LP
@@ -43,8 +53,21 @@ passing them to the printer. The real scale model then erases in compilation. -/
 section
 variable (m M k : ℕ) (w : Bool)
 local notation "TupleAt" => TurnRead.Choice P V₀ k
-def inputFullPlan : FullPlan n m M TupleAt := FramePlan.direct (d.coords ε q w)
-def inputCodedPlan : CodedPlan n m M TupleAt := FramePlan.coded (d.coords ε q false) M
+-- Extract only the integer fields of the tuple. The scale reduction
+-- and the real parameter of its validity predicate are erased.
+private def inputFrame (v : TupleAt) (W : Uniform.Skeleton n m 16) : FramePlan n m M 16 :=
+  let s := v.1.1.1.1
+  let pivot := match v.1.1.1.2.1 with
+    | .left => s.hi.val+1
+    | .right => s.lo.val
+    | .take i _ => if s.level.val = 0 then s.lo.val else i.val+1
+    | .stop => s.lo.val
+  FramePlan.fromKey ⟨s.lo.val,s.hi.val+1,pivot⟩ s.level.val (d.coords ε q w) M W
+
+def inputFullPlan : FullPlan n m M TupleAt := fun v W =>
+  inputFrame d ε q hn he he' m M k w v (Uniform.skeleton W)
+def inputCodedPlan : CodedPlan n m M TupleAt :=
+  inputFrame d ε q hn he he' m M k false
 def inputFullGate : FullGate n m M TupleAt := Position.localGate (Position.ordinaryInput d ε q hn he he' (d.coords ε q w))
 def inputCodedGate : CodedGate n m TupleAt := Position.codedGate (Position.compressedInput d ε q hn he he' (d.coords ε q false) M)
 end

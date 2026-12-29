@@ -1,6 +1,16 @@
-import IntervalSums.GramBuildEdges
-import IntervalSums.DownTransferEdge
-import IntervalSums.GramBuildPort
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramBuildEdges
+public import IntervalSums.DownTransferEdge
+public import IntervalSums.GramBuildPort
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Descending verifications on a grammar edge

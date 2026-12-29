@@ -1,7 +1,17 @@
-import IntervalSums.AnchorPrune
-import Mathlib.Tactic.Linarith
-import Mathlib.Data.Fintype.Vector
-import Mathlib.Data.Fintype.EquivFin
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.AnchorPrune
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Data.Fintype.Vector
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Encoding pruned anchor descriptions

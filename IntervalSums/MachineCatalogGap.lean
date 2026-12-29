@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineCatalog
-import IntervalSums.MachineScaleLogic
+module
+
+public import IntervalSums.MachineCatalog
+public import IntervalSums.MachineScaleLogic
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Generating the ordinary gap alphabet

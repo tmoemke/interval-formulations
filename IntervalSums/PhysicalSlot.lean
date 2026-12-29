@@ -1,5 +1,15 @@
-import IntervalSums.JointCatalogue
-import IntervalSums.SignedSource
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.JointCatalogue
+public import IntervalSums.SignedSource
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Active and unused occurrences in a physical table
@@ -82,7 +92,7 @@ def emptyRow (P k : ℕ) : B.PhysicalRow P k H := by
     exact (em i).elim
   · intro i
     exact (em i).elim
-  apply mem_filter.mpr
+  simp only [visible, Finset.mem_filter]
   refine ⟨?_,fun _ _ => rfl⟩
   apply Batch.Budget.sparse_member (fun _ => 0) (by simp) (by simp)
   · intro i hi

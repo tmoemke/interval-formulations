@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPGrammar
-import IntervalSums.MachineLPBook
+module
+
+public import IntervalSums.MachineLPGrammar
+public import IntervalSums.MachineLPBook
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Printing the signed Gram matrix on the exact turn grammar -/
 namespace IntervalSums.Machine.GramLP

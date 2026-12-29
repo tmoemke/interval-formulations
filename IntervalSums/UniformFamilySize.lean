@@ -1,6 +1,16 @@
-import IntervalSums.UniformFamilyProgram
-import IntervalSums.UniformKeySize
-import IntervalSums.UniformBinSize
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformFamilyProgram
+public import IntervalSums.UniformKeySize
+public import IntervalSums.UniformBinSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Cardinality of a physical table indexed by a short code

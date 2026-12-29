@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleRoot
-import IntervalSums.MachineSingleBatch
-import IntervalSums.MachineSingleOps
-import IntervalSums.GramRawLabel
+module
+
+public import IntervalSums.MachineSingleRoot
+public import IntervalSums.MachineSingleBatch
+public import IntervalSums.MachineSingleOps
+public import IntervalSums.GramRawLabel
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Two nested sums of constant-state mark tests -/
 namespace IntervalSums.Machine.Single

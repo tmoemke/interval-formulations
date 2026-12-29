@@ -1,6 +1,16 @@
-import IntervalSums.GramInputReaders
-import IntervalSums.GramInterpretMixture
-import IntervalSums.GramInterpretRound
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramInputReaders
+public import IntervalSums.GramInterpretMixture
+public import IntervalSums.GramInterpretRound
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Feasibility and the two decoding criteria for the assembled tests

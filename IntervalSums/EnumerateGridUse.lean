@@ -1,6 +1,16 @@
-import IntervalSums.EnumerateGridBits
-import IntervalSums.RationalValue
-import IntervalSums.RationalSize
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.EnumerateGridBits
+public import IntervalSums.RationalValue
+public import IntervalSums.RationalSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Bit sizes in the two uses of a grid

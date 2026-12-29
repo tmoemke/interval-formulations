@@ -1,6 +1,16 @@
-import IntervalSums.JointStorage
-import IntervalSums.PointBundle
-import IntervalSums.PhysicalRead
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.JointStorage
+public import IntervalSums.PointBundle
+public import IntervalSums.PhysicalRead
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # List tests on the counted record family
@@ -79,7 +89,7 @@ theorem deterministic (hd : ∀ ω i, (R i).Deterministic (v ω i) (t ω i) (x �
     (hg : ∀ ω i, (R i).Good (v ω i)) (ω : Ω) :
     (experiment F H ord read R).Deterministic (entries F H a v mass ω)
       (mass ω * (∏ i, t ω i)) (Sum.elim (fun q => read q (a ω q)) (Sigma.uncurry (x ω))) := by
-  simpa only [one_mul] using ((Experiment.Deterministic.raw_truth ord read 8 (a ω)).parallel
+  simpa only [one_mul] using! ((Experiment.Deterministic.raw_truth ord read 8 (a ω)).parallel
     (Experiment.Deterministic.bundle (hd ω) (hg ω))).scale (mass ω)
 
 /-- For every list and every nonnegative function on its labels, testing

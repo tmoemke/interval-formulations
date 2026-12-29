@@ -1,5 +1,15 @@
-import IntervalSums.PacketArmCross
-import IntervalSums.PacketVerifierScaleFit
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketArmCross
+public import IntervalSums.PacketVerifierScaleFit
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # From a source to the target of an oriented verification
@@ -67,7 +77,7 @@ theorem outgoing_cross (ht : 0 < T.count t) (d : Fin (Full.cap m)) (b : Bool)
         v.2.2.2.2.armReport d (armSlot d (!b) b i hi) := by
   generalize heq : d.val - i = l
   induction l using Nat.strong_induction_on generalizing t i with
-  | h l ih =>
+  | ind l ih =>
     rcases hi.lt_or_eq with h|h
     · obtain ⟨p,hp,hpe,hpt,hpx,hbt,hrt⟩ := H.arm_raise ht d b b i h he
       obtain ⟨q,hq,hqe,hqp,hpq,hrp⟩ := ih (d.val - (i+1)) (by omega) hp (i+1) h hpe rfl

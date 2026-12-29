@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveWalkPT
-import IntervalSums.MachineRatPTSum
+module
+
+public import IntervalSums.AdaptiveWalkPT
+public import IntervalSums.MachineRatPTSum
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Locating cells from the tree shape alone -/
 namespace IntervalSums.Adaptive

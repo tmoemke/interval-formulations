@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineReaderTerms
-import IntervalSums.MachineNamedCost
+module
+
+public import IntervalSums.MachineReaderTerms
+public import IntervalSums.MachineNamedCost
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Tabulating every pair of readers and evaluating the named plan
@@ -50,7 +59,7 @@ theorem finish_pt (h : PT R x (fun i => index (v i))) :
     PT R x (fun i => term (finish (v i))) := by
   have z := h.left.right.ite h.right.left.right.left (PT.const h.input (ratField 0))
   have a := z.eq (z := fun i => ratField (if (v i).1.2 then (v i).2.1.final else 0))
-    (fun i => by dsimp only; split <;> rfl)
+    (fun i => by split <;> rfl)
   exact (a.pair h.right.right.right.left).pair (label_pt h)
 
 theorem roots_pt (hn : PT R x (fun i => table node (ns i))) (h : PT R x (fun i => group (g i))) :

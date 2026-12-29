@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineYieldPrice
-import IntervalSums.MachineGramCoords
-import IntervalSums.MachineSingleRaw
+module
+
+public import IntervalSums.MachineYieldPrice
+public import IntervalSums.MachineGramCoords
+public import IntervalSums.MachineSingleRaw
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Indexing arbitrary score descriptions

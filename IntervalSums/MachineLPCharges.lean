@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineReaderLP
-import IntervalSums.GramDivisor
+module
+
+public import IntervalSums.MachineReaderLP
+public import IntervalSums.GramDivisor
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Recovering a common denominator from the reader tape

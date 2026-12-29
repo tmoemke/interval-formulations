@@ -1,5 +1,15 @@
-import IntervalSums.GridFitPhysical
-import IntervalSums.SamplingLabels
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GridFitPhysical
+public import IntervalSums.SamplingLabels
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The two-child list draw on an actual grid

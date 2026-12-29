@@ -1,5 +1,15 @@
-import IntervalSums.GramRationalNonneg
-import IntervalSums.UniformFamily
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalNonneg
+public import IntervalSums.UniformFamily
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Coverage of the original full-key table by padded readers

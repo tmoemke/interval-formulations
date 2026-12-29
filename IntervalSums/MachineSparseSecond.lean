@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSparseDecode
+module
+
+public import IntervalSums.MachineSparseDecode
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # A packet estimate for every admissible signed mixture -/
 namespace IntervalSums.TurnRead.Physical.Build

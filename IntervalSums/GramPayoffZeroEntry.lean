@@ -1,6 +1,16 @@
-import IntervalSums.PacketZero
-import IntervalSums.GramPayoffZeroEntryDefs
-import IntervalSums.GramPayoffTariff
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketZero
+public import IntervalSums.GramPayoffZeroEntryDefs
+public import IntervalSums.GramPayoffTariff
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Entry value of the zero-source tariff

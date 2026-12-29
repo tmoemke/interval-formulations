@@ -1,6 +1,16 @@
-import IntervalSums.PacketTrueAverage
-import IntervalSums.GramGeoPacketTruePrice
-import IntervalSums.GramPayoffLabelsExit
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketTrueAverage
+public import IntervalSums.GramGeoPacketTruePrice
+public import IntervalSums.GramPayoffLabelsExit
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Unbiased terminal prices at a fixed input

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineFrame
-import IntervalSums.MachineArithmetic
+module
+
+public import IntervalSums.MachineFrame
+public import IntervalSums.MachineArithmetic
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Arithmetic inside a stream of fields

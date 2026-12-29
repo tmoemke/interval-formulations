@@ -1,7 +1,17 @@
-import IntervalSums.PatternRolesWatchStart
-import IntervalSums.SourceTurn
-import IntervalSums.PairLengths
-import IntervalSums.PatternRolesStable
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PatternRolesWatchStart
+public import IntervalSums.SourceTurn
+public import IntervalSums.PairLengths
+public import IntervalSums.PatternRolesStable
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Installing simultaneous computations in the common layout

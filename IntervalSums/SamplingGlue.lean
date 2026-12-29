@@ -1,5 +1,15 @@
-import IntervalSums.SamplingRenewal
-import IntervalSums.SamplingLabels
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.SamplingRenewal
+public import IntervalSums.SamplingLabels
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Gluing local sampling laws
@@ -102,7 +112,7 @@ theorem recover : push p.tuple d.weight = w := by
   have he := d.local_test v (fun _ => 1)
   simp only [mul_one] at he
   rcases (d.nonneg v).eq_or_lt with hv|hv
-  · simpa only [← hv, zero_mul] using he
+  · simpa only [push, ← hv, zero_mul] using he
   · rw [show (d.draw v).avg (fun _ => 1) = 1 from d.normal v hv, mul_one] at he
     exact he
 

@@ -1,6 +1,16 @@
-import IntervalSums.FullSource
-import IntervalSums.PhysicalRows
-import IntervalSums.PhysicalBudget
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.FullSource
+public import IntervalSums.PhysicalRows
+public import IntervalSums.PhysicalBudget
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The proxy distribution of a physical rank block

@@ -1,5 +1,15 @@
-import IntervalSums.LowerTransfer
-import IntervalSums.MixedNorm
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.LowerTransfer
+public import IntervalSums.MixedNorm
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # From normalized errors to the sum of the largest errors
@@ -40,12 +50,10 @@ theorem budget_iff (hp : 0 < R) (hR : R ≤ Fintype.card J) :
     linarith
   refine ⟨⟨|y i|, (fun j => if j ∈ s then |y j| - |y i| else 0), abs_nonneg _, ?_, ?_, ?_⟩⟩
   · intro j
-    dsimp only
     split
     · exact sub_nonneg.mpr (hmin j ‹_›)
     exact le_rfl
   · intro j
-    dsimp only
     split
     · linarith
     rw [add_zero]

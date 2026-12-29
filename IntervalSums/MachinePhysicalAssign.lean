@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachinePhysicalUnpack
-import IntervalSums.MachineForestCheck
+module
+
+public import IntervalSums.MachinePhysicalUnpack
+public import IntervalSums.MachineForestCheck
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Assigning leaf paths by pivot order after the shape check -/
 namespace IntervalSums.Machine.Physical

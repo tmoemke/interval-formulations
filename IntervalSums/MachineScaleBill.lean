@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScaleScore
-import IntervalSums.RationalPrice
+module
+
+public import IntervalSums.MachineScaleScore
+public import IntervalSums.RationalPrice
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Summing the corrections for one address

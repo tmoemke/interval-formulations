@@ -1,5 +1,15 @@
-import IntervalSums.EnumerateIndexBits
-import IntervalSums.RationalSlotCost
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.EnumerateIndexBits
+public import IntervalSums.RationalSlotCost
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Integer fields, shifts and rank tests for arbitrary candidate tags

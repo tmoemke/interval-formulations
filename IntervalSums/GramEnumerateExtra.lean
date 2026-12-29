@@ -1,5 +1,15 @@
-import IntervalSums.GramEnumerateLists
-import IntervalSums.GramExtraReaders
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramEnumerateLists
+public import IntervalSums.GramExtraReaders
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Executable alphabets of the supplemental tests

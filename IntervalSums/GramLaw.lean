@@ -1,6 +1,16 @@
-import IntervalSums.GramShift
-import IntervalSums.GramRanks
-import IntervalSums.TurnReadLaw
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramShift
+public import IntervalSums.GramRanks
+public import IntervalSums.TurnReadLaw
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Shift inequalities for signed combinations of legal trees

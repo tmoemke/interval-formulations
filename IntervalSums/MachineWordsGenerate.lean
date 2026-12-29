@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineWordsTables
-import IntervalSums.MachineRatPTDyadic
-import IntervalSums.CutConstruct
+module
+
+public import IntervalSums.MachineWordsTables
+public import IntervalSums.MachineRatPTDyadic
+public import IntervalSums.CutConstruct
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Generating every table for the signed counter algorithm

@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveCapColumns
-import IntervalSums.AdaptiveCellPT
-import IntervalSums.MachineDistinctRows
+module
+
+public import IntervalSums.AdaptiveCapColumns
+public import IntervalSums.AdaptiveCellPT
+public import IntervalSums.MachineDistinctRows
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Binary input and output for the capacity printer
 

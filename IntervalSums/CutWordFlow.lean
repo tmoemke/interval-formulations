@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.CutCommonWord
-import IntervalSums.Flow
+module
+
+public import IntervalSums.CutCommonWord
+public import IntervalSums.Flow
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Theorem 15. The flow formulation for arbitrary ordered rules
@@ -342,7 +351,7 @@ def residual (G : Grammar S T A) (g : S → ℝ) : Result T A → ℝ :=
 omit [DecidableEq S] [Fintype T] [Fintype S] in
 theorem at_root {x : Result T A} {s : S} (d : G.Valid s x) (g : S → ℝ) :
     G.residual g x = g s := by
-  simpa only [kidsum, add_zero] using telescope d g
+  simpa only [kidsum, add_zero] using! telescope d g
 
 omit [DecidableEq S] [Fintype S] in
 theorem rules_of_law (L : Law (Result T A)) :
@@ -470,7 +479,7 @@ theorem common_formulation [Fintype S] [Fintype V] [Fintype T] [Fintype E]
     apply L.avg_congr
     intro i hi
     obtain ⟨hd,he⟩ := hz _ (hs i hi)
-    exact (by simpa only [he] using (additive hd g f).symm)
+    exact (by simpa only [he] using! (additive hd g f).symm)
 
 end
 end IntervalSums.CutCommonWord

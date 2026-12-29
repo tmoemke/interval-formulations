@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveCapFire
+module
+
+public import IntervalSums.AdaptiveCapFire
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The finite control for saturated lists of states
 
@@ -50,7 +59,7 @@ theorem step_pt (m : Moves) (h : PT q x (fun i => (B i).input))
   have c := sons_pt a
   have next := (hf.append c).eq (z := fun i => table (B i).node
     ((B i).frontier (k i) ++ ((B i).arcs ((B i).frontier (k i))).flatMap sons))
-    (by intro i; dsimp only; rw [table_append])
+    (by intro i; rw [table_append])
   exact next.dedupRows fun i => (B i).node_inj
 
 theorem front_short (h : PT q x (fun i => (B i).input))

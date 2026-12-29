@@ -1,6 +1,16 @@
-import IntervalSums.GramSigns
-import IntervalSums.GramSiteBits
-import IntervalSums.GramOutput
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramSigns
+public import IntervalSums.GramSiteBits
+public import IntervalSums.GramOutput
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Signed unit weights for a complete tag indicator

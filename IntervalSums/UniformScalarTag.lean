@@ -1,5 +1,15 @@
-import IntervalSums.UniformScalarBound
-import IntervalSums.UniformPairTag
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformScalarBound
+public import IntervalSums.UniformPairTag
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The scalar slack is determined by the joint address tag

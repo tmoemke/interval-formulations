@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.ServiceDPGoal
-import IntervalSums.ServiceDPSparse
-import IntervalSums.MixedPayload
+module
+
+public import IntervalSums.ServiceDPGoal
+public import IntervalSums.ServiceDPSparse
+public import IntervalSums.MixedPayload
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The service DP for the actual common-word product -/
 namespace IntervalSums.ServiceDP

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSparsePrint
-import IntervalSums.MachineGramBudgetBranches
+module
+
+public import IntervalSums.MachineSparsePrint
+public import IntervalSums.MachineGramBudgetBranches
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The ordinary printer for sparse endpoint sets -/
 namespace IntervalSums.Machine.GramLP

@@ -1,8 +1,18 @@
-import IntervalSums.GramPriceSize
-import IntervalSums.GramTimeBudget
-import IntervalSums.GramProgramTime
-import IntervalSums.GramPrecision
-import IntervalSums.EnumerateProducts
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramPriceSize
+public import IntervalSums.GramTimeBudget
+public import IntervalSums.GramProgramTime
+public import IntervalSums.GramPrecision
+public import IntervalSums.EnumerateProducts
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Bit cost of assembling the rational coefficient table

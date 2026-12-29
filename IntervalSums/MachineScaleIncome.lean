@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScaleBill
-import IntervalSums.MachineScalePrices
+module
+
+public import IntervalSums.MachineScaleBill
+public import IntervalSums.MachineScalePrices
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Income and local price of a scalar rule

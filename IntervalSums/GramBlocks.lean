@@ -1,6 +1,16 @@
-import IntervalSums.GramTurns
-import IntervalSums.CanonicalOccurrence
-import IntervalSums.StateOnce
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramTurns
+public import IntervalSums.CanonicalOccurrence
+public import IntervalSums.StateOnce
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reading occupied blocks with two states

@@ -1,6 +1,16 @@
-import IntervalSums.RoleAssembly
-import IntervalSums.CatalogueTurns
-import IntervalSums.TurnReadLaw
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.RoleAssembly
+public import IntervalSums.CatalogueTurns
+public import IntervalSums.TurnReadLaw
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Role assignments on the exact shifted turn grammar

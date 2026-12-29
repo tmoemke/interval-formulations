@@ -1,5 +1,15 @@
-import IntervalSums.ProbeStart
-import IntervalSums.SignedLists
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.ProbeStart
+public import IntervalSums.SignedLists
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Sampling error at the first list of a live role

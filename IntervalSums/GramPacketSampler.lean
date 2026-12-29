@@ -1,5 +1,15 @@
-import IntervalSums.GramInputReadersSite
-import IntervalSums.GramInterpretEdges
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramInputReadersSite
+public import IntervalSums.GramInterpretEdges
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A packet sampler over the derivations of the printed grammar

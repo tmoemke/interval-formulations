@@ -1,6 +1,16 @@
-import IntervalSums.UniformCodecBudget
-import IntervalSums.PacketSignedServing
-import IntervalSums.PacketSignedTag
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformCodecBudget
+public import IntervalSums.PacketSignedServing
+public import IntervalSums.PacketSignedTag
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Candidate sites for the coded choice of each endpoint

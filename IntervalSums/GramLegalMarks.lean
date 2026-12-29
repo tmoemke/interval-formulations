@@ -1,6 +1,16 @@
-import IntervalSums.PacketSignedSitesSum
-import IntervalSums.GramInterpretMarks
-import IntervalSums.UniformRisk
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketSignedSitesSum
+public import IntervalSums.GramInterpretMarks
+public import IntervalSums.UniformRisk
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Fresh mark searches over arbitrary rank laws

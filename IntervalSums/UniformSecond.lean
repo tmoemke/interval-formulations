@@ -1,9 +1,19 @@
-import IntervalSums.UniformPlan
-import IntervalSums.UniformMarkBound
-import IntervalSums.UniformSamplePayment
-import IntervalSums.UniformRankSample
-import IntervalSums.UniformSiteBound
-import IntervalSums.PacketEstimateAt
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformPlan
+public import IntervalSums.UniformMarkBound
+public import IntervalSums.UniformSamplePayment
+public import IntervalSums.UniformRankSample
+public import IntervalSums.UniformSiteBound
+public import IntervalSums.PacketEstimateAt
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The decoded word estimate with a common endpoint seed

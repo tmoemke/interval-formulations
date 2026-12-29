@@ -1,5 +1,15 @@
-import IntervalSums.BlockOrigin
-import IntervalSums.RankData
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.BlockOrigin
+public import IntervalSums.RankData
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Coordinates for all the heights present at one tuple

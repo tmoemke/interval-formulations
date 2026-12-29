@@ -1,4 +1,14 @@
-import IntervalSums.SignedApprox
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.SignedApprox
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A common linear formulation with an explicit row count

@@ -1,6 +1,16 @@
-import IntervalSums.UpperParameters
-import IntervalSums.ListBudget
-import IntervalSums.AnchorSearch
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UpperParameters
+public import IntervalSums.ListBudget
+public import IntervalSums.AnchorSearch
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Summing the cost of the local tables

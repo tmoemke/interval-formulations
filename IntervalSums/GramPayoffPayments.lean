@@ -1,6 +1,16 @@
-import IntervalSums.RoleSuccessors
-import IntervalSums.GramPayoffOwn
-import IntervalSums.GramPayoffTransferSupport
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.RoleSuccessors
+public import IntervalSums.GramPayoffOwn
+public import IntervalSums.GramPayoffTransferSupport
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Paying from a child subtree alone

@@ -1,5 +1,15 @@
-import IntervalSums.GramReader
-import IntervalSums.GramRationalPayoff
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramReader
+public import IntervalSums.GramRationalPayoff
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Rational score at one address
@@ -19,13 +29,13 @@ variable {n H D k m : ℕ} {S A I Z : Type} {P : Instance n A S I Z}
 
 local notation "Tuple" => Decor P X δ H D (TurnRead.rules k)
 
-def price : ℚ :=
+@[macro_inline] def price : ℚ :=
   let l := Raw.bands H m (F.level z) τ.2.1 τ.1
   let c (a : Bool) := (τ.2.2.2.1 a).val /
     (2^(m-(Raw.distance H m (F.level z) τ.2.1 τ.1 a).val/2) / 2^l)
   Raw.reported F τ.1 (2^l) z τ.2.2.1.val (c false) (c true)
 
-def cut (i : Fin 3) : Fin (n+1) :=
+@[macro_inline] def cut (i : Fin 3) : Fin (n+1) :=
   ⟨F.cuts i z % (n+1),Nat.mod_lt _ (Nat.succ_pos _)⟩
 
 theorem cut_eq (i : Fin 3) : cut F z i = Rounding.physical P i z := by
@@ -34,10 +44,10 @@ theorem cut_eq (i : Fin 3) : cut F z i = Rounding.physical P i z := by
   rw [F.cuts_eq,Rounding.physical_val]
   exact Nat.mod_eq_of_lt (by rw [← Rounding.physical_val]; exact Fin.isLt _)
 
-def indicator : Test Tuple :=
+@[macro_inline] def indicator : Test Tuple :=
   reader (cut F z 1) (F.level z) (fun b => cut F z (if b then 2 else 0)) T M τ
 
-def output (m : ℕ) : Test Tuple :=
+@[macro_inline] def output (m : ℕ) : Test Tuple :=
   Test.total fun t : Tag n m => (indicator F z T M t).times (price F z t)
 
 end IntervalSums.Signed.Gram.Literal

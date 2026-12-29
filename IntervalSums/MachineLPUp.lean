@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPDown
-import IntervalSums.MachineLPCrossing
+module
+
+public import IntervalSums.MachineLPDown
+public import IntervalSums.MachineLPCrossing
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Deciding whether a candidate upward crossing is active -/
 namespace IntervalSums.Machine.Gate

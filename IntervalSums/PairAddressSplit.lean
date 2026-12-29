@@ -1,6 +1,16 @@
-import IntervalSums.PairAddress
-import IntervalSums.PairWire
-import IntervalSums.PatternRolesRoute
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PairAddress
+public import IntervalSums.PairWire
+public import IntervalSums.PatternRolesRoute
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Canonical address lists on the ports of a genuine split

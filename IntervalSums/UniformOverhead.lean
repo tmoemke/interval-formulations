@@ -1,4 +1,14 @@
-import IntervalSums.PhysicalFamily
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PhysicalFamily
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Overhead at the full physical moment

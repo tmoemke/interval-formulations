@@ -1,6 +1,16 @@
-import IntervalSums.TheoremTwo
-import IntervalSums.AnchorMean
-import IntervalSums.Full
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.TheoremTwo
+public import IntervalSums.AnchorMean
+public import IntervalSums.Full
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Parameters for the two upper-bound constructions

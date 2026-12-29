@@ -1,6 +1,16 @@
-import IntervalSums.SharedBudget
-import IntervalSums.PivotSchedule
-import IntervalSums.ComparisonSearch
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.SharedBudget
+public import IntervalSums.PivotSchedule
+public import IntervalSums.ComparisonSearch
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Binary searches with one seed for a whole pivot tree

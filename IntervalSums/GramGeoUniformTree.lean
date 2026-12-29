@@ -1,6 +1,16 @@
-import IntervalSums.UniformTree
-import IntervalSums.GramGeoUniformOffers
-import IntervalSums.GramGeoPacketVerifierPayoff
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformTree
+public import IntervalSums.GramGeoUniformOffers
+public import IntervalSums.GramGeoPacketVerifierPayoff
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The scalar value on every tree with coded endpoints

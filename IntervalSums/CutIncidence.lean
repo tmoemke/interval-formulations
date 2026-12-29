@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.CutMass
-import IntervalSums.CutLifetime
+module
+
+public import IntervalSums.CutMass
+public import IntervalSums.CutLifetime
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # From a row's extra events to charged starts

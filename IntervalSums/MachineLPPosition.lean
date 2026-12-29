@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPUp
-import IntervalSums.MachineSingleKeys
+module
+
+public import IntervalSums.MachineLPUp
+public import IntervalSums.MachineSingleKeys
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Numbering and unnumbering expanded tape addresses -/
 namespace IntervalSums.Machine.Gate

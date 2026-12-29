@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.ReportGraphPT
-import IntervalSums.MixedCodes
-import IntervalSums.AdaptiveTapes
+module
+
+public import IntervalSums.ReportGraphPT
+public import IntervalSums.MixedCodes
+public import IntervalSums.AdaptiveTapes
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # From binary path data to the two inputs for the product grammar -/
 namespace IntervalSums.ReportRaw

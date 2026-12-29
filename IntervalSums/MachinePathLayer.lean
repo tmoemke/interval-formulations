@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachinePathRow
-import IntervalSums.MachineGramBound
+module
+
+public import IntervalSums.MachinePathRow
+public import IntervalSums.MachineGramBound
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Table references for a layer of the signed longest-path recursion

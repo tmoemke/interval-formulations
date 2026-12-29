@@ -1,5 +1,15 @@
-import IntervalSums.GramSeekNeighbor
-import IntervalSums.GramAbove
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramSeekNeighbor
+public import IntervalSums.GramAbove
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Physical row tests for neighboring blocks

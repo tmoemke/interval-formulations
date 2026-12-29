@@ -1,6 +1,16 @@
-import IntervalSums.GramSlice
-import IntervalSums.GramBlocks
-import IntervalSums.PacketVerifierSite
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramSlice
+public import IntervalSums.GramBlocks
+public import IntervalSums.PacketVerifierSite
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Multiplicative transport to an original verifier
@@ -164,19 +174,19 @@ theorem terminal_product (h z : ℕ) (c : ℚ) (hy : (G).Valid s y)
   | leaf t he =>
     have hv := terminal_rule h z c t
     simpa only [Route.carries,System.port,he,reduceCtorEq,false_and,exists_false,
-      if_false,mul_one] using hv
+      if_false,mul_one] using! hv
   | @unary t u he x hv ih =>
     have ht := next_span (v := t) (s := u) (by rw [he]; rfl) hh (rect (.unary t he hv) rfl)
     simp only [subproduct,ih ht.1,or_iff_right ht.2.1]
     have hu := terminal_rule h z c t
     simpa only [Route.carries,System.port,he,reduceCtorEq,false_and,exists_false,
-      if_false,mul_one,Option.some.injEq,exists_eq_left'] using hu
+      if_false,mul_one,Option.some.injEq,exists_eq_left'] using! hu
   | @split t u v he x z' hv hw ih jh =>
     have ht := rect (.split t he hv hw) (v := t) rfl
     have hu := next_span (v := t) (s := u) (by rw [he]; exact Or.inl rfl) hh ht
     have hv := next_span (v := t) (s := v) (by rw [he]; exact Or.inr rfl) hh ht
     simp only [subproduct,ih hu.1,jh hv.1,or_iff_right hu.2.1,or_iff_right hv.2.1]
-    simpa only [Route.carries,System.port,he,Option.some.injEq,exists_eq_left'] using
+    simpa only [Route.carries,System.port,he,Option.some.injEq,exists_eq_left'] using!
       terminal_rule h z c t
 
 theorem terminal_source (h z : ℕ) (c : ℚ) (hy : (G).Valid s y)

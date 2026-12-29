@@ -1,7 +1,17 @@
-import IntervalSums.PacketProxyBound
-import IntervalSums.GramPayoffPopulation
-import IntervalSums.GramPayoffReplacement
-import IntervalSums.GramPayoffIncidenceTree
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketProxyBound
+public import IntervalSums.GramPayoffPopulation
+public import IntervalSums.GramPayoffReplacement
+public import IntervalSums.GramPayoffIncidenceTree
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Error between the additive score and the proxy corrections

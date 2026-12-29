@@ -1,5 +1,15 @@
-import IntervalSums.Comparison
-import IntervalSums.AnchorSearch
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Comparison
+public import IntervalSums.AnchorSearch
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Searching the bins of a pivot

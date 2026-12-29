@@ -1,4 +1,14 @@
-import IntervalSums.FlowSolve
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.FlowSolve
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Counting the sorting step
@@ -36,13 +46,16 @@ def sort : List T → List T × ℕ
   | [x] => ([x],1)
   | x :: y :: xs =>
     let p := splitInTwo ⟨x :: y :: xs,rfl⟩
-    have := by simpa using p.2.2
-    have := by simpa using p.1.2
+    have hright : p.2.val.length < (x :: y :: xs).length := by
+      rw [p.2.2]; simp only [List.length_cons]; omega
+    have hleft : p.1.val.length < (x :: y :: xs).length := by
+      rw [p.1.2]; simp only [List.length_cons]; omega
     let l := sort p.1.val
     let r := sort p.2.val
     let w := merge le l.1 r.1
     (w.1,l.2+r.2+w.2+4*(x::y::xs).length)
 termination_by xs => xs.length
+decreasing_by all_goals first | exact hleft | exact hright
 
 theorem sort_spec (xs : List T) :
     (sort le xs).1 = xs.mergeSort le ∧ (sort le xs).2 ≤ 8*xs.length^2+1 := by
@@ -56,7 +69,12 @@ theorem sort_spec (xs : List T) :
     rw [hl,hr] at hm
     constructor
     · change (merge le l.1 r.1).1 = _
-      rw [hm.1,show l.1 = _ from ihl.1,show r.1 = _ from ihr.1,List.mergeSort]
+      rw [hm.1,show l.1 = _ from ihl.1,show r.1 = _ from ihr.1]
+      have h₁ : p.2.val.length ≤ p.1.val.length := by rw [p.1.2,p.2.2]; omega
+      have h₂ : p.1.val.length ≤ p.2.val.length + 1 := by rw [p.1.2,p.2.2]; omega
+      rw [← List.mergeSort_append _ _ h₁ h₂]
+      exact congrArg (fun z => z.mergeSort le)
+        (List.MergeSort.Internal.splitInTwo_fst_append_splitInTwo_snd ⟨x :: y :: xs,rfl⟩)
     have hp := p.1.property
     have hq := p.2.property
     have he : (x::y::xs).length = p.1.val.length + p.2.val.length := by omega

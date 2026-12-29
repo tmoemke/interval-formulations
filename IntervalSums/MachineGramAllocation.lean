@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineGramSources
-import IntervalSums.MachineSinglePlus
+module
+
+public import IntervalSums.MachineGramSources
+public import IntervalSums.MachineSinglePlus
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Computing the selection and excess at a source -/
 namespace IntervalSums.Machine.GramLP

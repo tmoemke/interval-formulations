@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveCapCount
-import IntervalSums.CutWordFlow
+module
+
+public import IntervalSums.AdaptiveCapCount
+public import IntervalSums.CutWordFlow
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Corollary 14. The capacity lift and both projections
 

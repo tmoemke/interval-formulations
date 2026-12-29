@@ -1,6 +1,16 @@
-import IntervalSums.GramInterpretEdges
-import IntervalSums.CatalogueObservation
-import IntervalSums.OccurrenceOnce
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramInterpretEdges
+public import IntervalSums.CatalogueObservation
+public import IntervalSums.OccurrenceOnce
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Realized experiments on legal trees

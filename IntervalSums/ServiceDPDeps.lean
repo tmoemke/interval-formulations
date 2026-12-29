@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.ServiceDPInput
-import IntervalSums.AdaptiveCapListing
-import IntervalSums.MachineDistinctRows
+module
+
+public import IntervalSums.ServiceDPInput
+public import IntervalSums.AdaptiveCapListing
+public import IntervalSums.MachineDistinctRows
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Reading the child occurrences of a sparse grammar column -/
 namespace IntervalSums.ServiceDP

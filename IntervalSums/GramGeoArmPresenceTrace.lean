@@ -1,6 +1,16 @@
-import IntervalSums.GramGeoDownPresenceTrace
-import IntervalSums.ArmPresenceTrace
-import IntervalSums.GramGeoArmPresenceEdge
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramGeoDownPresenceTrace
+public import IntervalSums.ArmPresenceTrace
+public import IntervalSums.GramGeoArmPresenceEdge
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Identical child arm traces for a shared upstream transcript

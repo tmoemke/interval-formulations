@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleRestore
-import IntervalSums.MachineLPPanels
-import IntervalSums.MachineYieldBuckets
+module
+
+public import IntervalSums.MachineSingleRestore
+public import IntervalSums.MachineLPPanels
+public import IntervalSums.MachineYieldBuckets
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Encodings for the two sorts of auxiliary records -/
 namespace IntervalSums.Machine.Yield

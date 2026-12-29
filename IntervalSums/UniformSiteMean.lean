@@ -1,7 +1,17 @@
-import IntervalSums.UniformRanks
-import IntervalSums.UniformSiteTotals
-import IntervalSums.PacketTruthful
-import IntervalSums.PacketTruthfulRank
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformRanks
+public import IntervalSums.UniformSiteTotals
+public import IntervalSums.PacketTruthful
+public import IntervalSums.PacketTruthfulRank
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Transferring packet site fees to the signed average

@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.CutGraph
-import IntervalSums.CutLayerFlow
-import IntervalSums.CutParameters
+module
+
+public import IntervalSums.CutGraph
+public import IntervalSums.CutLayerFlow
+public import IntervalSums.CutParameters
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Theorem 11 with one variable per expanded transition

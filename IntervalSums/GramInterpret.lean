@@ -1,5 +1,15 @@
-import IntervalSums.GramExtraReaders
-import IntervalSums.GramSlackFirst
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramExtraReaders
+public import IntervalSums.GramSlackFirst
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Interpreting the supplemental tests on an arbitrary family of legal trees

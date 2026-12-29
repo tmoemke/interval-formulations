@@ -1,5 +1,15 @@
-import IntervalSums.MultiLabels
-import IntervalSums.LabelTransport
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.MultiLabels
+public import IntervalSums.LabelTransport
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Pairwise label error on the actual threshold requests

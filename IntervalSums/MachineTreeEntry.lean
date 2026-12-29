@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSortPT
-import IntervalSums.FlowSolveCorrect
+module
+
+public import IntervalSums.MachineSortPT
+public import IntervalSums.FlowSolveCorrect
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Signed maximization with a variable-length witness

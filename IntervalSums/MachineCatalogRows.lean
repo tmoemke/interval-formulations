@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSortedRows
-import IntervalSums.MachineDepProduct
+module
+
+public import IntervalSums.MachineSortedRows
+public import IntervalSums.MachineDepProduct
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Constructing the individual factors of the compact tag -/
 namespace IntervalSums.Machine.Catalog

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineIdentity
-import IntervalSums.MachinePairs
+module
+
+public import IntervalSums.MachineIdentity
+public import IntervalSums.MachinePairs
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Assembling coefficients from a square block

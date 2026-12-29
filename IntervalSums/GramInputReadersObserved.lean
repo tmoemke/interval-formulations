@@ -1,5 +1,15 @@
-import IntervalSums.GramInputReadersCover
-import IntervalSums.GramReadyClosed
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramInputReadersCover
+public import IntervalSums.GramReadyClosed
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Observability with the actual header and transcript automata

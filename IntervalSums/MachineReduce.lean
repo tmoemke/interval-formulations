@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineGcd
-import IntervalSums.MachineSum
+module
+
+public import IntervalSums.MachineGcd
+public import IntervalSums.MachineSum
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Canonical signed fractions on four tapes

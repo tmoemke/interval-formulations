@@ -1,6 +1,16 @@
-import IntervalSums.GramNeighbor
-import IntervalSums.GramRationalCert
-import IntervalSums.GramRationalDistance
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramNeighbor
+public import IntervalSums.GramRationalCert
+public import IntervalSums.GramRationalDistance
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Testing one of the two source choices

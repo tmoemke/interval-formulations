@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineRatPTDyadic
-import IntervalSums.MachineWordsMass
-import IntervalSums.MachineLookupPT
-import IntervalSums.CutConstruct
+module
+
+public import IntervalSums.MachineRatPTDyadic
+public import IntervalSums.MachineWordsMass
+public import IntervalSums.MachineLookupPT
+public import IntervalSums.CutConstruct
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Computing the query prices from signed coefficients

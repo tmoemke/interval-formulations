@@ -1,5 +1,15 @@
-import IntervalSums.PacketVerifierSource
-import IntervalSums.GramGeoPacketVerifierTruth
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketVerifierSource
+public import IntervalSums.GramGeoPacketVerifierTruth
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The source forecast on the sampled rank block

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineWalkLengths
-import IntervalSums.MachinePhysicalNames
+module
+
+public import IntervalSums.MachineWalkLengths
+public import IntervalSums.MachinePhysicalNames
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Packing the visible comparison records in one shared list -/
 namespace IntervalSums.Machine.Physical.Walk
@@ -31,7 +40,9 @@ def fill (K : Physical.Key a s) (hg : 0 < s → 2^a ≤ s*2^b)
     ↥(visible (perfect a) s b U K.val) := by
   let k := (perfect a).kept K.val
   let l := fun i => if i ∈ k then diff t.1 i else 0
-  refine ⟨expand k t,mem_filter.mpr ⟨?_,?_⟩⟩
+  refine ⟨expand k t,?_⟩
+  simp only [visible, mem_filter]
+  constructor
   · apply sparse_member l
     · exact (sum_le_sum (fun i _ => by unfold l; split <;> simp)).trans (total t.1)
     · apply le_trans _ (kept_le K hg)
@@ -63,7 +74,9 @@ theorem index_inj (c : Cuts P R) : Function.Injective (index c) := by
 theorem onto (K : Physical.Key a s) (hg : 0 < s → 2^a ≤ s*2^b)
     (v : ↥(visible (perfect a) s b U K.val)) :
     ∃ t, fill K hg t = v := by
-  obtain ⟨hs,hv⟩ := mem_filter.mp v.property
+  have hr := v.property
+  simp only [visible, mem_filter] at hr
+  obtain ⟨hs,hv⟩ := hr
   letI : DecidableEq (Entry (perfect a).size (walks s b) (steps U)) := fun a b => Classical.propDecidable (a = b)
   obtain ⟨l,hl,hr⟩ := mem_biUnion.mp hs
   obtain ⟨c,rfl⟩ := realize l (mem_sparseShapes.mp hl).1

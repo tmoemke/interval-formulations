@@ -1,7 +1,17 @@
-import IntervalSums.GramColumn
-import IntervalSums.GramRawReader
-import IntervalSums.GramOutputValue
-import IntervalSums.GramOutputSize
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramColumn
+public import IntervalSums.GramRawReader
+public import IntervalSums.GramOutputValue
+public import IntervalSums.GramOutputSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Address columns on the turn grammar

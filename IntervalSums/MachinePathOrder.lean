@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachinePathCounter
-import IntervalSums.MachinePathNames
-import IntervalSums.MachineWordsLists
-import Mathlib.Data.List.FinRange
+module
+
+public import IntervalSums.MachinePathCounter
+public import IntervalSums.MachinePathNames
+public import IntervalSums.MachineWordsLists
+public import Mathlib.Data.List.FinRange
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A concrete duplicate-free order for the counter graph

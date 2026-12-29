@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineDyadicSource
-import IntervalSums.MachineWordsLookup
-import IntervalSums.MachinePathNames
+module
+
+public import IntervalSums.MachineDyadicSource
+public import IntervalSums.MachineWordsLookup
+public import IntervalSums.MachinePathNames
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Both rational score arguments at a cut

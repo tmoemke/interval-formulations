@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineYieldOrders
-import IntervalSums.MachinePhysicalRows
+module
+
+public import IntervalSums.MachineYieldOrders
+public import IntervalSums.MachinePhysicalRows
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The uniform enumerator for top resolution rows -/
 namespace IntervalSums.Machine.Yield

@@ -1,5 +1,15 @@
-import IntervalSums.PatternRolesDelete
-import IntervalSums.SignedCopy
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PatternRolesDelete
+public import IntervalSums.SignedCopy
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # From a retained key to the selector law on the tree

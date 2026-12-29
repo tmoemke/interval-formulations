@@ -1,5 +1,15 @@
-import IntervalSums.PatternRolesWatchStart
-import IntervalSums.SourcePoint
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PatternRolesWatchStart
+public import IntervalSums.SourcePoint
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Verification across different header classes

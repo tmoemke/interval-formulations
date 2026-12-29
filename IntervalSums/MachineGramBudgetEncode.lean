@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineGramBudgetPrint
-import IntervalSums.MachineSingleKeys
-import IntervalSums.MachineCoefficients
+module
+
+public import IntervalSums.MachineGramBudgetPrint
+public import IntervalSums.MachineSingleKeys
+public import IntervalSums.MachineCoefficients
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Interpreting the two coefficient blocks of a scalar LP

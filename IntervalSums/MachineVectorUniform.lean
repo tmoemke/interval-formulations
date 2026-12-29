@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineVectorDecode
-import IntervalSums.MachineVectorTrace
-import IntervalSums.MachineVectorBudgetPT
-import IntervalSums.MachineVectorSparse
+module
+
+public import IntervalSums.MachineVectorDecode
+public import IntervalSums.MachineVectorTrace
+public import IntervalSums.MachineVectorBudgetPT
+public import IntervalSums.MachineVectorSparse
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Printing the formulation that enforces every counter test

@@ -1,6 +1,16 @@
-import IntervalSums.GramRationalName
-import IntervalSums.GramRationalBatch
-import IntervalSums.GramRationalRetained
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalName
+public import IntervalSums.GramRationalBatch
+public import IntervalSums.GramRationalRetained
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Computing a physical transcript test from rational coordinates

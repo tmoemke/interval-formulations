@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineListing
-import IntervalSums.MachineGramRequest
-import IntervalSums.UniformKey
+module
+
+public import IntervalSums.MachineListing
+public import IntervalSums.MachineGramRequest
+public import IntervalSums.UniformKey
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Enumerating the header keys of the scalar LP

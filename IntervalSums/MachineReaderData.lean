@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineNamed
-import IntervalSums.MachineProductPT
-import IntervalSums.MachineRatPTSum
+module
+
+public import IntervalSums.MachineNamed
+public import IntervalSums.MachineProductPT
+public import IntervalSums.MachineRatPTSum
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Input to the table builder

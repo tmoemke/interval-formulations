@@ -1,5 +1,15 @@
-import IntervalSums.CatalogueSampling
-import IntervalSums.SignedRounding
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.CatalogueSampling
+public import IntervalSums.SignedRounding
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A projected LP on the catalogue and directional shift slacks
@@ -25,7 +35,7 @@ private theorem product_bound {e : ℕ} (f : Fin e → ℝ) (hf : ∀ b, 0 ≤ f
   | zero => simpa using hR
   | succ e =>
     obtain ⟨b,_,hb⟩ := exists_max_image univ f univ_nonempty
-    refine le_trans (prod_le_prod (fun j _ => hf j) hb) ?_
+    refine le_trans (prod_le_prod₀ (fun j _ => hf j) hb) ?_
     simpa using h b
 
 def Bound (a e : ℕ) (r : ℕ → ℕ) : Prop :=

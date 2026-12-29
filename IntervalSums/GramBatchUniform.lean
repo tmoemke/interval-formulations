@@ -1,4 +1,14 @@
-import IntervalSums.GramBatchRate
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramBatchRate
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # One exponent for both branches and every frame plan

@@ -1,6 +1,16 @@
-import IntervalSums.PacketMarkFlow
-import IntervalSums.PacketMarkName
-import IntervalSums.PacketArmRoute
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketMarkFlow
+public import IntervalSums.PacketMarkName
+public import IntervalSums.PacketArmRoute
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Data preserved while following a single threshold

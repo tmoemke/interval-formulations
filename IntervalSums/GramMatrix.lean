@@ -1,5 +1,15 @@
-import IntervalSums.GramTree
-import IntervalSums.TreeGramBits
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramTree
+public import IntervalSums.TreeGramBits
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Materializing the rational coefficient table of the lift

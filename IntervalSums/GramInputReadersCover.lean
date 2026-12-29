@@ -1,8 +1,18 @@
-import IntervalSums.GramInputReaders
-import IntervalSums.GramInputReadersPlan
-import IntervalSums.GramInputReadersEdges
-import IntervalSums.UniformBundle
-import IntervalSums.OccurrenceOnce
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramInputReaders
+public import IntervalSums.GramInputReadersPlan
+public import IntervalSums.GramInputReadersEdges
+public import IntervalSums.UniformBundle
+public import IntervalSums.OccurrenceOnce
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Coverage on all legal derivations

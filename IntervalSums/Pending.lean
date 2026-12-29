@@ -1,7 +1,17 @@
-import IntervalSums.PacketState
-import IntervalSums.MeetingPacket
-import IntervalSums.Turns
-import Mathlib.Data.Finset.Sort
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketState
+public import IntervalSums.MeetingPacket
+public import IntervalSums.Turns
+public import Mathlib.Data.Finset.Sort
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Packing a routed list at any descendant

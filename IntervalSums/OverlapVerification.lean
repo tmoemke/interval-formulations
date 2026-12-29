@@ -1,5 +1,15 @@
-import IntervalSums.GridFitAllocation
-import IntervalSums.SparseVerifier
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GridFitAllocation
+public import IntervalSums.SparseVerifier
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A single verification transcript at different capacities

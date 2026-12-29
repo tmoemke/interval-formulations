@@ -1,4 +1,14 @@
-import IntervalSums.FlowShorten
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.FlowShorten
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Symmetrization for independent, possibly nonidentical records
@@ -24,7 +34,7 @@ theorem independent_prod (f : I → X → ℝ) :
     (g := fun i => f i ((w i).draw (z i)))).symm).trans (Fintype.prod_sum g).symm
 
 theorem independent_normal (hw : ∀ i, (w i).Normal) : (independent w).Normal := by
-  simpa only [prod_const_one, Law.avg_const _ (hw _)] using
+  simpa only [Law.Normal, prod_const_one, Law.avg_const _ (hw _)] using
     independent_prod w (fun _ _ => 1)
 
 theorem independent_marginal (hw : ∀ i, (w i).Normal) (i : I) (f : X → ℝ) :

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineEndPrint
-import IntervalSums.MachineEndWidth
+module
+
+public import IntervalSums.MachineEndPrint
+public import IntervalSums.MachineEndWidth
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Corollary 6 on four tapes with no endpoint list supplied -/
 namespace IntervalSums.Machine.GramLP.Endpoint

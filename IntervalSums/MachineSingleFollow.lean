@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSinglePicks
-import IntervalSums.GramRationalGate
-import IntervalSums.MachineDistinctRows
+module
+
+public import IntervalSums.MachineSinglePicks
+public import IntervalSums.GramRationalGate
+public import IntervalSums.MachineDistinctRows
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Following a finite path in a dyadic grid -/
 namespace IntervalSums.Machine.Single.Cells
@@ -30,7 +39,7 @@ theorem index_lt (p : List Bool) : index p < 2 ^ p.length := by
 theorem step_pt {b : ι → Bool} (hd : PT R x (fun i => ticks (d i)))
     (hb : PT R x (fun i => [b i])) : PT R x (fun i => ticks (step (d i) (b i))) := by
   have t := (hb.ite (PT.const hb.input (ticks 1)) (PT.const hb.input (ticks 0))).eq
-    (z := fun i => ticks (b i).toNat) (by intro i; dsimp only; cases b i <;> rfl)
+    (z := fun i => ticks (b i).toNat) (by intro i; cases b i <;> rfl)
   exact tick_add (tick_add hd hd) t
 
 theorem index_pt (hp : PT R x (fun i => table (fun b => [b]) (p i)))

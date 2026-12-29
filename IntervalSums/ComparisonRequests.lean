@@ -1,4 +1,14 @@
-import IntervalSums.ComparisonProbability
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.ComparisonProbability
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Enumerating the probe requests
@@ -142,7 +152,7 @@ theorem requests_poly {U : ℕ} (hU : 1 < U) :
     rw [show Nat.clog 2 U = 0 by omega,pow_zero] at hu
     omega
   have hw : 2^Nat.clog 2 U ≤ 2*U := by
-    have hp := Nat.pow_pred_clog_lt_self (by decide : 1 < 2) hU
+    have hp := Nat.pow_pred_clog_lt_self 2 hU
     rw [← Nat.succ_pred_eq_of_pos hh,pow_succ']
     exact Nat.mul_le_mul_left 2 hp.le
   rw [show 36*steps U+11 = 11 + Nat.clog 2 U * 4608 by unfold steps; omega,pow_add,pow_mul]

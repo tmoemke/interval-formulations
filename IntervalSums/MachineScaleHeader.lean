@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScaleAll
-import IntervalSums.MachineOrdCases
-import IntervalSums.RationalChecks
+module
+
+public import IntervalSums.MachineScaleAll
+public import IntervalSums.MachineOrdCases
+public import IntervalSums.RationalChecks
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Computing finite grid names and reading cells

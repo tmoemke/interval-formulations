@@ -1,5 +1,15 @@
-import IntervalSums.GramRationalGate
-import IntervalSums.GramRawValue
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalGate
+public import IntervalSums.GramRawValue
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Rational parameters for a raw-label automaton

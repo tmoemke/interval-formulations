@@ -1,7 +1,17 @@
-import IntervalSums.PacketLabelsGrid
-import IntervalSums.PacketLabelsRank
-import IntervalSums.PivotEstimate
-import IntervalSums.Blocks
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketLabelsGrid
+public import IntervalSums.PacketLabelsRank
+public import IntervalSums.PivotEstimate
+public import IntervalSums.Blocks
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Comparing a grid label to its full pivot count

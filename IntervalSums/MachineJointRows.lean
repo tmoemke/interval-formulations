@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineJointStage
-import IntervalSums.MachineScaleIncome
+module
+
+public import IntervalSums.MachineJointStage
+public import IntervalSums.MachineScaleIncome
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Generating every row of the scalar instance

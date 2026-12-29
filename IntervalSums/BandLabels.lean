@@ -1,6 +1,16 @@
-import IntervalSums.BandTable
-import IntervalSums.BandOrder
-import IntervalSums.PivotBalance
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.BandTable
+public import IntervalSums.BandOrder
+public import IntervalSums.PivotBalance
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Joint threshold labels with partial descriptors

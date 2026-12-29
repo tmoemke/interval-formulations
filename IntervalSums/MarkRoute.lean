@@ -1,7 +1,17 @@
-import IntervalSums.Incoming
-import IntervalSums.Protocol
-import IntervalSums.Inherit
-import IntervalSums.TestTransport
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Incoming
+public import IntervalSums.Protocol
+public import IntervalSums.Inherit
+public import IntervalSums.TestTransport
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Transport along the original verification path of one rank mark

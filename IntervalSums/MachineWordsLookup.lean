@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineWordsGenerate
-import IntervalSums.MachineAddressPT
+module
+
+public import IntervalSums.MachineWordsGenerate
+public import IntervalSums.MachineAddressPT
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Access to an expanded list of counters

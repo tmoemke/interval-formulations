@@ -1,5 +1,15 @@
-import IntervalSums.GridOffers
-import IntervalSums.PathReading
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GridOffers
+public import IntervalSums.PathReading
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The verification path at the start of a target computation

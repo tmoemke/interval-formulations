@@ -1,4 +1,14 @@
-import IntervalSums.UniformSelectSite
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformSelectSite
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 namespace IntervalSums.TurnRead.Physical.Direct
 open Classical Finset Flow Upper Upper.NamedKey Upper.NamedKey.GridFit

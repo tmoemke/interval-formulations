@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineDot
+module
+
+public import IntervalSums.MachineDot
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Executing the compiled tape transitions
@@ -93,7 +102,7 @@ theorem runUntil_iff : runUntil p fuel x = some (t,y) ↔
     rw [ht]
     exact ⟨hj,hr⟩
   · rintro ⟨ht,h⟩
-    simpa only [Nat.zero_add] using countRun_of_halts p h ht 0
+    simpa only [Nat.zero_add] using! countRun_of_halts p h ht 0
 
 def outputBits (s : Strip) := (s.read :: s.right).filterMap id
 

@@ -1,4 +1,14 @@
-import IntervalSums.JointSource
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.JointSource
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reading a raw source from the joint equations
@@ -176,7 +186,7 @@ def sourceRaw : SourceRaw (RawCode G A s b U h) x s b d t (G.name A univ v) wher
     have hne : i ≠ j := by rintro rfl; exact lt_irrefl _ hij
     have h := (positive hw hs v r hr (pair_cap i j hh) (two v i j y z) hp).1
       ⟨i,by simp⟩ ⟨j,by simp⟩ hij hc
-    simpa only [two,if_pos rfl,if_neg hne.symm] using h
+    simpa [two,hne.symm] using h
   agrees := by
     intro i y r hr hp
     have hk : ({i} : Finset (Fin x.size)).card ≤ h := by simp; omega

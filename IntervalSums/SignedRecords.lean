@@ -1,5 +1,15 @@
-import IntervalSums.LinearRows
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.LinearRows
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A single LP retaining the linear identities of truthful records

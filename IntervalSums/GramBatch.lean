@@ -1,5 +1,15 @@
-import IntervalSums.GramEnumerateMeasured
-import IntervalSums.GramPaddedScripts
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramEnumerateMeasured
+public import IntervalSums.GramPaddedScripts
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Counting all calls to the frame enumerator

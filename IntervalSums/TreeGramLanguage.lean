@@ -1,4 +1,14 @@
-import IntervalSums.FlowSolveCorrect
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.FlowSolveCorrect
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The finite language of a ranked flow system
@@ -99,7 +109,7 @@ theorem mem_legal (x : Tree T) : x ∈ legal G ↔ G.Accepted x := by
   exact ⟨_,mem_filter.mpr ⟨mem_univ _,hr⟩,(mem_forest G _ _ _).mpr ⟨hv,hv.depth_lt_card⟩⟩
 
 def acceptedFintype : Fintype {x : Tree T // G.Accepted x} :=
-  Fintype.ofFinset (legal G) (mem_legal G)
+  Fintype.subtype (legal G) (mem_legal G)
 
 theorem legal_sum (f : Tree T → ℚ) :
     ∑ x ∈ legal G, f x =

@@ -1,4 +1,14 @@
-import IntervalSums.Enumerate
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Enumerate
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Visit bounds for finite products and filters

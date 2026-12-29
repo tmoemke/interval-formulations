@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.CutCode
-import IntervalSums.CutOrdinal
-import IntervalSums.CutMass
+module
+
+public import IntervalSums.CutCode
+public import IntervalSums.CutOrdinal
+public import IntervalSums.CutMass
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A common list at each cut

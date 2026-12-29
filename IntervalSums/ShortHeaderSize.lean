@@ -1,4 +1,14 @@
-import IntervalSums.ShortHeader
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.ShortHeader
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Counting the short headers and their physical rows
@@ -20,7 +30,7 @@ theorem square_clog {v : ℕ} (hv : 0 < v) : (Nat.clog 2 v)^2 ≤ 8*v := by
   have hh : 2^L ≤ 2*v := by
     rcases lt_or_ge 1 v with h|h
     · have hp : 0 < L := Nat.clog_pos (by decide : 1 < 2) h
-      have hb : 2^(L-1) < v := Nat.pow_pred_clog_lt_self (by decide : 1 < 2) h
+      have hb : 2^(L-1) < v := Nat.pow_pred_clog_lt_self 2 h
       rw [show L = L-1+1 by omega,pow_succ]
       omega
     have : v = 1 := by omega

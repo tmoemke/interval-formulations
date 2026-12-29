@@ -1,6 +1,16 @@
-import IntervalSums.GramInterpretData
-import IntervalSums.CataloguePlan
-import IntervalSums.TurnReadSample
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramInterpretData
+public import IntervalSums.CataloguePlan
+public import IntervalSums.TurnReadSample
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Letter and shift constraints under an enlarged tree law

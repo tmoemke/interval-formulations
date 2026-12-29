@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleSigma
-import IntervalSums.MachineSingleKeys
-import IntervalSums.MachineListing
-import IntervalSums.GramRawCount
+module
+
+public import IntervalSums.MachineSingleSigma
+public import IntervalSums.MachineSingleKeys
+public import IntervalSums.MachineListing
+public import IntervalSums.GramRawCount
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Enumerating dyadic paths and the two sets of marked indices -/
 namespace IntervalSums.Machine.Single.Guess

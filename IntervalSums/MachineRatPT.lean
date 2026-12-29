@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachinePairPT
-import IntervalSums.MachineCanonical
-import IntervalSums.MachineCompare
-import Mathlib.Algebra.Field.Rat
+module
+
+public import IntervalSums.MachinePairPT
+public import IntervalSums.MachineCanonical
+public import IntervalSums.MachineCompare
+public import Mathlib.Algebra.Field.Rat
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Uniform polynomial time for signed rational operations

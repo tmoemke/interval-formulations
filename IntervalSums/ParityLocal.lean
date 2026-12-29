@@ -1,7 +1,17 @@
-import IntervalSums.Cube
-import Mathlib.Data.Finset.SymmDiff
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Field
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Cube
+public import Mathlib.Data.Finset.SymmDiff
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Field
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Local positivity from parity expansion

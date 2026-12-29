@@ -1,7 +1,17 @@
-import IntervalSums.UniformOffers
-import IntervalSums.GramGeoPacketExactSelection
-import IntervalSums.GramGeoPacketExactTargets
-import IntervalSums.GramGeoPacketArmCross
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformOffers
+public import IntervalSums.GramGeoPacketExactSelection
+public import IntervalSums.GramGeoPacketExactTargets
+public import IntervalSums.GramGeoPacketArmCross
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Offers at a target for arbitrary endpoint tests

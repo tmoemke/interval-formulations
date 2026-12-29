@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineWordsGenerate
+module
+
+public import IntervalSums.MachineWordsGenerate
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Theorem 7 for rational input
@@ -179,7 +188,7 @@ theorem guarantee (i : Input) :
     rw [precision_eq,Nat.cast_one,div_one]
   unfold values lists B width
   rw [pk,copies_eq]
-  have h := CutTables.tables_spec (fun v => (i.ω v : ℝ)) (fun v => by dsimp only; exact_mod_cast i.price v)
+  have h := CutTables.tables_spec (fun v => (i.ω v : ℝ)) (fun v => by exact_mod_cast i.price v)
     hk hp i.lev i.cap i.a i.b i.level_le i.cap_pos i.cap_le i.endpoints i.length
 
   rwa [Fintype.card_fin] at h

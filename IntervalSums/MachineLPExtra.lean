@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPCatalog
-import IntervalSums.MachineOrdExtra
+module
+
+public import IntervalSums.MachineLPCatalog
+public import IntervalSums.MachineOrdExtra
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Testing turn annotations on tape
@@ -82,7 +91,7 @@ theorem allowed (s : (i : ι) → State (n i) (H i) (D i) (S i))
     (hc : PT R x (fun i => opt fin (c i))) :
     TestsPT R x (fun i => OrdPT.allowed (TurnRead.rules (k i)) (s i) (a i) (b i) (c i) (d i) (v i)) := by
   have terminal := (PT.trueBit hk.input (p := fun i => (TurnRead.rules (k i)).entry (s i) (a i))
-    (fun i => by dsimp only; cases a i <;> exact trivial)).andBit ((empty hb).andBit (empty hc))
+    (fun i => by cases a i <;> exact trivial)).andBit ((empty hb).andBit (empty hc))
   have left := (testNode s (fun i => (s i).hi.val+1) hk ha hb hc).andBit
     ((present hb).andBit (empty hc))
   have right := (testNode s (fun i => (s i).lo.val) hk ha hc hb).andBit

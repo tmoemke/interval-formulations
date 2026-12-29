@@ -1,6 +1,16 @@
-import IntervalSums.Coordinates
-import IntervalSums.ProtocolObserve
-import IntervalSums.DecoratedObserve
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Coordinates
+public import IntervalSums.ProtocolObserve
+public import IntervalSums.DecoratedObserve
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A compact LP for fixed address weights

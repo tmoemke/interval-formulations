@@ -1,5 +1,15 @@
-import IntervalSums.GramSeek
-import IntervalSums.PairAddressSplit
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramSeek
+public import IntervalSums.PairAddressSplit
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Extremal occupied intervals in a tree

@@ -1,4 +1,14 @@
-import IntervalSums.WindowBounds
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.WindowBounds
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Which ancestors can force a bin inside a group?

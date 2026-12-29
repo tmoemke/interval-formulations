@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleLetter
-import IntervalSums.MachineScaleShift
+module
+
+public import IntervalSums.MachineSingleLetter
+public import IntervalSums.MachineScaleShift
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Shift slacks from production labels
@@ -77,7 +86,7 @@ theorem Prepared.shiftSlack {j : (i : ι) → Grammar.Shifts (n i) (H i) (K i)}
   have flag := (b.ite (test true) (test false)).eq
     (z := fun i => [decide (Shift.Records (H (ix i)) (j (ix i)).2.1.val (K (ix i))
       ((v i).val * 2^(j (ix i)).2.1.val) (j (ix i)).2.2.1 ((j (ix i)).2.2.2.val+1))])
-    (fun i => by dsimp only; cases (j (ix i)).2.2.1 <;> rfl)
+    (fun i => by cases (j (ix i)).2.2.1 <;> rfl)
   exact ((one.divRat z.powTwo.natRat).subRat (flag.decRat one zero)).eq (fun _ => by simp)
 
 end IntervalSums.Machine.Single

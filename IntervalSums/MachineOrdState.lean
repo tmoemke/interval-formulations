@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScaleLogic
-import IntervalSums.MachineOrdCases
-import IntervalSums.EnumerateRules
+module
+
+public import IntervalSums.MachineScaleLogic
+public import IntervalSums.MachineOrdCases
+public import IntervalSums.EnumerateRules
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reading an ordinary state and checking a truncated gap

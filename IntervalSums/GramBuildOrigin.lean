@@ -1,6 +1,16 @@
-import IntervalSums.GramBuildExperiment
-import IntervalSums.GramBuildWitness
-import IntervalSums.GramLegalPorts
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramBuildExperiment
+public import IntervalSums.GramBuildWitness
+public import IntervalSums.GramLegalPorts
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Every positive origin of a tuple determines a single packet witness

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineReaderPlan
-import IntervalSums.MachineNamedGram
+module
+
+public import IntervalSums.MachineReaderPlan
+public import IntervalSums.MachineNamedGram
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Encoding individual reader tables

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScaleFee
-import IntervalSums.MachineRatPTDyadic
+module
+
+public import IntervalSums.MachineScaleFee
+public import IntervalSums.MachineRatPTDyadic
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Deciding the fixed pattern slots at a meeting

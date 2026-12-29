@@ -1,5 +1,15 @@
-import IntervalSums.PacketDiscard
-import IntervalSums.PacketInitial
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketDiscard
+public import IntervalSums.PacketInitial
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Cost of shortening a packet list
@@ -68,7 +78,7 @@ theorem shorten_vectors [Fintype G] [Nonempty G]
     letI : Nonempty (J ↪ Chosen q t l) := ⟨Fin.castLEEmb (min_le_left _ _)⟩
     letI : Nonempty (J ↪ Fresh q t l) := ⟨Fin.castLEEmb (min_le_right _ _)⟩
     have H := hs.observe_discard (order q t l) (massart_complexity hA hF hN) hW choose
-    simpa only [Chosen,Fintype.card_fin,shortenGap] using H
+    simpa only [Chosen,Fintype.card_fin,shortenGap] using! H
   next h =>
     exact .exact fun _ _ => shortenGap_zero (le_of_not_gt h) F choose _
 
@@ -116,7 +126,6 @@ theorem shortenCost_le {d : ℕ} (ht : t < d) (l : ℕ) (hW : 0 ≤ W) (hA : 0 �
     have H := fraction_sqrt (Nat.cast_lt.mpr h) (Nat.cast_nonneg _) hx
     apply le_trans _ (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left H hA)
       (mul_nonneg (by norm_num) hW))
-    dsimp [k,b]
     exact le_of_eq (by ring)
   next => positivity
 

@@ -1,5 +1,15 @@
-import IntervalSums.PacketExactMoment
-import IntervalSums.Weights
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketExactMoment
+public import IntervalSums.Weights
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Mean mixed-norm loss from all failed endpoint certificates
@@ -59,7 +69,6 @@ theorem loss_le (hd : d.query = P.query) (m M : ℕ) (w : Z → ℝ) :
   refine (L.avg_mono (g := fun R => ∑ z, |w z| * f z R) ?_).trans_eq ?_
   · intro ω _
     refine sum_le_sum fun z _ => ?_
-    dsimp only
     split
     · rename_i h
       exact le_mul_of_one_le_right (abs_nonneg _) (covers _ d hd z h)

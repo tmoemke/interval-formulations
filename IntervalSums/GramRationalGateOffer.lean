@@ -1,6 +1,16 @@
-import IntervalSums.GramRationalFrame
-import IntervalSums.GramLayerSize
-import IntervalSums.GramSiteBits
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalFrame
+public import IntervalSums.GramLayerSize
+public import IntervalSums.GramSiteBits
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Conditional coverage through a tuple occurrence and header gate

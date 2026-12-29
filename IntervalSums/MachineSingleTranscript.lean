@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleReplies
+module
+
+public import IntervalSums.MachineSingleReplies
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Boundary and response tests of a physical transcript row -/
 namespace IntervalSums.Machine.Single.Names
@@ -44,6 +53,14 @@ theorem transcriptSites (hc : PT R x (fun i => Cells.code (c i)))
 theorem checked {p : ι → Prop} {d : ∀ i, Decidable (p i)} (h : TestsPT R x p) :
     PT R x (fun i => ratField (@ite ℚ (p i) (d i) 1 0)) := @priced ι R x p d h
 
+private theorem price_bit (p : Prop) [Decidable p] :
+    ratField (if p then 1 else 0) = if ScalePT.bit p then ratField 1 else ratField 0 := by
+  by_cases hp : p <;> simp [hp]
+
+private theorem checked_bit {p : ι → Prop} (h : TestsPT R x p) :
+    PT R x (fun i => if ScalePT.bit (p i) then ratField 1 else ratField 0) :=
+  h.ite (PT.const h.input (ratField 1)) (PT.const h.input (ratField 0))
+
 theorem transcriptFactor (ha : PT R x (fun i => ticks (a i)))
     (hd : PT R x (fun i => ticks (d i))) (hf : PT R x (fun i => ticks (f i)))
     (hU : PT R x (fun i => ticks (U i))) (hc : PT R x (fun i => Cells.code (c i)))
@@ -57,8 +74,8 @@ theorem transcriptFactor (ha : PT R x (fun i => ticks (a i)))
   have he := kept_pt hu
   unfold kept at he
   unfold Physical.row at hu
-  unfold Transcript.factor
-  apply checked
+  simp only [Transcript.factor, price_bit]
+  refine checked_bit ?_
   apply (consistent_pt hS hv hk hw).andBit
   apply every he
   intro κ ix y j hy hj hj'
@@ -81,8 +98,8 @@ theorem transcriptReads (hT : Coordinates R x T) (ha : PT R x (fun i => ticks (a
       (fun i v j l => Transcript.factor (c i) (u i) (t i) v j (T i l)) := by
   intro κ ix y v hy hv
   constructor
-  · unfold Transcript.gate
-    apply checked
+  · simp only [Transcript.gate, price_bit]
+    refine checked_bit ?_
     have hm := kept_pt hu
     unfold kept at hm
     exact verify_pt (hy.comp (ha.pull ix)) (hy.comp (hD.pull ix)) (hy.comp (hf.pull ix))

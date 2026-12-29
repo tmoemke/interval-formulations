@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineYieldSiteReader
-import IntervalSums.MachineSingleChoice
+module
+
+public import IntervalSums.MachineYieldSiteReader
+public import IntervalSums.MachineSingleChoice
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Charging the sites covering a specified endpoint -/
 namespace IntervalSums.Machine.Yield

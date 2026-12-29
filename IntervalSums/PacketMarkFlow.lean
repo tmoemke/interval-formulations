@@ -1,5 +1,15 @@
-import IntervalSums.PacketTariffTree
-import IntervalSums.PacketVerifierTerminal
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketTariffTree
+public import IntervalSums.PacketVerifierTerminal
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Conservation of a test of a single source mark

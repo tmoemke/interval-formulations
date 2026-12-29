@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineDyadicQuery
-import IntervalSums.MachineWordsGenerate
-import IntervalSums.CutSizeSigned
+module
+
+public import IntervalSums.MachineDyadicQuery
+public import IntervalSums.MachineWordsGenerate
+public import IntervalSums.CutSizeSigned
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Signed tables from the original address and query data

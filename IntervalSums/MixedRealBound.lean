@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MixedTheorem
-import IntervalSums.ReportRateBound
+module
+
+public import IntervalSums.MixedTheorem
+public import IntervalSums.ReportRateBound
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Choosing the count graph for real data
 The existential LP permits arbitrary positive real scales, real

@@ -1,5 +1,15 @@
-import IntervalSums.BandConditionBalance
-import IntervalSums.BandOverlap
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.BandConditionBalance
+public import IntervalSums.BandOverlap
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # An edge with several list budgets

@@ -1,6 +1,16 @@
-import IntervalSums.GramResources
-import IntervalSums.GramInput
-import IntervalSums.EnumerateBitBounds
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramResources
+public import IntervalSums.GramInput
+public import IntervalSums.EnumerateBitBounds
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Rational price tables at the requested accuracy

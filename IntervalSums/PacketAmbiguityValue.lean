@@ -1,6 +1,16 @@
-import IntervalSums.PacketExactSample
-import IntervalSums.PacketRankValue
-import IntervalSums.PacketRawTargets
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketExactSample
+public import IntervalSums.PacketRankValue
+public import IntervalSums.PacketRawTargets
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The rank-only score before final cell ambiguities are removed

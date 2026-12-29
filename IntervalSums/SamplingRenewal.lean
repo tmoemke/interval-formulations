@@ -1,5 +1,15 @@
-import IntervalSums.SamplingCopy
-import IntervalSums.SamplingMonotone
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.SamplingCopy
+public import IntervalSums.SamplingMonotone
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Replacement with Rademacher charges
@@ -101,7 +111,7 @@ theorem fiber_nonneg : 0 ≤ push key a b := sum_nonneg fun _ _ => h.nonneg _
 
 def fiber (h : H.Feasible ρ a) (key : T → D) (b : D) : Law T :=
   ⟨T, inferInstance, fun t => if key t = b then a t / push key a b else 0,
-    fun t => by dsimp only; split; exact div_nonneg (h.nonneg t) (fiber_nonneg h key b); exact le_rfl, id⟩
+    fun t => by split; exact div_nonneg (h.nonneg t) (fiber_nonneg h key b); exact le_rfl, id⟩
 
 theorem fiber_avg (f : T → ℝ) :
     (fiber h key b).avg f = (∑ t with key t = b, a t * f t) / push key a b := by

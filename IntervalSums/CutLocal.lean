@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.CutFormulation
-import IntervalSums.CutStable
+module
+
+public import IntervalSums.CutFormulation
+public import IntervalSums.CutStable
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Local coefficients on the expanded paths
@@ -41,11 +50,10 @@ theorem row_split {a b : ℕ} (hab : a ≤ b) (hbn : b ≤ n) (Q : ℕ)
   · simp only [mem_filter, mem_range]
     omega
   · intro t _ s _ he
-    dsimp only at he
     omega
   · intro j hj
     simp only [mem_filter, mem_range] at hj
-    exact ⟨j-a-1, mem_range.mpr (by omega), by dsimp only; omega⟩
+    exact ⟨j-a-1, mem_range.mpr (by omega), by omega⟩
   · intro t _
     rw [Nat.add_sub_cancel]
     rfl
@@ -206,7 +214,7 @@ theorem readout_eq (T : Tables C I) (μ : I → ℝ)
   · rw [Prod.fst_sum]
     exact he x.1
   · funext d
-    rw [Prod.snd_sum, Prod.fst_sum, sum_apply]
+    simp only [Prod.snd_sum, Prod.fst_sum, Finset.sum_apply]
     exact (output_eq M T arc label harc x d).symm
   · rw [Prod.snd_sum, Prod.snd_sum]
     exact (charge_eq M T μ x).symm

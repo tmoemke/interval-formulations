@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScaleAll
-import IntervalSums.GramReaderCostProbe
+module
+
+public import IntervalSums.MachineScaleAll
+public import IntervalSums.GramReaderCostProbe
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The bounded search for the comparison modulus on tape -/
 namespace IntervalSums.Machine.GramLP

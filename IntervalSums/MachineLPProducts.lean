@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineRatPTSum
-import IntervalSums.MachineLPCatalog
+module
+
+public import IntervalSums.MachineRatPTSum
+public import IntervalSums.MachineLPCatalog
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Finite products of rational transition weights on tape -/
 namespace IntervalSums.Machine

@@ -1,7 +1,17 @@
-import IntervalSums.GramLegalReport
-import IntervalSums.GramLegalDownJoin
-import IntervalSums.GramLegalScan
-import IntervalSums.GramLegalVerifierTerminal
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramLegalReport
+public import IntervalSums.GramLegalDownJoin
+public import IntervalSums.GramLegalScan
+public import IntervalSums.GramLegalVerifierTerminal
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The verification path to the owner
@@ -74,7 +84,7 @@ theorem readMark_path {x : Flow.Tree (plan).T} (hx : (plan).system.Accepted x)
   have occ (r) (hr : 0 < x.count r) : 0 < ω.val.count (v₀ r) := Flow.Tree.positive_map _ hr
   generalize he : h.val - level P V (v₀ t) = l
   induction l using Nat.strong_induction_on generalizing t with
-  | h l ih =>
+  | ind l ih =>
     rcases hc with hsrc|ha
     · have eq : level P V (v₀ t) = h.val := hsrc.1
       rw [eq] at hs

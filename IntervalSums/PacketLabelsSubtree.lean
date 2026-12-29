@@ -1,6 +1,16 @@
-import IntervalSums.PacketLabelsTree
-import IntervalSums.VerifierFibres
-import IntervalSums.CanonicalMemory
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketLabelsTree
+public import IntervalSums.VerifierFibres
+public import IntervalSums.CanonicalMemory
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reading a target label on an actual occurrence
@@ -160,7 +170,7 @@ theorem eval_subtreeCurve (hx : x ∈ y.subtrees) (hl : (src x.top).2 ≠ none)
         (rank y (Target.pos P z))) z := by
   have hv := (Decorated.decode hy).choose_spec.2.1.1.valid 0
   let R : RankData n H := ⟨rank y,fun _ j ij => hv.mono (Nat.zero_le _) ij j.isLt,
-    fun i => by simpa using (hv.bounds.2 _ (Nat.zero_le _) i.isLt).2⟩
+    fun i => by simpa using! (hv.bounds.2 _ (Nat.zero_le _) i.isLt).2⟩
   have hr (a : Fin (n+1)) : R.r a = rank y a := rfl
   have hc := canonical_mem_subtrees hy hr hx hl
   obtain ⟨b,hb⟩ := Option.ne_none_iff_exists'.mp hl

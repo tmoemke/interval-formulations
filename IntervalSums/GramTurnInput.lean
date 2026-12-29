@@ -1,6 +1,16 @@
-import IntervalSums.GramInput
-import IntervalSums.GramProgram
-import IntervalSums.EnumerateTurnData
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramInput
+public import IntervalSums.GramProgram
+public import IntervalSums.EnumerateTurnData
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Computing the grammar alphabets from rational tables
@@ -32,13 +42,13 @@ theorem digits_pos (he : 0 < ε) (he' : ε ≤ 1) : 0 < digits ε := by
   exact Scale.digits_pos (by exact_mod_cast he) (by exact_mod_cast he')
 
 include h he he' in
-def vertices (s : Enumerate.Input S) :
+@[macro_inline] def vertices (s : Enumerate.Input S) :
     Fintype (Grammar.Nodes n V.H (Scale.digits ε) k S) := by
   rw [← h.height,← digits_eq]
   exact Turn.vertices n (d.plan ε q).height k (digits_pos ε he he') s
 
 include h in
-def root [DecidablePred P.initial] [DecidablePred P.final] :
+@[macro_inline] def root [DecidablePred P.initial] [DecidablePred P.final] :
     DecidablePred (base P V k).root := by
   unfold base
   rw [← h.height,← d.units_eq ε q h,← digits_eq,
@@ -46,7 +56,7 @@ def root [DecidablePred P.initial] [DecidablePred P.final] :
   exact Turn.root P (d.units ε q) (ε/8) k
 
 include h he he' in
-def choices [DecidableEq S] [∀ i s a v, Decidable (P.transition i s a v)]
+@[macro_inline] def choices [DecidableEq S] [∀ i s a v, Decidable (P.transition i s a v)]
     (s : Enumerate.Input S) (a : Enumerate.Input A) :
     Fintype (Choice P V k) := by
   unfold Choice

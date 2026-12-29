@@ -1,8 +1,18 @@
-import IntervalSums.SourceSelect
-import IntervalSums.SourceReserve
-import IntervalSums.PairLengths
-import IntervalSums.PatternRolesRealize
-import IntervalSums.ListEnvelope
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.SourceSelect
+public import IntervalSums.SourceReserve
+public import IntervalSums.PairLengths
+public import IntervalSums.PatternRolesRealize
+public import IntervalSums.ListEnvelope
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Simultaneous paired draws on all reserved roles

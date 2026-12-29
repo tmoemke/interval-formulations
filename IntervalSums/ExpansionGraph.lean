@@ -1,6 +1,16 @@
-import IntervalSums.ExpansionBounds
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fintype.Pi
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.ExpansionBounds
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Fintype.Pi
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # An expanding list of triples

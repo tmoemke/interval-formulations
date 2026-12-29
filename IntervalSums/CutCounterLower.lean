@@ -1,11 +1,20 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-import IntervalSums.CutCounters
-import IntervalSums.Flow
-import IntervalSums.ComparisonBits
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.Order.Ring.Pow
+module
+
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+public import IntervalSums.CutCounters
+public import IntervalSums.Flow
+public import IntervalSums.ComparisonBits
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Algebra.Order.Ring.Pow
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Width required by counters at a common cut
@@ -41,7 +50,7 @@ theorem hamming_bound {I : Type} (U : Finset I) :
     _ ≤ ∑ S ∈ U.powerset, 3 ^ S.card :=
       sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun _ _ _ => Nat.zero_le _
     _ = _ := by
-      simpa only [prod_const] using (prod_add_one (f := fun _ => (3 : ℕ)) U).symm
+      simpa only [prod_const] using! (prod_add_one (f := fun _ => (3 : ℕ)) U).symm
 
 /-- An integral version of exponential growth, with no rounding of logs. -/
 theorem exponential_of_count {a p w : ℕ} (h : 2 ^ a ≤ w * p)

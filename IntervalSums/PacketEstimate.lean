@@ -1,6 +1,16 @@
-import IntervalSums.PacketEstimateAt
-import IntervalSums.PacketEstimateNormalize
-import IntervalSums.PacketEstimateHull
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketEstimateAt
+public import IntervalSums.PacketEstimateNormalize
+public import IntervalSums.PacketEstimateHull
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The sampling half of the plan estimate

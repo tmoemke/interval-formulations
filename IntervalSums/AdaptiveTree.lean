@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Mathlib.Data.Nat.Log
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The shared endpoint tree for Theorem 12
 A true direction marks a prefix and stores its right endpoint.

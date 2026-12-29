@@ -1,5 +1,15 @@
-import IntervalSums.Blocks
-import IntervalSums.TreeRanks
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Blocks
+public import IntervalSums.TreeRanks
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Canonical subtrees of a valid rank tree

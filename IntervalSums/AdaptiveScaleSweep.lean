@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveScaleOnline
+module
+
+public import IntervalSums.AdaptiveScaleOnline
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # A left-to-right sweep and the two recursive calls at a pivot -/
 namespace IntervalSums.AdaptiveScale.Sweep

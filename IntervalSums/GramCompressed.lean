@@ -1,7 +1,17 @@
-import IntervalSums.GramPairIdentity
-import IntervalSums.GramPairValue
-import IntervalSums.GramJointSites
-import IntervalSums.GramOutputSize
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramPairIdentity
+public import IntervalSums.GramPairValue
+public import IntervalSums.GramJointSites
+public import IntervalSums.GramOutputSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The compressed pair columns

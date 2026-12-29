@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachinePoly
-import IntervalSums.MachinePrinted
-import IntervalSums.GramTurnInput
+module
+
+public import IntervalSums.MachinePoly
+public import IntervalSums.MachinePrinted
+public import IntervalSums.GramTurnInput
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Scalar LP time resource

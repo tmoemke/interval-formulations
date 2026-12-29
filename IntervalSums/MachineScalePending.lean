@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScaleSlice
-import IntervalSums.MachineCatalogRows
+module
+
+public import IntervalSums.MachineScaleSlice
+public import IntervalSums.MachineCatalogRows
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Computing the thresholds and pending marks

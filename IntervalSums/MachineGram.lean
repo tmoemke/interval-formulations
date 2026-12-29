@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineCoefficients
-import IntervalSums.MachineFlatten
-import IntervalSums.MachineMatrix
+module
+
+public import IntervalSums.MachineCoefficients
+public import IntervalSums.MachineFlatten
+public import IntervalSums.MachineMatrix
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # From a materialized Gram matrix to the equations of the lift

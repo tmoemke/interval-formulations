@@ -1,8 +1,18 @@
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Error at the worst address of each query
@@ -81,7 +91,7 @@ theorem delta_nonneg (z : D → ℝ) (i : I) : 0 ≤ delta query z i :=
   at_le_max (test query z i) none
 
 theorem abs_le_delta (z : D → ℝ) (d : D) : |z d| ≤ delta query z (query d) := by
-  simpa only [test, if_true] using at_le_max (test query z (query d)) (some d)
+  simpa only [delta, test, ite_true] using at_le_max (test query z (query d)) (some d)
 
 theorem delta_le {z : D → ℝ} {a : ℝ} {i : I} (ha : 0 ≤ a)
     (h : ∀ d, query d = i → |z d| ≤ a) : delta query z i ≤ a := by

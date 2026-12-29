@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPProducts
-import IntervalSums.MachineCatalogRows
-import IntervalSums.MachineScaleAll
+module
+
+public import IntervalSums.MachineLPProducts
+public import IntervalSums.MachineCatalogRows
+public import IntervalSums.MachineScaleAll
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Dependent products indexed by an input enumeration

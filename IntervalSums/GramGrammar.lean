@@ -1,5 +1,15 @@
-import IntervalSums.GramRounds
-import IntervalSums.GramLaw
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRounds
+public import IntervalSums.GramLaw
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Rational coordinates on the decorated grammar

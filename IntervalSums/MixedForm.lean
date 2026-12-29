@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MixedPrint
+module
+
+public import IntervalSums.MixedPrint
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The LP on precisely the printed rows and columns
 All names of states and rules are injective. The same sparse balance
@@ -43,7 +52,7 @@ theorem Realizes.listing [Fintype I] (h : Realizes P O Γ μ ε q) :
     obtain ⟨⟨ts,ws⟩,e,hd,hr,hb⟩ := h.complete y hy
     obtain ⟨us,hu,rfl⟩ := F.equivalent.mp hd
     exact ⟨(us,ws),e,hu,(restrict_reads F).mpr hr,by
-      simpa only [total,List.map_map] using hb⟩
+      simpa only [total,List.map_map] using! hb⟩
 
 end
 end IntervalSums.MixedTransfer

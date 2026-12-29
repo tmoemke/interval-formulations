@@ -1,5 +1,15 @@
-import IntervalSums.GramLegalTransfer
-import IntervalSums.GramLegalTallySplit
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramLegalTransfer
+public import IntervalSums.GramLegalTallySplit
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Recording the actual key on the sampled tuple

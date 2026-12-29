@@ -1,7 +1,17 @@
-import IntervalSums.GramReadyGates
-import IntervalSums.GramReadyBits
-import IntervalSums.GramReadyCoded
-import IntervalSums.GramReadyAddress
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramReadyGates
+public import IntervalSums.GramReadyBits
+public import IntervalSums.GramReadyCoded
+public import IntervalSums.GramReadyAddress
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Physical gates on all legal derivations

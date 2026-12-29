@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineDepRows
-import IntervalSums.EnumerateTuples
+module
+
+public import IntervalSums.MachineDepRows
+public import IntervalSums.EnumerateTuples
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Encodings for compact labels, states and local rule candidates -/
 

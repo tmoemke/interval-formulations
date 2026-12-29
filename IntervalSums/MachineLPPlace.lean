@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPCorner
-import IntervalSums.MachineLPPosition
-import IntervalSums.MachineSingleRoot
-import IntervalSums.GramInputReadersPlan
+module
+
+public import IntervalSums.MachineLPCorner
+public import IntervalSums.MachineLPPosition
+public import IntervalSums.MachineSingleRoot
+public import IntervalSums.GramInputReadersPlan
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Tuple coordinates and the physical placement of a source -/
 namespace IntervalSums.Machine.Gate

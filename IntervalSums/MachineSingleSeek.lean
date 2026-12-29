@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleChoice
-import IntervalSums.GramRationalTranscript
+module
+
+public import IntervalSums.MachineSingleChoice
+public import IntervalSums.GramRationalTranscript
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The four-state neighbor search with input-dependent factors -/
 namespace IntervalSums.Machine.Single

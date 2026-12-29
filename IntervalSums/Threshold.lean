@@ -1,7 +1,17 @@
-import IntervalSums.Flow
-import IntervalSums.LowerCounts
-import IntervalSums.Cube
-import Mathlib.Data.Real.Sqrt
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Flow
+public import IntervalSums.LowerCounts
+public import IntervalSums.Cube
+public import Mathlib.Analysis.Real.Sqrt
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Prefix comparisons, one coordinate

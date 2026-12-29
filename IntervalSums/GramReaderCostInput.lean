@@ -1,6 +1,16 @@
-import IntervalSums.GramInput
-import IntervalSums.RationalStartup
-import IntervalSums.TreeGramTable
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramInput
+public import IntervalSums.RationalStartup
+public import IntervalSums.TreeGramTable
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Counting preparation and accesses for the rational coordinate map

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineJointLPTime
-import IntervalSums.MachineJointLPWidth
+module
+
+public import IntervalSums.MachineJointLPTime
+public import IntervalSums.MachineJointLPWidth
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # From the original tape to the expanded scalar LP instance -/
 

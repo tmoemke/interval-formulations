@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScalarStep
+module
+
+public import IntervalSums.MachineScalarStep
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The tape record for the children of a scalar rule -/
 namespace IntervalSums.Machine.ScalarRaw

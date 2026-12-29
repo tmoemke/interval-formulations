@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.CutArcLP
-import IntervalSums.UpperParameters
+module
+
+public import IntervalSums.CutArcLP
+public import IntervalSums.UpperParameters
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Row counts in the notation of Theorem 11

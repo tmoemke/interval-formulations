@@ -1,5 +1,15 @@
-import IntervalSums.GramOutput
-import IntervalSums.GramRationalSize
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramOutput
+public import IntervalSums.GramRationalSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # State bound for the reported score

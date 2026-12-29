@@ -1,6 +1,16 @@
-import IntervalSums.Lift
-import IntervalSums.Separation
-import IntervalSums.Weights
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Lift
+public import IntervalSums.Separation
+public import IntervalSums.Weights
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Linear objectives on words and on a projected formulation
@@ -29,9 +39,9 @@ theorem feasible_closed : IsClosed {p | L.Feasible p} := by
   rw [he]
   refine IsClosed.inter (IsClosed.inter ?_ ?_) ?_
   · exact isClosed_iInter fun x => isClosed_le continuous_const (continuous_apply x)
-  · exact isClosed_eq (continuous_finset_sum univ fun x _ => continuous_apply x) continuous_const
+  · exact isClosed_eq (continuous_finsetSum univ fun x _ => continuous_apply x) continuous_const
   · exact isClosed_iInter fun _ => isClosed_le
-      (continuous_finset_sum univ fun x _ => (continuous_apply x).mul continuous_const)
+      (continuous_finsetSum univ fun x _ => (continuous_apply x).mul continuous_const)
       continuous_const
 
 theorem feasible_compact : IsCompact {p | L.Feasible p} := by
@@ -44,7 +54,7 @@ theorem feasible_compact : IsCompact {p | L.Feasible p} := by
 theorem proj_compact [NormedAddCommGroup E] [NormedSpace ℝ E] (f : X → E) :
     IsCompact (L.proj f) := by
   change IsCompact ((fun p => mean p f) '' {p | L.Feasible p})
-  exact L.feasible_compact.image (continuous_finset_sum univ fun x _ =>
+  exact L.feasible_compact.image (continuous_finsetSum univ fun x _ =>
     (continuous_apply x).smul continuous_const)
 
 end Lift
@@ -58,7 +68,7 @@ def dotMap (w : J → ℝ) : (J → ℝ) →L[ℝ] ℝ :=
   ∑ j, w j • (ContinuousLinearMap.proj j : (J → ℝ) →L[ℝ] ℝ)
 
 theorem dotMap_apply (w v : J → ℝ) : dotMap w v = ∑ j, w j * v j := by
-  simp [dotMap, ContinuousLinearMap.sum_apply]
+  simp [dotMap, sum_apply]
 
 theorem dotMap_surjective : Function.Surjective (dotMap (J := J)) := by
   intro c

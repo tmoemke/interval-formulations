@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.CutCounters
-import IntervalSums.MachineCodec
+module
+
+public import IntervalSums.CutCounters
+public import IntervalSums.MachineCodec
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Coding counter thresholds across levels
@@ -195,7 +204,7 @@ theorem length_bits (hk : 0 < k) (hu : 0 < u) (hm : 0 < m) :
 
 theorem read_bits (hk : 0 < k) (hu : 0 < u) (xs : Tape) :
     readRows (widthOf k) (h+1) 0 (D.bits ++ xs) = (D.rows, xs) := by
-  simpa only [length_rows] using read_encode (D.valid hk hu) xs
+  simpa only [length_rows] using! read_encode (D.valid hk hu) xs
 
 /-- Different raw positions can deliberately give the same code. The
 decoder recovers the rounded thresholds, including the absent case. -/

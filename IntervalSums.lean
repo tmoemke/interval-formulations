@@ -1,118 +1,121 @@
-import IntervalSums.AdaptiveCapProductPT
-import IntervalSums.AdaptiveHistory
-import IntervalSums.AddressBound
-import IntervalSums.BandEdge
-import IntervalSums.BandFlow
-import IntervalSums.CorollaryFormulation
-import IntervalSums.CorollarySmall
-import IntervalSums.CutConstruct
-import IntervalSums.CutJointSolve
-import IntervalSums.CutRelative
-import IntervalSums.CutSizeJoint
-import IntervalSums.CutSizeSigned
-import IntervalSums.CutWordFlow
-import IntervalSums.EnumerateBitTime
-import IntervalSums.GramPacketRoles
-import IntervalSums.GramScoreProof
-import IntervalSums.GridTests
-import IntervalSums.Independence
-import IntervalSums.JointLower
-import IntervalSums.MachineBitRows
-import IntervalSums.MachineCache
-import IntervalSums.MachineCatalog
-import IntervalSums.MachineCatalogSource
-import IntervalSums.MachineCommonTime
-import IntervalSums.MachineCompare
-import IntervalSums.MachineDepProduct
-import IntervalSums.MachineDyadicGraph
-import IntervalSums.MachineDyadicSolve
-import IntervalSums.MachineDyadicSource
-import IntervalSums.MachineEndTapes
-import IntervalSums.MachineForestCheck
-import IntervalSums.MachineGramBudgetBatch
-import IntervalSums.MachineGramBudgetCompile
-import IntervalSums.MachineGramBudgetTapes
-import IntervalSums.MachineGramBudgetTime
-import IntervalSums.MachineGramCheck
-import IntervalSums.MachineGramCoords
-import IntervalSums.MachineGramEndpointTables
-import IntervalSums.MachineGramFull
-import IntervalSums.MachineGramSources
-import IntervalSums.MachineGrammarWork
-import IntervalSums.MachineJointLPFull
-import IntervalSums.MachineJointLPPrepare
-import IntervalSums.MachineJointLPRationalFull
-import IntervalSums.MachineJointLPSolve
-import IntervalSums.MachineJointLPSpec
-import IntervalSums.MachineJointLPTime
-import IntervalSums.MachineJointLPWidth
-import IntervalSums.MachineJointSolve
-import IntervalSums.MachineLPCompile
-import IntervalSums.MachineLPCrossing
-import IntervalSums.MachineLPDown
-import IntervalSums.MachineLPFrameKeys
-import IntervalSums.MachineLPMain
-import IntervalSums.MachineLPPanels
-import IntervalSums.MachineLPPosition
-import IntervalSums.MachineLPSkeleton
-import IntervalSums.MachineLPSlot
-import IntervalSums.MachineLPTensor
-import IntervalSums.MachineLPTuples
-import IntervalSums.MachineLPUp
-import IntervalSums.MachineLookupPT
-import IntervalSums.MachineNamedGram
-import IntervalSums.MachineOrdRaw
-import IntervalSums.MachineOrdTuples
-import IntervalSums.MachinePathProject
-import IntervalSums.MachinePathSolve
-import IntervalSums.MachinePathTime
-import IntervalSums.MachinePhysicalKey
-import IntervalSums.MachinePhysicalRows
-import IntervalSums.MachineRatPTSum
-import IntervalSums.MachineRatPTTicks
-import IntervalSums.MachineReaderPlan
-import IntervalSums.MachineReaderWork
-import IntervalSums.MachineScalarRawTime
-import IntervalSums.MachineScalarSolve
-import IntervalSums.MachineScaleAll
-import IntervalSums.MachineScaleTime
-import IntervalSums.MachineSingleBatch
-import IntervalSums.MachineSingleBlock
-import IntervalSums.MachineSingleFamily
-import IntervalSums.MachineSingleFlags
-import IntervalSums.MachineSingleGate
-import IntervalSums.MachineSingleOps
-import IntervalSums.MachineSinglePicks
-import IntervalSums.MachineSinglePivot
-import IntervalSums.MachineSingleRestore
-import IntervalSums.MachineSortPT
-import IntervalSums.MachineStage
-import IntervalSums.MachineTabulatePT
-import IntervalSums.MachineTreeScalar
-import IntervalSums.MachineVectorBudgetRational
-import IntervalSums.MachineVectorNamedTapes
-import IntervalSums.MachineVectorUnique
-import IntervalSums.MachineWordsLists
-import IntervalSums.MachineWordsPT
-import IntervalSums.MachineWordsReward
-import IntervalSums.MachineWordsSolve
-import IntervalSums.MachineWordsWidth
-import IntervalSums.MachineYieldBranches
-import IntervalSums.MachineYieldCompiled
-import IntervalSums.MachineYieldFees
-import IntervalSums.MachineYieldOutput
-import IntervalSums.MixedEncoding
-import IntervalSums.MixedReal
-import IntervalSums.MultiGrid
-import IntervalSums.MultiStart
-import IntervalSums.MultiSublist
-import IntervalSums.PairHeaderBalance
-import IntervalSums.PairTerminalDepth
-import IntervalSums.PanelSlots
-import IntervalSums.PathLink
-import IntervalSums.Program
-import IntervalSums.ReportRateRows
-import IntervalSums.ReportTapes
-import IntervalSums.Sampling
-import IntervalSums.ShortBound
-import IntervalSums.SignedReplacement
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.AdaptiveCapProductPT
+public import IntervalSums.AdaptiveHistory
+public import IntervalSums.AddressBound
+public import IntervalSums.BandEdge
+public import IntervalSums.BandFlow
+public import IntervalSums.CorollaryFormulation
+public import IntervalSums.CorollarySmall
+public import IntervalSums.CutConstruct
+public import IntervalSums.CutJointSolve
+public import IntervalSums.CutRelative
+public import IntervalSums.CutSizeJoint
+public import IntervalSums.CutSizeSigned
+public import IntervalSums.CutWordFlow
+public import IntervalSums.EnumerateBitTime
+public import IntervalSums.GramPacketRoles
+public import IntervalSums.GramScoreProof
+public import IntervalSums.GridTests
+public import IntervalSums.Independence
+public import IntervalSums.JointLower
+public import IntervalSums.MachineBitRows
+public import IntervalSums.MachineCache
+public import IntervalSums.MachineCatalog
+public import IntervalSums.MachineCatalogSource
+public import IntervalSums.MachineCommonTime
+public import IntervalSums.MachineCompare
+public import IntervalSums.MachineDepProduct
+public import IntervalSums.MachineDyadicGraph
+public import IntervalSums.MachineDyadicSolve
+public import IntervalSums.MachineDyadicSource
+public import IntervalSums.MachineEndTapes
+public import IntervalSums.MachineForestCheck
+public import IntervalSums.MachineGramBudgetBatch
+public import IntervalSums.MachineGramBudgetCompile
+public import IntervalSums.MachineGramBudgetTapes
+public import IntervalSums.MachineGramBudgetTime
+public import IntervalSums.MachineGramCheck
+public import IntervalSums.MachineGramCoords
+public import IntervalSums.MachineGramEndpointTables
+public import IntervalSums.MachineGramFull
+public import IntervalSums.MachineGramSources
+public import IntervalSums.MachineGrammarWork
+public import IntervalSums.MachineJointLPFull
+public import IntervalSums.MachineJointLPPrepare
+public import IntervalSums.MachineJointLPRationalFull
+public import IntervalSums.MachineJointLPSolve
+public import IntervalSums.MachineJointLPSpec
+public import IntervalSums.MachineJointLPTime
+public import IntervalSums.MachineJointLPWidth
+public import IntervalSums.MachineJointSolve
+public import IntervalSums.MachineLPCompile
+public import IntervalSums.MachineLPCrossing
+public import IntervalSums.MachineLPDown
+public import IntervalSums.MachineLPFrameKeys
+public import IntervalSums.MachineLPMain
+public import IntervalSums.MachineLPPanels
+public import IntervalSums.MachineLPPosition
+public import IntervalSums.MachineLPSkeleton
+public import IntervalSums.MachineLPSlot
+public import IntervalSums.MachineLPTensor
+public import IntervalSums.MachineLPTuples
+public import IntervalSums.MachineLPUp
+public import IntervalSums.MachineLookupPT
+public import IntervalSums.MachineNamedGram
+public import IntervalSums.MachineOrdRaw
+public import IntervalSums.MachineOrdTuples
+public import IntervalSums.MachinePathProject
+public import IntervalSums.MachinePathSolve
+public import IntervalSums.MachinePathTime
+public import IntervalSums.MachinePhysicalKey
+public import IntervalSums.MachinePhysicalRows
+public import IntervalSums.MachineRatPTSum
+public import IntervalSums.MachineRatPTTicks
+public import IntervalSums.MachineReaderPlan
+public import IntervalSums.MachineReaderWork
+public import IntervalSums.MachineScalarRawTime
+public import IntervalSums.MachineScalarSolve
+public import IntervalSums.MachineScaleAll
+public import IntervalSums.MachineScaleTime
+public import IntervalSums.MachineSingleBatch
+public import IntervalSums.MachineSingleBlock
+public import IntervalSums.MachineSingleFamily
+public import IntervalSums.MachineSingleFlags
+public import IntervalSums.MachineSingleGate
+public import IntervalSums.MachineSingleOps
+public import IntervalSums.MachineSinglePicks
+public import IntervalSums.MachineSinglePivot
+public import IntervalSums.MachineSingleRestore
+public import IntervalSums.MachineSortPT
+public import IntervalSums.MachineStage
+public import IntervalSums.MachineTabulatePT
+public import IntervalSums.MachineTreeScalar
+public import IntervalSums.MachineVectorBudgetRational
+public import IntervalSums.MachineVectorNamedTapes
+public import IntervalSums.MachineVectorUnique
+public import IntervalSums.MachineWordsLists
+public import IntervalSums.MachineWordsPT
+public import IntervalSums.MachineWordsReward
+public import IntervalSums.MachineWordsSolve
+public import IntervalSums.MachineWordsWidth
+public import IntervalSums.MachineYieldBranches
+public import IntervalSums.MachineYieldCompiled
+public import IntervalSums.MachineYieldFees
+public import IntervalSums.MachineYieldOutput
+public import IntervalSums.MixedEncoding
+public import IntervalSums.MixedReal
+public import IntervalSums.MultiGrid
+public import IntervalSums.MultiStart
+public import IntervalSums.MultiSublist
+public import IntervalSums.PairHeaderBalance
+public import IntervalSums.PairTerminalDepth
+public import IntervalSums.PanelSlots
+public import IntervalSums.PathLink
+public import IntervalSums.Program
+public import IntervalSums.ReportRateRows
+public import IntervalSums.ReportTapes
+public import IntervalSums.Sampling
+public import IntervalSums.ShortBound
+public import IntervalSums.SignedReplacement

@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSparseLocal
+module
+
+public import IntervalSums.MachineSparseLocal
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The printed matrix when the norm uses a different set of weights -/
 namespace IntervalSums.TurnRead.Physical.Build.Closed

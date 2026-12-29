@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.CutDyadic
-import IntervalSums.CutTables
-import IntervalSums.CutRational
-import IntervalSums.CutArcLP
+module
+
+public import IntervalSums.CutDyadic
+public import IntervalSums.CutTables
+public import IntervalSums.CutRational
+public import IntervalSums.CutArcLP
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Generating counter tables from rational prices

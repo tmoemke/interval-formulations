@@ -1,6 +1,16 @@
-import IntervalSums.GramGeoUniformTree
-import IntervalSums.GramGeoPacketTrueScore
-import IntervalSums.GramGeoPacketTruthful
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramGeoUniformTree
+public import IntervalSums.GramGeoPacketTrueScore
+public import IntervalSums.GramGeoPacketTruthful
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Truthful score for a fixed choice of the endpoint seed

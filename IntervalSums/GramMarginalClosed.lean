@@ -1,6 +1,16 @@
-import IntervalSums.GramMarginalKeys
-import IntervalSums.GramReadyClosed
-import IntervalSums.GramInputReaders
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramMarginalKeys
+public import IntervalSums.GramReadyClosed
+public import IntervalSums.GramInputReaders
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Each tuple count is observable in both main tables

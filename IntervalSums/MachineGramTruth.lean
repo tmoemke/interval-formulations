@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineGramReply
-import IntervalSums.MachineOrdCases
+module
+
+public import IntervalSums.MachineGramReply
+public import IntervalSums.MachineOrdCases
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Evaluating requests on rational endpoint positions -/
 namespace IntervalSums.Machine.Probes

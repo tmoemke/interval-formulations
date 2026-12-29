@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScaleLogic
-import IntervalSums.MachineCatalogRows
-import IntervalSums.GramParameters
-import IntervalSums.SourceSize
+module
+
+public import IntervalSums.MachineScaleLogic
+public import IntervalSums.MachineCatalogRows
+public import IntervalSums.GramParameters
+public import IntervalSums.SourceSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Choosing the scalar LP construction on tape

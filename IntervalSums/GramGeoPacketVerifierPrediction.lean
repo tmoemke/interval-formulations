@@ -1,7 +1,17 @@
-import IntervalSums.PacketVerifierPrediction
-import IntervalSums.GramGeoPacketVerifierDistance
-import IntervalSums.GramGeoPacketVerifierCells
-import IntervalSums.GramGeoPacketArmCross
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketVerifierPrediction
+public import IntervalSums.GramGeoPacketVerifierDistance
+public import IntervalSums.GramGeoPacketVerifierCells
+public import IntervalSums.GramGeoPacketArmCross
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Predictions on the sampled canonical geometry

@@ -1,5 +1,15 @@
-import IntervalSums.SparseAllocation
-import IntervalSums.Upper
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.SparseAllocation
+public import IntervalSums.Upper
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Counting sparse comparison tables with their descriptors

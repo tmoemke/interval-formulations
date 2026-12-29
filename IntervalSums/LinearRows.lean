@@ -1,7 +1,17 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.LinearAlgebra.Projection
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Compressing linear equality constraints
@@ -22,14 +32,14 @@ theorem linear_rows (V : Submodule ℝ (C → ℝ)) :
     ∃ row : C → C → ℝ, ∀ w : C → ℝ, w ∈ V ↔ ∀ i, ∑ c, w c * row i c = 0 := by
   classical
   obtain ⟨W,h⟩ := V.exists_isCompl
-  let L := Submodule.IsCompl.projection h.symm
+  let L := Submodule.projection W V h.symm
   refine ⟨fun i c => L (Pi.single c 1) i, fun w => ?_⟩
-  have hw : w ∈ V ↔ L w = 0 := (Submodule.IsCompl.projection_apply_eq_zero_iff h.symm).symm
+  have hw : w ∈ V ↔ L w = 0 := (Submodule.projection_apply_eq_zero_iff h.symm).symm
   rw [hw,funext_iff]
   refine forall_congr' fun i => ?_
   have hi : L w i = ∑ c, w c * L (Pi.single c 1) i := by
     calc
-      _ = ∑ c, L (Pi.single c (w c)) i := by rw [← sum_apply,← map_sum,univ_sum_single]
+      _ = ∑ c, L (Pi.single c (w c)) i := by rw [← Finset.sum_apply _ _ (fun c => L (Pi.single c (w c))),← map_sum,univ_sum_single]
       _ = _ := by
         apply sum_congr rfl
         intro c _

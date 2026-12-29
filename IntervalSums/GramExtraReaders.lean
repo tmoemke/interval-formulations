@@ -1,7 +1,17 @@
-import IntervalSums.GramRationalCompressed
-import IntervalSums.GramRationalSupplement
-import IntervalSums.GramFeeReader
-import IntervalSums.GramOverlap
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalCompressed
+public import IntervalSums.GramRationalSupplement
+public import IntervalSums.GramFeeReader
+public import IntervalSums.GramOverlap
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Executable tests for the supplemental columns of both tables

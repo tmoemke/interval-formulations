@@ -1,8 +1,18 @@
-import IntervalSums.PacketSelected
-import IntervalSums.PacketEntry
-import IntervalSums.PacketLabelsExit
-import IntervalSums.PacketBandValue
-import IntervalSums.OccurrenceBalance
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketSelected
+public import IntervalSums.PacketEntry
+public import IntervalSums.PacketLabelsExit
+public import IntervalSums.PacketBandValue
+public import IntervalSums.OccurrenceBalance
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # From list operations to the terminal score

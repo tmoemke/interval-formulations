@@ -1,6 +1,16 @@
-import IntervalSums.EnumerateTags
-import IntervalSums.EnumerateGap
-import IntervalSums.EnumerateCost
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.EnumerateTags
+public import IntervalSums.EnumerateGap
+public import IntervalSums.EnumerateCost
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Generating every source and candidate transition

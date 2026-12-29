@@ -1,6 +1,16 @@
-import IntervalSums.JointTable
-import Mathlib.Data.Finset.Preimage
-import Mathlib.Logic.Equiv.Prod
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.JointTable
+public import Mathlib.Data.Finset.Preimage
+public import Mathlib.Logic.Equiv.Prod
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Simultaneous reads from a dependent finite family

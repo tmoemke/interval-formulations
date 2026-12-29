@@ -1,9 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveScaleSparse
-import IntervalSums.MachineWordsLists
-import IntervalSums.MachineRatPTDyadic
-import IntervalSums.MachineRatPTSum
-import IntervalSums.MachineProductPT
+module
+
+public import IntervalSums.AdaptiveScaleSparse
+public import IntervalSums.MachineWordsLists
+public import IntervalSums.MachineRatPTDyadic
+public import IntervalSums.MachineRatPTSum
+public import IntervalSums.MachineProductPT
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Four-tape subroutines for sparse lengths, queries and weighted counts

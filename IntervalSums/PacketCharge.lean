@@ -1,4 +1,14 @@
-import IntervalSums.PacketChargeTotal
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketChargeTotal
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Charging each address error to its sampled source occurrence
@@ -88,7 +98,7 @@ theorem rawCharge_argument (z : Z) (b : Bool) :
   | some c =>
     have hu := H.chosen_argument (t := H.targetTuple z) (node_count (T := T) _)
       (H.target_spec z) b c hs
-    simpa only [div_eq_mul_inv,inv_pow,mul_assoc] using
+    simpa only [div_eq_mul_inv,inv_pow,mul_assoc] using!
       mul_le_mul_of_nonneg_left hu (by norm_num : (0:ℝ) ≤ 2)
 
 theorem rawCharge_le (hα : ∀ i, α i = ∑ z with (P.addr z).index = i, |weight z|) :

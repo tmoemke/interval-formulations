@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineAnchorRows
-import IntervalSums.MachineAnchorWidth
+module
+
+public import IntervalSums.MachineAnchorRows
+public import IntervalSums.MachineAnchorWidth
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Exact anchor tests for the mass table actually printed by the machine

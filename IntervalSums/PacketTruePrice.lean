@@ -1,6 +1,16 @@
-import IntervalSums.PacketTariffTree
-import IntervalSums.PacketPopulation
-import IntervalSums.PacketTruthful
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketTariffTree
+public import IntervalSums.PacketPopulation
+public import IntervalSums.PacketTruthful
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Prices for every address of a truthful packet

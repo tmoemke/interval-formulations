@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPFrameSpec
-import IntervalSums.MachinePhysicalRows
+module
+
+public import IntervalSums.MachineLPFrameSpec
+public import IntervalSums.MachinePhysicalRows
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Writing the slot records -/
 namespace IntervalSums.Machine.GramLP

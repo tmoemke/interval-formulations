@@ -1,4 +1,14 @@
-import IntervalSums.PacketExactEvent
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketExactEvent
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Counting the failed certificates at a fixed height
@@ -81,14 +91,14 @@ theorem item_le (hn : 0 < n) (hw : d.weighted = true)
     · have h₀ (v : I) : d.weight h (v,b) = 0 :=
         (sum_eq_zero_iff_of_nonneg (s := (univ : Finset I))
           (f := fun i => if d.levels.height i = h then d.μ i else 0)
-          (fun i _ => by dsimp only; split <;> first | exact d.nonneg i | exact le_rfl)).mp hz.symm v (mem_univ _)
+          (fun i _ => by split <;> first | exact d.nonneg i | exact le_rfl)).mp hz.symm v (mem_univ _)
       simp [factor,← hz,item,h₀]
     · have he := missing_weight R d h i j l M hn hw hh
       rw [Fintype.sum_prod_type] at he
       refine le_trans (sum_le_sum (fun v _ => ?_)) (he.trans ?_)
       · simp only [item,hp,true_and]
         exact single_le_sum (f := fun b => if missing R d h i j l M (v,b)
-          then |d.weight h (v,b)| else 0) (fun _ _ => by dsimp only; split <;> simp [abs_nonneg]) (mem_univ b)
+          then |d.weight h (v,b)| else 0) (fun _ _ => by split <;> simp [abs_nonneg]) (mem_univ b)
       have hg : widthAt R d h i j ≤ 2 * (lengthAt R d h i + lengthAt R d h j) :=
         (widthAt_le R d h i j).trans (mul_le_mul_of_nonneg_left
           (max_le (le_add_of_nonneg_right (zero_le_one.trans (lengthAt_pos R d h j)))

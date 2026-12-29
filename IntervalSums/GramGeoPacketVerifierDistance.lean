@@ -1,6 +1,16 @@
-import IntervalSums.PacketVerifierDistance
-import IntervalSums.GramGeoPacketVerifierReceive
-import IntervalSums.GramGeoPacketArmRoute
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketVerifierDistance
+public import IntervalSums.GramGeoPacketVerifierReceive
+public import IntervalSums.GramGeoPacketArmRoute
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Canonical addresses and distances for a predicted argument

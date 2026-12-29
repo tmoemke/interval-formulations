@@ -1,6 +1,16 @@
-import IntervalSums.PacketExactSelection
-import IntervalSums.PacketExactTargets
-import IntervalSums.PacketArmCross
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketExactSelection
+public import IntervalSums.PacketExactTargets
+public import IntervalSums.PacketArmCross
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Offers at a target for arbitrary endpoint tests

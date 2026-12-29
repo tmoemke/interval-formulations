@@ -1,5 +1,15 @@
-import IntervalSums.AnchorCode
-import Mathlib.Algebra.BigOperators.Fin
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.AnchorCode
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Realizing selected descriptors by pruning

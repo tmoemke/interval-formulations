@@ -1,6 +1,16 @@
-import IntervalSums.GramRationalPanel
-import IntervalSums.GramRationalRow
-import IntervalSums.GramRationalGrid
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalPanel
+public import IntervalSums.GramRationalRow
+public import IntervalSums.GramRationalGrid
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # An executable joint reader for one physical source
@@ -57,7 +67,7 @@ theorem computedHeader_eq (i j p q : ℕ) {F : ℕ → ℝ} (hT : ∀ i, (T i:�
 
 variable (i j p q : ℕ) {H₀ : PhysicalHeader}
 
-def rationalBelow (hh : computedHeader T i j p q d M = H₀) (t : Stage)
+@[macro_inline] def rationalBelow (hh : computedHeader T i j p q d M = H₀) (t : Stage)
     (e : Origin.RawColumns d M H₀) : Test TreeLabel :=
   let f := rootDepth T i j p q
   compiled T r h l o d M (Anchor.localBits (D M d.val)) f (rootCell (T i) f)

@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineGramJoinAux
-import IntervalSums.MachineGramBudgetJoin
-import IntervalSums.MachineYieldOutput
+module
+
+public import IntervalSums.MachineGramJoinAux
+public import IntervalSums.MachineGramBudgetJoin
+public import IntervalSums.MachineYieldOutput
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Applying the score evaluator in each branch -/
 namespace IntervalSums.Machine.GramLP

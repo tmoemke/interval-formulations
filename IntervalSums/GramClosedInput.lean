@@ -1,6 +1,16 @@
-import IntervalSums.GramModel
-import IntervalSums.GramTurnInput
-import IntervalSums.GramExtraReaders
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramModel
+public import IntervalSums.GramTurnInput
+public import IntervalSums.GramExtraReaders
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Grammar alphabets and prices without a real reduction as input

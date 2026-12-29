@@ -1,8 +1,18 @@
-import IntervalSums.PacketTrueTest
-import IntervalSums.PacketTrueTotals
-import IntervalSums.PacketTruthfulSeed
-import IntervalSums.PacketTruthfulRank
-import IntervalSums.PacketRankValue
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketTrueTest
+public import IntervalSums.PacketTrueTotals
+public import IntervalSums.PacketTruthfulSeed
+public import IntervalSums.PacketTruthfulRank
+public import IntervalSums.PacketRankValue
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The exact objective identity on truthful input words

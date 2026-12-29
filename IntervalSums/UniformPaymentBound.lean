@@ -1,5 +1,15 @@
-import IntervalSums.UniformPayment
-import IntervalSums.UniformPaymentPolicy
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformPayment
+public import IntervalSums.UniformPaymentPolicy
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Summing the coded mark payments

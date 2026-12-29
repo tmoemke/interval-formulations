@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachinePathOps
-import Mathlib.Data.Rat.Cast.Order
+module
+
+public import IntervalSums.MachinePathOps
+public import Mathlib.Data.Rat.Cast.Order
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # One relaxation with a signed score and a path witness

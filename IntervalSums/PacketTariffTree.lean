@@ -1,6 +1,16 @@
-import IntervalSums.PacketTariff
-import IntervalSums.PacketPaymentsTree
-import IntervalSums.OccurrenceBalance
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketTariff
+public import IntervalSums.PacketPaymentsTree
+public import IntervalSums.OccurrenceBalance
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # An exact identity for the population amounts

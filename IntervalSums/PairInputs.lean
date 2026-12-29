@@ -1,5 +1,15 @@
-import IntervalSums.PairDraw
-import IntervalSums.RoleContext
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PairDraw
+public import IntervalSums.RoleContext
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Two simultaneous grid inputs for one address experiment

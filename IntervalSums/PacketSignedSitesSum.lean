@@ -1,6 +1,16 @@
-import IntervalSums.PacketSignedSiteScore
-import IntervalSums.PacketSignedSiteTest
-import IntervalSums.PacketSignedPartition
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketSignedSiteScore
+public import IntervalSums.PacketSignedSiteTest
+public import IntervalSums.PacketSignedPartition
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Signed sum of the two direct comparison charges at all addresses

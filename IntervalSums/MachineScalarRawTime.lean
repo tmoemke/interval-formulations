@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScalarRawGraph
-import IntervalSums.CompactSize
+module
+
+public import IntervalSums.MachineScalarRawGraph
+public import IntervalSums.CompactSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Scalar tape resource and the reciprocal accuracy bound

@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineBatch
-import IntervalSums.MachineTriple
-import IntervalSums.MachineAssemble
+module
+
+public import IntervalSums.MachineBatch
+public import IntervalSums.MachineTriple
+public import IntervalSums.MachineAssemble
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A round of triple sums on four tapes

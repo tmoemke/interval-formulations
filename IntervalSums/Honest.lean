@@ -1,6 +1,16 @@
-import IntervalSums.Protocol
-import IntervalSums.Inherit
-import IntervalSums.Incoming
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Protocol
+public import IntervalSums.Inherit
+public import IntervalSums.Incoming
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Canonical tags and their compatibility

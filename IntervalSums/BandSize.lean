@@ -1,5 +1,15 @@
-import IntervalSums.BandEncoding
-import IntervalSums.SparseSize
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.BandEncoding
+public import IntervalSums.SparseSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Counting the actual descriptor and probe records of one source

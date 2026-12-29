@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachinePhysicalUnpack
-import IntervalSums.MachineSinglePanelKey
-import IntervalSums.MachineLPPi
-import IntervalSums.GramEnumeratePanel
+module
+
+public import IntervalSums.MachinePhysicalUnpack
+public import IntervalSums.MachineSinglePanelKey
+public import IntervalSums.MachineLPPi
+public import IntervalSums.GramEnumeratePanel
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Cells and local answers for bounded panels -/
 namespace IntervalSums.Machine.Physical

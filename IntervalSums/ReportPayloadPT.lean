@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.ReportTable
-import IntervalSums.ReportRead
+module
+
+public import IntervalSums.ReportTable
+public import IntervalSums.ReportRead
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Printing the service payload and rational reports -/
 namespace IntervalSums.ReportRaw

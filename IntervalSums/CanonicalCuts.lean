@@ -1,5 +1,15 @@
-import IntervalSums.NodeBlocks
-import IntervalSums.BlockFold
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.NodeBlocks
+public import IntervalSums.BlockFold
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Canonical physical cuts at a tuple

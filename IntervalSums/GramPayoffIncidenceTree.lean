@@ -1,6 +1,16 @@
-import IntervalSums.PacketIncidenceTree
-import IntervalSums.GramPayoffBudgetDefs
-import IntervalSums.GramGeoPacketVerifierTree
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketIncidenceTree
+public import IntervalSums.GramPayoffBudgetDefs
+public import IntervalSums.GramGeoPacketVerifierTree
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # From local packet budgets to the cuts of the projected tree

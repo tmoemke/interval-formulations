@@ -1,8 +1,18 @@
-import IntervalSums.GramInterpretTally
-import IntervalSums.UniformRankError
-import IntervalSums.PacketExactMixed
-import IntervalSums.PacketAmbiguityMean
-import IntervalSums.TurnPlacement
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramInterpretTally
+public import IntervalSums.UniformRankError
+public import IntervalSums.PacketExactMixed
+public import IntervalSums.PacketAmbiguityMean
+public import IntervalSums.TurnPlacement
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The second error budget for a law projected onto arbitrary legal trees
@@ -43,9 +53,8 @@ theorem rank_shifts : Certification.Shifts (K.map (projectedRanks q)) m := by
   refine sum_congr rfl fun i _ => ?_
   rcases (K.nonneg i).eq_or_lt with hz|hi
   · simp [Law.map,← hz]
-  dsimp only [Law.map]
-  rw [projectedRanks,dif_pos (q.accepted (d.support i hi))]
-  rfl
+  simp only [Law.map, projectedRanks, dif_pos (q.accepted (d.support i hi))]
+  all_goals rfl
 
 variable [Fintype Z] [Nonempty I] [DecidableEq A] (μ : I → ℝ) (hμ : ∀ i, 0 ≤ μ i)
     (weighted : Bool) {p : Mixed.Exponent}

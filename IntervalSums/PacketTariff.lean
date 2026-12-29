@@ -1,5 +1,15 @@
-import IntervalSums.PacketCopyGeometry
-import IntervalSums.RoleSuccessors
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketCopyGeometry
+public import IntervalSums.RoleSuccessors
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Transporting an arbitrary address tariff

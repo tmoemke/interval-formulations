@@ -1,5 +1,15 @@
-import IntervalSums.GramEnumerateSites
-import IntervalSums.GramRationalCompressed
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramEnumerateSites
+public import IntervalSums.GramRationalCompressed
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Executable alphabets of the joint compressed pair records
@@ -14,7 +24,7 @@ set_option maxHeartbeats 600000
 
 variable {n H : ℕ} {S A I Z B : Type} [Fintype I] (m M : ℕ)
 
-def jointAlphabet [Fintype B] [DecidableEq B] (E : Heights n I H) (G : B → Site n H m)
+@[macro_inline] def jointAlphabet [Fintype B] [DecidableEq B] (E : Heights n I H) (G : B → Site n H m)
     (T : ℕ → ℕ → ℚ) (ht : ∀ h i, (T h i : ℝ) = E.T h i) : Fintype (Slice M E G) := by
   letI : ∀ b, Fintype (Origin.SmallRaw n (G b).d M ((G b).Header E M)) := fun b =>
     Raw.smallAt (G b).d M (T (G b).h.val) (G b).lo.val ((G b).hi.val+1)

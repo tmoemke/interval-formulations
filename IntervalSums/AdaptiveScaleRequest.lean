@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveScaleBranch
-import IntervalSums.AdaptiveQueryPT
+module
+
+public import IntervalSums.AdaptiveScaleBranch
+public import IntervalSums.AdaptiveQueryPT
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Four-tape implementation with compressed endpoint states as inputs

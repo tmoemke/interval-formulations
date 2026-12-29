@@ -1,6 +1,16 @@
-import IntervalSums.GramGeoEstimate
-import IntervalSums.GramBuildPayment
-import IntervalSums.GramProof
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramGeoEstimate
+public import IntervalSums.GramBuildPayment
+public import IntervalSums.GramProof
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Both endpoint regimes for signed inputs

@@ -1,4 +1,14 @@
-import IntervalSums.GramTurns
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramTurns
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reading a complete rank with two states
@@ -49,6 +59,6 @@ theorem readRank_value (hw : TurnRead.Carries W turn) (hk : 0 < k)
     (readRank turn t).value x = (TurnRead.rank x t : ℚ) := by
   rw [readRank,lowerBits_value turn t hw hk le_rfl hx,Nat.mod_eq_of_lt]
   have h := (decode hx).choose_spec.2.1.1.valid 0
-  simpa only [Nat.zero_add] using (h.bounds.2 t.val (Nat.zero_le _) t.isLt).2
+  simpa only [Nat.zero_add] using! (h.bounds.2 t.val (Nat.zero_le _) t.isLt).2
 
 end IntervalSums.Flow.TreeGram.Automaton

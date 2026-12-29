@@ -1,5 +1,15 @@
-import IntervalSums.PacketMarkName
-import IntervalSums.SeedAverage
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketMarkName
+public import IntervalSums.SeedAverage
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The verifier's mark information is independent of the random seed

@@ -1,5 +1,15 @@
-import IntervalSums.GramPayoffPayments
-import IntervalSums.GramPayoffLabelsLocal
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramPayoffPayments
+public import IntervalSums.GramPayoffLabelsLocal
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Population score at entry to a target

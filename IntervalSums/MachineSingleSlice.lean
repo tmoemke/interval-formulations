@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleBlock
-import IntervalSums.MachineSingleOps
-import IntervalSums.GramSliceMark
+module
+
+public import IntervalSums.MachineSingleBlock
+public import IntervalSums.MachineSingleOps
+public import IntervalSums.GramSliceMark
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The three-state automaton for a marked subtree -/
 namespace IntervalSums.Machine.Single

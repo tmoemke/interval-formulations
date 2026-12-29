@@ -1,5 +1,15 @@
-import IntervalSums.GramProof
-import IntervalSums.GramLegalScoreCriterion
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramProof
+public import IntervalSums.GramLegalScoreCriterion
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A single weighted score estimate suffices for the printed matrix

@@ -1,5 +1,15 @@
-import IntervalSums.PacketSignedAddress
-import IntervalSums.PacketPolicyOpposite
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketSignedAddress
+public import IntervalSums.PacketPolicyOpposite
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Grouping the truthful sources by their physical endpoints

@@ -1,6 +1,16 @@
-import IntervalSums.GramRationalOffer
-import IntervalSums.UniformFamily
-import IntervalSums.GramStorage
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalOffer
+public import IntervalSums.UniformFamily
+public import IntervalSums.GramStorage
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # One executable product per layer

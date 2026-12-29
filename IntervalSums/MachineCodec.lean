@@ -6,7 +6,16 @@ Adapted from Alimi-Moemke-Research/wtap-lean at
 The original bit fields are unchanged. This version works over Lean's standard
 library, uses signed rational fields, and adds composable decoders and size bounds.
 -/
-import Std
+module
+
+public import Std
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Self-delimiting binary fields for the interval algorithms

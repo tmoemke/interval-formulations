@@ -1,5 +1,15 @@
-import IntervalSums.ThresholdProduct
-import Mathlib.Algebra.BigOperators.Fin
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.ThresholdProduct
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Testing one nonnegative rectangle against a signed measure

@@ -1,6 +1,16 @@
-import IntervalSums.JointLPDefinition
-import IntervalSums.UpperUniform
-import IntervalSums.EndpointLower
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.JointLPDefinition
+public import IntervalSums.UpperUniform
+public import IntervalSums.EndpointLower
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The same inequality budget in the lower-bound model

@@ -1,4 +1,14 @@
-import IntervalSums.GramLegalVerifier
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramLegalVerifier
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Verifier membership at each owner of the low cut
@@ -98,7 +108,7 @@ theorem owner_carries {x : Flow.Tree (plan).T} (hx : (plan).system.Accepted x)
       source h (src (v₀ p)) ∨ active id h z (src (v₀ p)) := by
     generalize he : u - level P V (v₀ q) = l
     induction l using Nat.strong_induction_on generalizing q with
-    | h l ih =>
+    | ind l ih =>
       rcases hqu.lt_or_eq with hlt|heq
       · have hp' : active id h z (src (v₀ q)) :=
           hr.resolve_left (fun hs => (hlt.trans_le hu).ne hs.1)

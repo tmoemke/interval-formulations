@@ -1,6 +1,16 @@
-import IntervalSums.GramEnumerateWalks
-import IntervalSums.GramEnumerateOrder
-import IntervalSums.ComparisonCode
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramEnumerateWalks
+public import IntervalSums.GramEnumerateOrder
+public import IntervalSums.ComparisonCode
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Executable sparse transcript alphabets
@@ -70,7 +80,8 @@ theorem restricted_eq : restricted x s b U K = visible x s b U K := by
 def empty : Fintype (visible x 0 b U K) := by
   let r : Budget.Entry x.size (walks 0 b) (steps U) := fun _ => none
   have hr : r ∈ visible x 0 b U K := by
-    refine mem_filter.mpr ⟨?_,fun _ _ => rfl⟩
+    simp only [visible, mem_filter]
+    refine ⟨?_,fun _ _ => rfl⟩
     apply Budget.sparse_member (fun _ => 0) (by simp) (by simp)
     · intro i hi
       simp [Budget.active] at hi

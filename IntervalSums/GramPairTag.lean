@@ -1,7 +1,17 @@
-import IntervalSums.GramCandidate
-import IntervalSums.GramConjunction
-import IntervalSums.GramOutputValue
-import IntervalSums.UniformPairRecords
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramCandidate
+public import IntervalSums.GramConjunction
+public import IntervalSums.GramOutputValue
+public import IntervalSums.UniformPairRecords
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reading the enlarged tag for the compressed table

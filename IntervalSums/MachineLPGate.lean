@@ -1,9 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPTensor
-import IntervalSums.MachineSingleBlock
-import IntervalSums.MachineSingleOps
-import IntervalSums.MachineGramHeaders
-import IntervalSums.GramReadyClosed
+module
+
+public import IntervalSums.MachineLPTensor
+public import IntervalSums.MachineSingleBlock
+public import IntervalSums.MachineSingleOps
+public import IntervalSums.MachineGramHeaders
+public import IntervalSums.GramReadyClosed
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Local Boolean predicates for the header automata -/
 namespace IntervalSums.Machine

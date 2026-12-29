@@ -1,6 +1,16 @@
-import IntervalSums.PivotDeletion
-import IntervalSums.PivotOrder
-import IntervalSums.TestLaw
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PivotDeletion
+public import IntervalSums.PivotOrder
+public import IntervalSums.TestLaw
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Label laws obtained from a sparse family of pivot searches
@@ -37,7 +47,7 @@ theorem sparse_mass :
   have he := Padding.total 0 hz hw (c.causal_ask (Nat.clog 2 U)) c.decreases
     (c.cover_sparse (thin B t F ∅ (by simp)) _)
   simpa only [sparseLaw,Law.avg,distribution,mul_one,dif_pos (show (∅ : Finset (Fin x.size)).card ≤ s by simp)]
-    using he
+    using! he
 
 /-- Each slot uses a strictly ordered subsequence. Only interior indices
 have keys. The first and last tests are the constant functions 1 and 0. -/

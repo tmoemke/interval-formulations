@@ -1,5 +1,15 @@
-import IntervalSums.Anchor
-import IntervalSums.PerfectPivots
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Anchor
+public import IntervalSums.PerfectPivots
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A common subdivision witness for an actual rank block

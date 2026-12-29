@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.AdaptiveScaleCompile
-import IntervalSums.AdaptiveScaleEndpoint
+module
+
+public import IntervalSums.AdaptiveScaleCompile
+public import IntervalSums.AdaptiveScaleEndpoint
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Executable scale changes and the cap test

@@ -1,5 +1,15 @@
-import IntervalSums.EnumerateBits
-import Mathlib.Data.Rat.Floor
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.EnumerateBits
+public import Mathlib.Data.Rat.Floor
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Rational bit budgets for the local arithmetic

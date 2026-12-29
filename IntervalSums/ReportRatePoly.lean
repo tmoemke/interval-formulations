@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.ReportRate
-import IntervalSums.MixedPrintedSize
+module
+
+public import IntervalSums.ReportRate
+public import IntervalSums.MixedPrintedSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Inequalities of the actual sparse mixed LP
 Count nonnegativity, root support, balance, normalization and expected

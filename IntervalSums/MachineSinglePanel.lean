@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleVerify
-import IntervalSums.MachineSinglePanelKey
+module
+
+public import IntervalSums.MachineSingleVerify
+public import IntervalSums.MachineSinglePanelKey
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The gate and mark factors for a panel of at most two answers -/
 namespace IntervalSums.Machine.Single.Names

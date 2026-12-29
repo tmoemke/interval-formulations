@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.CutLayer
-import IntervalSums.Lift
+module
+
+public import IntervalSums.CutLayer
+public import IntervalSums.Lift
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A unit flow on the expanded layers
@@ -159,7 +168,7 @@ theorem decomposition (path : X → Fin (n+1) → G)
       w ∈ convexHull ℝ (Set.range fun x => incidence (path x)) from hh _ z rfl h
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro w hw hf
     obtain ⟨p,hp,hpos⟩ := hf.positive_path
     have hm : incidence p ∈ convexHull ℝ (Set.range fun x => incidence (path x)) := by

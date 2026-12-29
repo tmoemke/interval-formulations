@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachinePathOrder
-import IntervalSums.MachineProductPT
+module
+
+public import IntervalSums.MachinePathOrder
+public import IntervalSums.MachineProductPT
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Tabulating every counter state on tape

@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleTranscript
-import IntervalSums.MachineSingleRowBound
-import IntervalSums.MachineSingleRestore
+module
+
+public import IntervalSums.MachineSingleTranscript
+public import IntervalSums.MachineSingleRowBound
+public import IntervalSums.MachineSingleRestore
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The complete transcript readers for frame columns and smaller address tags -/
 namespace IntervalSums.Machine.Single

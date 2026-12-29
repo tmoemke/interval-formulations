@@ -1,7 +1,17 @@
-import IntervalSums.PacketTruePrice
-import IntervalSums.GramPayoffTariffTree
-import IntervalSums.GramPayoffPopulation
-import IntervalSums.GramGeoPacketTruthful
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketTruePrice
+public import IntervalSums.GramPayoffTariffTree
+public import IntervalSums.GramPayoffPopulation
+public import IntervalSums.GramGeoPacketTruthful
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Prices for every address of a truthful packet

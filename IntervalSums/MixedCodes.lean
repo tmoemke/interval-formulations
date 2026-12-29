@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MixedData
-import IntervalSums.MixedOriginal
-import IntervalSums.AdaptiveCapProductPT
-import IntervalSums.MachineScaleLogic
+module
+
+public import IntervalSums.MixedData
+public import IntervalSums.MixedOriginal
+public import IntervalSums.AdaptiveCapProductPT
+public import IntervalSums.MachineScaleLogic
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Encodings for the interval choices
 Raw records carry search information, including the two reports of

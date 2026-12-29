@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPCorner
-import IntervalSums.MachineLPPosition
+module
+
+public import IntervalSums.MachineLPCorner
+public import IntervalSums.MachineLPPosition
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Compiling a physical role and a labelled tuple -/
 namespace IntervalSums.Machine.Gate

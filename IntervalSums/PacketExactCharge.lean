@@ -1,5 +1,15 @@
-import IntervalSums.PacketExactArgument
-import IntervalSums.PacketIncidenceTree
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketExactArgument
+public import IntervalSums.PacketIncidenceTree
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Charging exact label rounding to the stored turns

@@ -1,5 +1,15 @@
-import IntervalSums.GramOrdinaryMarkTransfer
-import IntervalSums.PacketTruthfulSeed
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramOrdinaryMarkTransfer
+public import IntervalSums.PacketTruthfulSeed
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Recovering the common seed from an assignment

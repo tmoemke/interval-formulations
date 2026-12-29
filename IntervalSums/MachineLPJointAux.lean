@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPJointColumn
-import IntervalSums.MachineLPJointValue
+module
+
+public import IntervalSums.MachineLPJointColumn
+public import IntervalSums.MachineLPJointValue
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The complete tests for the compressed pair columns -/
 namespace IntervalSums.Machine.GramLP

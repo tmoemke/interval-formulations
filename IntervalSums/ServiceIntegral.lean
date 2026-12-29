@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.ServiceCycle
+module
+
+public import IntervalSums.ServiceCycle
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Finite integral decomposition by two-sided perturbation
@@ -98,7 +107,7 @@ theorem integral (hb : Balanced a b x) (hx : Bounded c x) :
       ∀ i, L.avg (fun y => y i) = x i := by
   classical
   induction n : (interior c x).card using Nat.strong_induction_on generalizing x with
-  | h n ih =>
+  | ind n ih =>
     by_cases hg : ∀ i, ∃ k : ℤ, x i = k
     · exact ⟨Law.pure x, by simp [Law.Normal], fun _ _ => ⟨hb,hx,hg⟩, fun i => by simp⟩
     push Not at hg

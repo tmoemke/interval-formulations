@@ -1,6 +1,16 @@
-import IntervalSums.PacketMarkOriginSite
-import IntervalSums.PacketMarkOriginArms
-import IntervalSums.PacketMarkOriginCross
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketMarkOriginSite
+public import IntervalSums.PacketMarkOriginArms
+public import IntervalSums.PacketMarkOriginCross
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The complete starting observation of a charged mark

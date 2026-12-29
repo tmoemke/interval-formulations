@@ -1,5 +1,15 @@
-import IntervalSums.RoutedSource
-import IntervalSums.VerifierFibres
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.RoutedSource
+public import IntervalSums.VerifierFibres
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Verifier data from canonical rank trees and tuple counts

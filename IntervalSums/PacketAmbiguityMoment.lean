@@ -1,4 +1,14 @@
-import IntervalSums.PacketAmbiguityPair
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketAmbiguityPair
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Weighted moments of the ambiguous mark counts
@@ -34,7 +44,7 @@ theorem item_le (hn : 0 < n) (hw : d.weighted = true)
     · have h₀ (v : I) : d.weight h (v,b) = 0 :=
         (sum_eq_zero_iff_of_nonneg (s := (univ : Finset I))
           (f := fun i => if d.levels.height i = h then d.μ i else 0)
-          (fun i _ => by dsimp only; split <;> first | exact d.nonneg i | exact le_rfl)).mp hz.symm v (mem_univ _)
+          (fun i _ => by split <;> first | exact d.nonneg i | exact le_rfl)).mp hz.symm v (mem_univ _)
       simp [factor,← hz,item,h₀]
     · have he := pair_weight R d h i j l hn hw hh hM
       rw [Fintype.sum_prod_type] at he

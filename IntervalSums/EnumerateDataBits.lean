@@ -1,6 +1,16 @@
-import IntervalSums.EnumerateScaleBits
-import IntervalSums.EnumerateFeeBits
-import IntervalSums.RationalOutput
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.EnumerateScaleBits
+public import IntervalSums.EnumerateFeeBits
+public import IntervalSums.RationalOutput
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # From rational input size to a bound on every tuple objective

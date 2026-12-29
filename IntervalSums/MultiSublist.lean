@@ -1,6 +1,16 @@
-import IntervalSums.MultiLabels
-import IntervalSums.LabelTransport
-import IntervalSums.SamplingLabels
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.MultiLabels
+public import IntervalSums.LabelTransport
+public import IntervalSums.SamplingLabels
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Deleting or permuting slots in a threshold law

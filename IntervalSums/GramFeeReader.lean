@@ -1,7 +1,17 @@
-import IntervalSums.GramRationalCert
-import IntervalSums.GramTestOps
-import IntervalSums.GramSlack
-import IntervalSums.PacketSignedTag
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalCert
+public import IntervalSums.GramTestOps
+public import IntervalSums.GramSlack
+public import IntervalSums.PacketSignedTag
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Rational activation and size of the two fee tests

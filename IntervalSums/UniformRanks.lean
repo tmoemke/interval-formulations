@@ -1,6 +1,16 @@
-import IntervalSums.PacketIncidenceMean
-import IntervalSums.PacketRankValue
-import IntervalSums.PacketRawPayoff
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketIncidenceMean
+public import IntervalSums.PacketRankValue
+public import IntervalSums.PacketRawPayoff
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Projected ranks for a tree using arbitrary endpoint information

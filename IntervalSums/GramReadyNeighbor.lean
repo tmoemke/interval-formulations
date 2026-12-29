@@ -1,4 +1,14 @@
-import IntervalSums.BlockFold
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.BlockFold
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Looking up the adjacent rank bucket with six states
@@ -47,7 +57,7 @@ private theorem merge_left (f : ℕ → Bool) {i a b c s : ℕ} {A B : State}
     (hr : B.1 = f (extreme right b c)) :
     (merge right t.val s A B).2 = reply right missing f i a c := by
   cases right
-  · simpa only [merge,Bool.false_eq_true,if_false,if_pos ht] using hq
+  · simpa only [merge,Bool.false_eq_true,if_false,if_pos ht] using! hq
   simp only [merge,if_true,if_pos ht,hq,hr,reply,extreme,next]
   split_ifs with h h' <;> first | rfl | omega | simp only [Option.getD_none,h]
 
@@ -62,7 +72,7 @@ private theorem merge_right (f : ℕ → Bool) {i a b c s : ℕ} {A B : State}
     split
     · next h => rw [h]; rfl
     rfl
-  simpa only [merge,if_true,if_neg ht] using hq
+  simpa only [merge,if_true,if_neg ht] using! hq
 
 noncomputable def read (X : RankData n H) (e : ℕ) (missing : Bool) (p : ℕ → ℕ → Bool) (i : ℕ) :=
   if i ∈ X.occupied e then p (X.block e i).lo ((X.block e i).hi+1) else missing

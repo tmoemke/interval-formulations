@@ -1,8 +1,18 @@
-import IntervalSums.PacketExactMixed
-import IntervalSums.PacketSignedBudget
-import IntervalSums.PacketSignedSlack
-import IntervalSums.PacketChargeSplit
-import IntervalSums.TurnPlacement
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketExactMixed
+public import IntervalSums.PacketSignedBudget
+public import IntervalSums.PacketSignedSlack
+public import IntervalSums.PacketChargeSplit
+public import IntervalSums.TurnPlacement
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Comparing sampled ordinary scores to raw scores

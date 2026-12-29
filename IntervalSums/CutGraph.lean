@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.CutLocal
-import IntervalSums.CutLayer
-import IntervalSums.CutUniformPaths
+module
+
+public import IntervalSums.CutLocal
+public import IntervalSums.CutLayer
+public import IntervalSums.CutUniformPaths
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A finite graph for the exact prefixes and the counter indices

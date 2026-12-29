@@ -1,6 +1,16 @@
-import IntervalSums.RationalStartup
-import IntervalSums.RationalLocalRun
-import IntervalSums.RationalDP
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.RationalStartup
+public import IntervalSums.RationalLocalRun
+public import IntervalSums.RationalDP
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Total operation allowance from the rational input

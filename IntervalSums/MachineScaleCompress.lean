@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScaleWidth
+module
+
+public import IntervalSums.MachineScaleWidth
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A single right-to-left pass for a query
@@ -23,7 +32,7 @@ theorem state_short (hr : Short R (fun i => ratField (r i)))
     (ha : Short R (fun i => ratField (a i))) (hl : Short R (fun i => table ratField (l i))) :
     Short R (fun i => state (r i) (a i) (l i)) := by
   have hn : Bound R (fun i => (l i).length) := hl.mono (fun i => by
-    simpa only [List.length_map] using rows_length ((l i).map ratField))
+    simpa only [List.length_map] using! rows_length ((l i).map ratField))
   have hb := ((((hl.scale 2).add (((hr.add ha).inc 1).mul hn)).inc 2).scale 4).inc 3
   have hf : Short R (fun i => [(l i).isEmpty]) := Bound.const R 1
   apply (hr.pair ha).pair

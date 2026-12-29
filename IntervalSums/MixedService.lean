@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MixedTransfer
-import IntervalSums.ServiceBase
-import IntervalSums.CutParameters
-import IntervalSums.CutGraph
+module
+
+public import IntervalSums.MixedTransfer
+public import IntervalSums.ServiceBase
+public import IntervalSums.CutParameters
+public import IntervalSums.CutGraph
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Theorem 17. Requests and the graph of local reports

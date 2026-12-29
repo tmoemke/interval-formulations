@@ -1,8 +1,18 @@
-import IntervalSums.PacketRawPair
-import IntervalSums.PacketPairPick
-import IntervalSums.PacketPolicyOpposite
-import IntervalSums.PacketArmCross
-import IntervalSums.PacketExactTargets
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketRawPair
+public import IntervalSums.PacketPairPick
+public import IntervalSums.PacketPolicyOpposite
+public import IntervalSums.PacketArmCross
+public import IntervalSums.PacketExactTargets
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Locating the charge for each chosen physical argument

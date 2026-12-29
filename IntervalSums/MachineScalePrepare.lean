@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScaleParams
-import IntervalSums.MachineScaleOrder
-import IntervalSums.RationalStartup
+module
+
+public import IntervalSums.MachineScaleParams
+public import IntervalSums.MachineScaleOrder
+public import IntervalSums.RationalStartup
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Preparing the cache from unprocessed rational data

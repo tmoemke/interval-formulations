@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineJointRows
-import IntervalSums.MachineOrdCases
+module
+
+public import IntervalSums.MachineJointRows
+public import IntervalSums.MachineOrdCases
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Projecting the scalar output back to original arc names

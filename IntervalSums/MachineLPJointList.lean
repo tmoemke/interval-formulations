@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPJointReady
-import IntervalSums.MachineYieldDirect
+module
+
+public import IntervalSums.MachineLPJointReady
+public import IntervalSums.MachineYieldDirect
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The four compressed records in each supplemental column -/
 namespace IntervalSums.Machine.GramLP

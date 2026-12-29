@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.ReportRatePoly
-import IntervalSums.ReportBranches
+module
+
+public import IntervalSums.ReportRatePoly
+public import IntervalSums.ReportBranches
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The size of the printed LP at the selected exponent -/
 namespace IntervalSums.ReportRaw.Raw
@@ -15,7 +24,7 @@ variable {V G I : Type} {n L c : ℕ} [Fintype I] [DecidableEq I] (p : Raw V G I
 
 def rowsAt (q : ℕ) :=
   let C := p.instanceOf q c hc
-  letI : Fintype C.G := inferInstanceAs (Fintype G)
+  letI : Fintype C.G := (inferInstance : Fintype G)
   C.inequalityCount q (p.reportGraph q)
 
 def rowCount := p.rowsAt hc (p.selectedQ r)
@@ -27,8 +36,8 @@ theorem rowsAt_le (q : ℕ) (hL : 2 ≤ L) (hn : n ≤ L) (hm : Fintype.card I �
     p.rowsAt hc q ≤ (L + 2^p.bits q + 2^Adaptive.Cap.bits (p.config c hc) + 2)^43 := by
   let C := p.instanceOf q c hc
   let H := p.reportGraph q
-  letI : Fintype C.G := inferInstanceAs (Fintype G)
-  letI : Fintype C.V := inferInstanceAs (Fintype V)
+  let _ : Fintype C.G := (inferInstance : Fintype G)
+  let _ : Fintype C.V := (inferInstance : Fintype V)
   change C.inequalityCount q H ≤ _
   rw [Case.inequalityCount,show Fintype.card (Exact C.G C.I C.n) + Fintype.card C.I =
     Case.visible (Fintype.card C.G) (Fintype.card C.I) C.n by

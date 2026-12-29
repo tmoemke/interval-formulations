@@ -1,6 +1,16 @@
-import IntervalSums.PacketVerifierDistance
-import IntervalSums.PacketVerifierCells
-import IntervalSums.PacketArmCross
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketVerifierDistance
+public import IntervalSums.PacketVerifierCells
+public import IntervalSums.PacketArmCross
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Predictions on the sampled canonical geometry

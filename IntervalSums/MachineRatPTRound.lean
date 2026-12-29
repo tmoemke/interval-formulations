@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineRatPTNat
-import Mathlib.Data.Rat.Floor
+module
+
+public import IntervalSums.MachineRatPTNat
+public import Mathlib.Data.Rat.Floor
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Rounding signed rationals to natural fields

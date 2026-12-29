@@ -1,5 +1,15 @@
-import IntervalSums.SamplingMassart
-import Mathlib.Data.Sym.Card
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.SamplingMassart
+public import Mathlib.Data.Sym.Card
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Counting monotone continuations by their multiplicities

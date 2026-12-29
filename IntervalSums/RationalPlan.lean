@@ -1,4 +1,14 @@
-import IntervalSums.RationalData
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.RationalData
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Compiling the input tables
@@ -76,7 +86,6 @@ def prices (w : Z → ℚ) : PriceData P (d.prepared ε q hn he he').L (fun z =>
   score := d.score
   level_eq := by
     funext z
-    dsimp only
     rw [d.index_eq]
     rfl
   cuts_eq := d.cuts_eq

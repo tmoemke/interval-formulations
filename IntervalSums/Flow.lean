@@ -1,6 +1,16 @@
-import IntervalSums.Model
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Finset.Max
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Model
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Transition masses and distributions on trees

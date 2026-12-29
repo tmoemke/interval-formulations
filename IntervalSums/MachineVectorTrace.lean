@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineWordsSigned
-import IntervalSums.MachineVectorBudget
+module
+
+public import IntervalSums.MachineWordsSigned
+public import IntervalSums.MachineVectorBudget
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Exact witnesses for an arbitrary tape enumeration of position records

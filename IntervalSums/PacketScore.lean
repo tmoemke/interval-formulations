@@ -1,6 +1,16 @@
-import IntervalSums.PacketZeroExit
-import IntervalSums.PacketZeroEntry
-import IntervalSums.PacketProxyBound
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketZeroExit
+public import IntervalSums.PacketZeroEntry
+public import IntervalSums.PacketProxyBound
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # An additive objective for the entire proxy payoff

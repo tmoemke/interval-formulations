@@ -1,4 +1,14 @@
-import IntervalSums.OrdinarySegment
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.OrdinarySegment
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Constructing derivations bottom up
@@ -84,7 +94,7 @@ theorem leaf (hπ : Path P x π) (hD : 0 < D)
     (hlu : l.val ≤ u.val) (hz : ∀ i : Fin n, l.val ≤ i.val → i.val < u.val → X i (x i) = 0) :
     Built P X δ H D x π .leaf 0 l u := by
   induction hw : u.val - l.val using Nat.strong_induction_on generalizing l with
-  | h w ih =>
+  | ind w ih =>
     obtain ⟨s,hs⟩ := state_exists π hD (Nat.zero_le (H+1)) hlu
       (show Marks.Tree.Shape .leaf 0 l.val (u.val+1) from by rw [Marks.Tree.Shape]; omega)
     rcases hlu.eq_or_lt with he|hl
@@ -110,7 +120,9 @@ theorem left {s : State n H D S} (hlu : l.val ≤ u.val)
   have hr : Rule P X δ s .left (.unary v) := by
     refine .left v (by rw [hs.level,hv.level]) (hv.low.trans hs.low.symm)
       (hv.high.trans hs.high.symm) (hv.first.trans hs.first.symm) (hv.last.trans hs.last.symm) ?_
-    rw [hs.gaps,distances,← hv.gaps,hv.level,if_neg (by omega),if_pos rfl]
+    rw [hs.gaps,distances,← hv.gaps,hv.level]
+    dsimp only
+    rw [if_neg (by omega),if_pos rfl]
     rfl
   let t : Tuple P X δ H D := ⟨(s,.left,.unary v),hr⟩
   refine ⟨s,.unary t y,hs,.unary t rfl hy,?_,?_⟩
@@ -128,7 +140,9 @@ theorem right {s : State n H D S} (hlu : l.val ≤ u.val)
   have hr : Rule P X δ s .right (.unary v) := by
     refine .right v (by rw [hs.level,hv.level]) (hv.low.trans hs.low.symm)
       (hv.high.trans hs.high.symm) (hv.first.trans hs.first.symm) (hv.last.trans hs.last.symm) ?_
-    rw [hs.gaps,distances,← hv.gaps,hv.level,if_pos rfl,if_neg (by omega)]
+    rw [hs.gaps,distances,← hv.gaps,hv.level]
+    dsimp only
+    rw [if_pos rfl,if_neg (by omega)]
     rfl
   let t : Tuple P X δ H D := ⟨(s,.right,.unary v),hr⟩
   refine ⟨s,.unary t y,hs,.unary t rfl hy,?_,?_⟩
@@ -159,7 +173,9 @@ theorem split {s : State n H D S} {L R : Marks.Tree} (hπ : Path P x π)
       (by rw [hv.last,hb.first]; exact hπ i) ?_ ?_
     · rw [← hg,← hg'] at hp
       exact hp
-    · rw [hs.gaps,distances,← hg,← hg',if_neg (by omega),if_neg (by omega)]
+    · rw [hs.gaps,distances,← hg,← hg']
+      dsimp only
+      rw [if_neg (by omega),if_neg (by omega)]
       rfl
   let t : Tuple P X δ H D := ⟨(s,.take i (x i),.split v b),hr⟩
   refine ⟨s,.split t y z,hs,.split t rfl hy hz,?_,?_⟩

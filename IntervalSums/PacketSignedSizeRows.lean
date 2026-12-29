@@ -1,6 +1,16 @@
-import IntervalSums.PacketSignedEstimate
-import IntervalSums.PacketSignedSiteRecords
-import IntervalSums.SourceSize
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketSignedEstimate
+public import IntervalSums.PacketSignedSiteRecords
+public import IntervalSums.SourceSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A shared bound for the raw observations

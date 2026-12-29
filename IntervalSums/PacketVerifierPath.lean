@@ -1,4 +1,14 @@
-import IntervalSums.PacketVerifierTree
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketVerifierTree
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Descending mark routes in a packet tree
@@ -176,7 +186,7 @@ theorem finish (t : fullTuple) (ht : 0 < T.count t)
       verifies id h (rankTest (m-d.val/2) h i) u.2.2.2.2.tuple := by
   generalize he : t.2.2.2.2.height = e
   induction e using Nat.strong_induction_on generalizing t with
-  | h e ih =>
+  | ind e ih =>
     by_cases hf : Comparison.Pivot.Band.Route.onward G₀
         (active id h (rankTest (m-d.val/2) h i)) t.2.2.2.2.tuple
     · obtain ⟨v,hv,hl,hr⟩ := H.next t ht hen hc hf

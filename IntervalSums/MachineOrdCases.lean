@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineCatalog
-import IntervalSums.MachinePathProject
+module
+
+public import IntervalSums.MachineCatalog
+public import IntervalSums.MachinePathProject
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Branching on encoded rule candidates
@@ -79,7 +88,7 @@ theorem PT.byOption {o : (i : ι) → Option (S i)}
       PT (R ∘ ix) (x ∘ ix) (fun v => e (ix v) (s v)) → PT (R ∘ ix) (x ∘ ix) (y ∘ ix)) :
     PT R x y := by
   have ha := (h.same (PT.const h.input [false])).eq (z := fun i => [(o i).isNone])
-    (fun i => by dsimp only; cases o i <;> simp [opt])
+    (fun i => by cases o i <;> simp [opt])
   apply ha.split
   · let ix := fun v : {i // (o i).isNone = false} => v.val
     have hex (v : {i // (o i).isNone = false}) : ∃ a, o (ix v) = some a :=

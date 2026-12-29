@@ -1,6 +1,16 @@
-import IntervalSums.GramLegalArmOwner
-import IntervalSums.GramLegalArmBits
-import IntervalSums.GramLegalParent
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramLegalArmOwner
+public import IntervalSums.GramLegalArmBits
+public import IntervalSums.GramLegalParent
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Transport along the entire path to the meeting block
@@ -59,7 +69,7 @@ theorem saved_path (hk : 0 < k) {x : Flow.Tree (plan).T} (hx : (plan).system.Acc
   have hc (z) (hz : 0 < x.count z) : 0 < ω.val.count (v₀ z) := Flow.Tree.positive_map _ hz
   generalize he : d.val - i = l
   induction l using Nat.strong_induction_on generalizing t i with
-  | h l ih =>
+  | ind l ih =>
     rcases hi.lt_or_eq with h|h
     · have hlt : level P V (v₀ t) < V.H+1 := by
         rw [ha.2.1]

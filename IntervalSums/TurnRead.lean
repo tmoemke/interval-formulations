@@ -1,6 +1,16 @@
-import IntervalSums.DecoratedObserve
-import IntervalSums.BlockFold
-import IntervalSums.Turns
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.DecoratedObserve
+public import IntervalSums.BlockFold
+public import IntervalSums.Turns
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reading recent turns at one cut by a sum of tuple costs

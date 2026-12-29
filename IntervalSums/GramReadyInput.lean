@@ -1,7 +1,17 @@
-import IntervalSums.GramPriceSize
-import IntervalSums.GramReadyGates
-import IntervalSums.GramReadyExtra
-import IntervalSums.GramInputReaders
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramPriceSize
+public import IntervalSums.GramReadyGates
+public import IntervalSums.GramReadyExtra
+public import IntervalSums.GramInputReaders
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A common denominator and state budget from the input tables

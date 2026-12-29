@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineWordsSchedule
-import IntervalSums.MachinePack
+module
+
+public import IntervalSums.MachineWordsSchedule
+public import IntervalSums.MachinePack
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Decoding every counter word on four tapes

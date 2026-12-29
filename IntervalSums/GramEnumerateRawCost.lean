@@ -1,5 +1,15 @@
-import IntervalSums.GramEnumerateRaw
-import IntervalSums.GramEnumerateTop
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramEnumerateRaw
+public import IntervalSums.GramEnumerateTop
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Prefilter bound for the full and cut-indexed raw readers

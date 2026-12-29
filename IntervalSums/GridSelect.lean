@@ -1,7 +1,17 @@
-import IntervalSums.TurnInstallation
-import IntervalSums.GridDecoded
-import IntervalSums.GridGroup
-import IntervalSums.CertifiedPolicy
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.TurnInstallation
+public import IntervalSums.GridDecoded
+public import IntervalSums.GridGroup
+public import IntervalSums.CertifiedPolicy
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Choosing both sources from local endpoint cells

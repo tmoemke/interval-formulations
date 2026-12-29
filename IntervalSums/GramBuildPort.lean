@@ -1,7 +1,17 @@
-import IntervalSums.StateOnce
-import IntervalSums.ReservedPorts
-import IntervalSums.TurnObservation
-import IntervalSums.GramTree
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.StateOnce
+public import IntervalSums.ReservedPorts
+public import IntervalSums.TurnObservation
+public import IntervalSums.GramTree
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Port uniqueness and transfer of observations for arbitrary legal derivations

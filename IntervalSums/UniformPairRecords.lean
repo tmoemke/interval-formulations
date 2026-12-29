@@ -1,6 +1,16 @@
-import IntervalSums.UniformPairCore
-import IntervalSums.UniformPairTag
-import IntervalSums.UniformSelectSite
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformPairCore
+public import IntervalSums.UniformPairTag
+public import IntervalSums.UniformSelectSite
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Tagged supplemental columns for changing the source pattern

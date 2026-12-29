@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MixedPayloadPT
-import IntervalSums.AdaptiveCapPivotPT
-import IntervalSums.ServiceDPTask
+module
+
+public import IntervalSums.MixedPayloadPT
+public import IntervalSums.AdaptiveCapPivotPT
+public import IntervalSums.ServiceDPTask
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The finite capacity input and its printed product columns -/
 namespace IntervalSums.MixedPivot.Case

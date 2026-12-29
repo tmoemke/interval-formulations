@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPPiece
-import IntervalSums.MachineGramScripts
-import IntervalSums.GramLayerSize
+module
+
+public import IntervalSums.MachineLPPiece
+public import IntervalSums.MachineGramScripts
+public import IntervalSums.GramLayerSize
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Uniform readers for exact and compressed header gates -/
 namespace IntervalSums.Machine.Gate

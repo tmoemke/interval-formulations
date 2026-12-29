@@ -1,5 +1,15 @@
-import IntervalSums.GramReady
-import IntervalSums.GramExtraReaders
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramReady
+public import IntervalSums.GramExtraReaders
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # State and weight bounds for the rational supplemental tables

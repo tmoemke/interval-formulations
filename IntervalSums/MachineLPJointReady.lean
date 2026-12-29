@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleChart
-import IntervalSums.MachineSingleFlags
-import IntervalSums.MachineYieldBelow
+module
+
+public import IntervalSums.MachineSingleChart
+public import IntervalSums.MachineSingleFlags
+public import IntervalSums.MachineYieldBelow
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Simultaneous reading of the four compressed records -/
 namespace IntervalSums.Machine.GramLP

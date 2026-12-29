@@ -1,5 +1,15 @@
-import IntervalSums.FullSource
-import IntervalSums.PhysicalRisk
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.FullSource
+public import IntervalSums.PhysicalRisk
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # One raw versus proxy test at a source

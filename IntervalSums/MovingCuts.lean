@@ -1,4 +1,14 @@
-import IntervalSums.BandDescriptors
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.BandDescriptors
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Charging an incidence in at most one cell

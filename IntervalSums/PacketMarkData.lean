@@ -1,5 +1,15 @@
-import IntervalSums.PacketProxyBound
-import IntervalSums.PacketMarkEdge
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketProxyBound
+public import IntervalSums.PacketMarkEdge
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Single-mark marginals at the source and verifier

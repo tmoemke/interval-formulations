@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineCatalogFamily
+module
+
+public import IntervalSums.MachineCatalogFamily
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # All compact tags, from the length and precision alone -/
 namespace IntervalSums.Machine.Catalog

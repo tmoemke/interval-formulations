@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineScaleStep
-import IntervalSums.MachineOrdChecks
+module
+
+public import IntervalSums.MachineScaleStep
+public import IntervalSums.MachineOrdChecks
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Uniform tests of the decorated grammar from the prepared scalar input

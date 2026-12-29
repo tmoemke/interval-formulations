@@ -1,7 +1,17 @@
-import IntervalSums.GramReaderCostFrame
-import IntervalSums.GramReaderCostProbe
-import IntervalSums.GramReaderCostLoop
-import IntervalSums.GramInputReaders
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramReaderCostFrame
+public import IntervalSums.GramReaderCostProbe
+public import IntervalSums.GramReaderCostLoop
+public import IntervalSums.GramInputReaders
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Indexing the work by the readers used by `Grammar.program`

@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MixedForm
-import IntervalSums.AdaptiveCapEntryPT
-import IntervalSums.ServiceDPTapes
+module
+
+public import IntervalSums.MixedForm
+public import IntervalSums.AdaptiveCapEntryPT
+public import IntervalSums.ServiceDPTapes
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Constructing the mixed LP and optimizing from the graph of reports
 The controller constructs the original pivot grammar and all its scan

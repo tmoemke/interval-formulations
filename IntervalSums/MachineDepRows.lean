@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineRightFold
-import IntervalSums.MachineWordsLists
-import IntervalSums.MachinePathEdges
-import IntervalSums.EnumerateProduct
+module
+
+public import IntervalSums.MachineRightFold
+public import IntervalSums.MachineWordsLists
+public import IntervalSums.MachinePathEdges
+public import IntervalSums.EnumerateProduct
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Products of explicitly enumerated, input-dependent types

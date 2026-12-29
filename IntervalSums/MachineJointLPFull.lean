@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineJointLPSolve
-import IntervalSums.MachineGramReaders
+module
+
+public import IntervalSums.MachineJointLPSolve
+public import IntervalSums.MachineGramReaders
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Corollary 16 from the common graph on four tapes
 

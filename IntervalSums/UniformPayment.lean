@@ -1,6 +1,16 @@
-import IntervalSums.UniformCodecBudget
-import IntervalSums.PacketSignedSiteRecords
-import IntervalSums.PacketSignedSiteTest
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformCodecBudget
+public import IntervalSums.PacketSignedSiteRecords
+public import IntervalSums.PacketSignedSiteTest
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Physical mark tests admitted by the coded cells

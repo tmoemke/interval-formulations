@@ -1,6 +1,16 @@
-import IntervalSums.Grid
-import IntervalSums.Corrections
-import Mathlib.Tactic.FieldSimp
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Grid
+public import IntervalSums.Corrections
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Summing rounding errors for a fixed tree

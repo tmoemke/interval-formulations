@@ -1,7 +1,17 @@
-import IntervalSums.PacketVerifier
-import IntervalSums.GramPayoffPartition
-import IntervalSums.GramGeoJoinedVerification
-import IntervalSums.GramBuildPacketGroup
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketVerifier
+public import IntervalSums.GramPayoffPartition
+public import IntervalSums.GramGeoJoinedVerification
+public import IntervalSums.GramBuildPacketGroup
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Verifier data across a witnessed packet edge

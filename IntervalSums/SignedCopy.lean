@@ -1,4 +1,14 @@
-import IntervalSums.SignedSampling
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.SignedSampling
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Forgetting incoming labels before conditioning
@@ -21,7 +31,7 @@ def localTotal (f : T → ℝ) (ω : Ω) :=
 theorem local_eval (f : T → ℝ) :
     ∑ t with key t = b, signedTuples p L t * f t =
       eval p (localTotal L key b f) := by
-  simpa only [mul_ite,mul_zero,← sum_filter] using
+  simpa only [mul_ite,mul_zero,← sum_filter] using!
     signed_total p L (fun t => if key t = b then f t else 0)
 
 def FixedLaw (e : T → A) (R : Law A) :=

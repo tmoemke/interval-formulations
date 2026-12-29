@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineEndRate
-import IntervalSums.MachineAnchorSelect
+module
+
+public import IntervalSums.MachineEndRate
+public import IntervalSums.MachineAnchorSelect
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # A temporary scalar request with one representative per anchor -/
 namespace IntervalSums.Machine.GramLP.Endpoint

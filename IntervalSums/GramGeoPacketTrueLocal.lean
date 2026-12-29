@@ -1,5 +1,15 @@
-import IntervalSums.PacketTrueLocal
-import IntervalSums.GramGeoPacketTrueAverage
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketTrueLocal
+public import IntervalSums.GramGeoPacketTrueAverage
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The local exit payment agrees with its population mean

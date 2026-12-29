@@ -1,6 +1,16 @@
-import IntervalSums.GramModel
-import IntervalSums.GramSitesAtHeight
-import IntervalSums.GramEnumerateExtra
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramModel
+public import IntervalSums.GramSitesAtHeight
+public import IntervalSums.GramEnumerateExtra
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Computing the supplemental alphabets from rational data

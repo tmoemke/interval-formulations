@@ -1,5 +1,15 @@
-import IntervalSums.GridPhysical
-import IntervalSums.ReadSlot
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GridPhysical
+public import IntervalSums.ReadSlot
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Verification and search on the same installed layout

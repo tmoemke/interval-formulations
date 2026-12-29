@@ -1,6 +1,16 @@
-import IntervalSums.GramRationalDirect
-import IntervalSums.GramRationalSmall
-import IntervalSums.UniformDirect
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalDirect
+public import IntervalSums.GramRationalSmall
+public import IntervalSums.UniformDirect
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Compiling compressed single and paired site records
@@ -16,7 +26,7 @@ set_option maxHeartbeats 600000
 variable {n m M : ℕ} {S A I Z : Type} {P : Instance n A S I Z}
     {X : Fin n → A → ℕ} {δ : ℝ} {D k H : ℕ}
 
-private def smallAt (r : Fin (n+1)) (h : ℕ) (T : ℕ → ℚ) (d : Fin (Full.cap m))
+@[macro_inline] private def smallAt (r : Fin (n+1)) (h : ℕ) (T : ℕ → ℚ) (d : Fin (Full.cap m))
     (i j p q : ℕ) {d₀ : Fin (Full.cap m)} {H₀ : PhysicalHeader}
     (hd : d = d₀) (hh : Raw.computedHeader T i j p q d M = H₀) (seed : PhysicalSeeds m M)
     (e : Origin.SmallRaw n d₀ M H₀) : Test (Decor P X δ H D (TurnRead.rules k)) :=
@@ -79,7 +89,7 @@ variable {n H E k : ℕ} {S A I Z : Type} [Fintype I] {P : Instance n A S I Z}
     (T : ℕ → ℕ → ℚ) (hT : ∀ h i, (T h i:ℝ) = D.T h i)
 
 include hT in
-def smallSite (e : SmallSites m M D) : Test (Decor P X δ H E (TurnRead.rules k)) :=
+@[macro_inline] def smallSite (e : SmallSites m M D) : Test (Decor P X δ H E (TurnRead.rules k)) :=
   let G := e.1
   (test (reader G id)).both
     (Raw.smallBelow (T G.h.val) G.lo G.h.val 0 0 G.d M

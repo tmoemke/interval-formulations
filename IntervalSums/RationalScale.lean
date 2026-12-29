@@ -1,6 +1,16 @@
-import IntervalSums.Scale
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Rat.Floor
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Scale
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Rat.Floor
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Computing the scale reduction on rational data
@@ -42,8 +52,8 @@ theorem compression {S : Finset ℝ} {R : ℝ} (hR : 1 ≤ R)
     (ne : S.Nonempty) (pos : ∀ y ∈ S, 0 < y) :
     Compression R S (S.min' ne) (fun x => compress R x S.sort) := by
   induction S using Finset.induction_on_min with
-  | h0 => exact (not_nonempty_empty ne).elim
-  | step a S ha ih =>
+  | empty => exact (not_nonempty_empty ne).elim
+  | insert a S ha ih =>
     have h₀ : a ∉ S := fun h => (lt_irrefl a) (ha _ h)
     have hmin : (insert a S).min' ne = a := by
       apply (min'_eq_iff ..).mpr

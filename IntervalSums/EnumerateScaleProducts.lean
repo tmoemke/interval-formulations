@@ -1,5 +1,15 @@
-import IntervalSums.EnumerateGapBits
-import IntervalSums.RationalStartup
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.EnumerateGapBits
+public import IntervalSums.RationalStartup
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Intermediate values of scale preparation and rank conversion

@@ -1,6 +1,16 @@
-import Mathlib.Logic.Equiv.Fin.Basic
-import IntervalSums.JointStorage
-import IntervalSums.GramReadyHeader
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import IntervalSums.JointStorage
+public import IntervalSums.GramReadyHeader
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # One short header at each physical position

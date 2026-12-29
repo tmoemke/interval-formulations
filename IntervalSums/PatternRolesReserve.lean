@@ -1,5 +1,15 @@
-import IntervalSums.PatternRolesPair
-import IntervalSums.PatternRolesPlacement
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PatternRolesPair
+public import IntervalSums.PatternRolesPlacement
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reserving the grid coordinates before choosing an objective

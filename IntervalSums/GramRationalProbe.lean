@@ -1,6 +1,16 @@
-import IntervalSums.GramRationalSmall
-import IntervalSums.GramRationalGateBits
-import IntervalSums.ComparisonCode
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalSmall
+public import IntervalSums.GramRationalGateBits
+public import IntervalSums.ComparisonCode
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Size of the physical record checks
@@ -29,7 +39,6 @@ theorem panel_visits (u : Marking a D d f) (c : Cell) :
     (card_eq (Panel.sites_eq u c)).trans_le (u.sites_bound c.real)
   apply (list_visits ..).trans
   gcongr
-  decide
 
 theorem transcript_visits (c : Cell) (u : Row a D d f c.real s b U) :
     (Enumerate.rows ((perfect a).size+1) (Transcript.sites c u).card).visits ≤
@@ -40,7 +49,6 @@ theorem transcript_visits (c : Cell) (u : Row a D d f c.real s b U) :
     exact (card_le_univ _).trans (by rw [Fintype.card_fin,perfect_size]; exact Nat.sub_le ..)
   apply (list_visits ..).trans
   gcongr
-  decide
 
 theorem probe_bound (c : Cell) (u : Row a D d f c.real s b U) (hu : 1 < U)
     (l : Budget.Name (perfect a).size (walks s b) × Comparison.Slot (Comparison.steps U))
@@ -53,7 +61,9 @@ theorem probe_bound (c : Cell) (u : Row a D d f c.real s b U) (hu : 1 < U)
   rw [← he,Budget.assemble] at h
   split at h
   · next hl =>
-    obtain ⟨w,_,hw⟩ := mem_image.mp (r ⟨l.1,hl⟩).property
+    have hx := (r ⟨l.1,hl⟩).property
+    simp only [Comparison.requests, Finset.mem_image] at hx
+    obtain ⟨w,_,hw⟩ := hx
     rw [← hw] at h
     exact (Comparison.enumeration hu).2 w l.2 q y h
   contradiction

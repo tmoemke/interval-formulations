@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.Model
-import Mathlib.Data.Fintype.Prod
+module
+
+public import IntervalSums.Model
+public import Mathlib.Data.Fintype.Prod
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # An ordered recursion and a graph spelling the same word
@@ -117,10 +126,10 @@ def product : Grammar (State S V) (Rule G H) E where
 
 /-- The immediate parts form a chain even before any child is expanded. -/
 inductive Chain (H : Graph V E A) : V → List (State S V ⊕ E) → V → Prop
-  | nil (u) : Chain H u [] u
-  | arc (e) {ps v} (tail : Chain H (H.dst e) ps v) :
+  | nil (u : V) : Chain H u [] u
+  | arc (e : E) {ps : List (State S V ⊕ E)} {v : V} (tail : Chain H (H.dst e) ps v) :
       Chain H (H.src e) (.inr e :: ps) v
-  | child (s : S) (u : V) {z ps v} (tail : Chain H z ps v) :
+  | child (s : S) (u : V) {z : V} {ps : List (State S V ⊕ E)} {v : V} (tail : Chain H z ps v) :
       Chain H u (.inl (s,u,z) :: ps) v
 
 theorem chain_emit (ps : List (S ⊕ A)) (u : V) (p : Plan H ps u) :

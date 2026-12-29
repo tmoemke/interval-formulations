@@ -1,5 +1,15 @@
-import IntervalSums.GramRationalSite
-import IntervalSums.UniformRaw
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalSite
+public import IntervalSums.UniformRaw
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Recovering raw answers in a compressed site column
@@ -25,7 +35,7 @@ local notation "Root" => PhysicalHeader.mk L f c.real
 
 def restore (e : Origin.SmallRaw n d M Root) : Origin.RawColumns d M Root :=
   (e.1.map (fun v => ⟨v.1,fun i =>
-    let p := v.2 i
+    let p : LeafName (perfect (m-d.val/2)).size (D M d.val) f × Fin (n+2) := v.2 i
     (p.1,Slice.Rational.raw (Slice.Rational.follow c p.1.path)
       (p.1.bits L) L (T p.2.val))⟩),e.2)
 
@@ -36,7 +46,7 @@ theorem restore_eq (e : Origin.SmallRaw n d M Root) :
 
 variable (i j p q : ℕ) {H₀ : PhysicalHeader}
 
-def smallBelow (hh : computedHeader T i j p q d M = H₀) (t : Stage)
+@[macro_inline] def smallBelow (hh : computedHeader T i j p q d M = H₀) (t : Stage)
     (e : Origin.SmallRaw n d M H₀) : Test TreeLabel :=
   let f := rootDepth T i j p q
   compiled T r h l o d M (Anchor.localBits (D M d.val)) f (rootCell (T i) f)

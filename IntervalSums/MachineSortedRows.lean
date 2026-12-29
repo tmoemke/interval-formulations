@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineCatalog
-import IntervalSums.MachineRatPTTicks
-import IntervalSums.MachineWordsLookup
+module
+
+public import IntervalSums.MachineCatalog
+public import IntervalSums.MachineRatPTTicks
+public import IntervalSums.MachineWordsLookup
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Generating a monotone row without enumerating arbitrary vectors

@@ -1,10 +1,20 @@
-import IntervalSums.GramInputReadersIndex
-import IntervalSums.GramInputExtra
-import IntervalSums.GramClosedInput
-import IntervalSums.GramOutputValue
-import IntervalSums.GramRationalFull
-import IntervalSums.GramRationalPacked
-import IntervalSums.GramRationalAlphabet
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramInputReadersIndex
+public import IntervalSums.GramInputExtra
+public import IntervalSums.GramClosedInput
+public import IntervalSums.GramOutputValue
+public import IntervalSums.GramRationalFull
+public import IntervalSums.GramRationalPacked
+public import IntervalSums.GramRationalAlphabet
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Assembling the rational test tables

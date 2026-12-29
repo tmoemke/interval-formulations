@@ -1,6 +1,16 @@
-import IntervalSums.SampledSource
-import IntervalSums.PhysicalVerifier
-import IntervalSums.MarkRoute
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.SampledSource
+public import IntervalSums.PhysicalVerifier
+public import IntervalSums.MarkRoute
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Recovering a pooled single-mark equation at its verifiers

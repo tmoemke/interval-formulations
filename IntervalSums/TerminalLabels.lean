@@ -1,7 +1,17 @@
-import IntervalSums.RawExperiment
-import IntervalSums.BandExperiment
-import IntervalSums.Combine
-import IntervalSums.MultiMismatch
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.RawExperiment
+public import IntervalSums.BandExperiment
+public import IntervalSums.Combine
+public import IntervalSums.MultiMismatch
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Terminal raw and proxy labels

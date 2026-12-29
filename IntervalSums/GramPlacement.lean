@@ -1,7 +1,17 @@
-import IntervalSums.GramSeekBatch
-import IntervalSums.GramLocation
-import IntervalSums.GramStorage
-import IntervalSums.UniformPlacement
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramSeekBatch
+public import IntervalSums.GramLocation
+public import IntervalSums.GramStorage
+public import IntervalSums.UniformPlacement
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reading the physical fields at a fixed ordinary tuple

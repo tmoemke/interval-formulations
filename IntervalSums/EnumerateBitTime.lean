@@ -1,5 +1,15 @@
-import IntervalSums.EnumerateOperands
-import IntervalSums.RationalBitTime
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.EnumerateOperands
+public import IntervalSums.RationalBitTime
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Bit-cost allowance with a shared table and unreduced products
@@ -12,6 +22,8 @@ namespace IntervalSums.Enumerate.Data
 
 def cachedBits (N n b k i z : ℕ) :=
   N + (operandBits n b k i z + operandBits n b k i z)
+
+set_option maxRecDepth 4096
 
 theorem cachedBits_le {N n b k i z r : ℕ} (hN : 1024 ≤ N) (hn : n ≤ N)
     (hb : b ≤ N) (hi : i ≤ N) (hz : z ≤ N) (hk : Within N k r) :
@@ -45,7 +57,6 @@ theorem cachedBits_products {N n b k i z : ℕ} {x y : ℚ}
     h.plus.trans_le ht,h.minus.trans_le ht⟩
 
 set_option synthInstance.maxSize 4096
-set_option maxRecDepth 4096
 set_option maxHeartbeats 800000
 set_option exponentiation.threshold 16384
 

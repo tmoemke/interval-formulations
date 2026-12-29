@@ -1,5 +1,15 @@
-import IntervalSums.SourceOrigin
-import IntervalSums.OverlapVerificationRoute
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.SourceOrigin
+public import IntervalSums.OverlapVerificationRoute
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Which verifier record crosses an edge?

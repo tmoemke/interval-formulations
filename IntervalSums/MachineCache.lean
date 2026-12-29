@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineMatrix
-import IntervalSums.EnumerateScaleProducts
+module
+
+public import IntervalSums.MachineMatrix
+public import IntervalSums.EnumerateScaleProducts
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Bit-level reads of the prepared scale table

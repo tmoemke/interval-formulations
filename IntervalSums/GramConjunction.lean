@@ -1,4 +1,14 @@
-import IntervalSums.GramReaderSigns
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramReaderSigns
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Simultaneous tests indexed by a finite set
@@ -18,7 +28,7 @@ theorem states_all {b : ℕ} (h : ∀ i, (f i).states ≤ b) :
     (allOf f).states ≤ b^Fintype.card J := by
   change Fintype.card (∀ i, (f i).State) ≤ _
   rw [Fintype.card_pi]
-  simpa using (prod_le_prod' (s:=univ) (f:=fun i => (f i).states)
+  simpa using! (prod_le_prod' (s:=univ) (f:=fun i => (f i).states)
     (g:=fun _ => b) (fun i _ => h i))
 
 theorem all_value {B : Type} [DecidableEq B] (x : Flow.Tree T) (a c : J → B)

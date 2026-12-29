@@ -1,6 +1,16 @@
-import IntervalSums.RoleAverages
-import IntervalSums.PacketLabelsBand
-import IntervalSums.PacketBudgetDefs
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.RoleAverages
+public import IntervalSums.PacketLabelsBand
+public import IntervalSums.PacketBudgetDefs
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Band estimates on a whole sampled tree

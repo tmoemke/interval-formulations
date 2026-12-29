@@ -1,5 +1,15 @@
-import IntervalSums.Enumerate
-import IntervalSums.PacketState
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Enumerate
+public import IntervalSums.PacketState
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Generating ordered rows without enumerating arbitrary functions

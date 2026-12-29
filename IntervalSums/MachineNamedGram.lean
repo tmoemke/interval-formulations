@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineNamedTensor
-import IntervalSums.MachineAllGram
+module
+
+public import IntervalSums.MachineNamedTensor
+public import IntervalSums.MachineAllGram
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # From named reader entries to the two coefficient blocks

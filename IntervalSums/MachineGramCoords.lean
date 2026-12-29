@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineGramMass
-import IntervalSums.MachineLPPlan
+module
+
+public import IntervalSums.MachineGramMass
+public import IntervalSums.MachineLPPlan
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Coordinates at arbitrary level and cut from a raw request -/
 namespace IntervalSums.Machine.GramLP

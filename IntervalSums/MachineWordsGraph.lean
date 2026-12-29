@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineWordsSigned
-import IntervalSums.MachinePathGraph
+module
+
+public import IntervalSums.MachineWordsSigned
+public import IntervalSums.MachinePathGraph
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Solving the signed instance and identifying the selected path

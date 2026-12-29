@@ -1,5 +1,15 @@
-import IntervalSums.UniformScalarScore
-import IntervalSums.UniformScalarCharge
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.UniformScalarScore
+public import IntervalSums.UniformScalarCharge
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Discrepancy and nonnegative slack for a single coded address

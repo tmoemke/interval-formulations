@@ -1,14 +1,24 @@
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
 import IntervalSums
-import Lean.Util.CollectAxioms
+meta import IntervalSums
+import all Lean.Util.CollectAxioms
+public meta import Lean.Elab.Command
 
 /-!
-Run with `lake env lean Checks.lean` after building the library. Inspect the
-dependencies of all theorem declarations from the project modules, including
-private lemmas, with a single traversal of the dependency graph.
+Run `lake env lean Checks.lean` after building the library.
+
+The normal import exercises the public interface and the meta import lets
+`#eval` run the machine tests. For the axiom audit, load every dependency of
+`IntervalSums` at the private level, so even an unused private lemma is checked.
+Traverse the proof bodies with one shared cache, starting without precomputed
+lists of axioms from the exported interface.
 -/
 open Lean in
+set_option maxHeartbeats 0 in
 run_cmd do
-  let env ← getEnv
+  let env ← importModules #[{module := `IntervalSums}] {} (level := .private)
   let mut names : Array Name := #[]
   for mod in env.header.moduleNames, data in env.header.moduleData do
     if mod.getRoot == `Cli then
@@ -18,11 +28,11 @@ run_cmd do
         if ci.isAxiom then throwError "Project axiom {ci.name}"
         if let .thmInfo _ := ci then names := names.push ci.name
   if names.isEmpty then throwError "No project theorems found"
-  let (_, s) := ((names.forM CollectAxioms.collect).run env).run {}
+  let (_, s) := ((names.forM (CollectAxioms.collect fun _ _ => none)).run env).run {}
   for ax in s.axioms do
     unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
       throwError "Unexpected axiom {ax}"
-  logInfo m!"Checked {names.size} theorem declarations. Axioms used: {s.axioms}"
+  logInfo m!"Checked {names.size} theorem declarations. Axioms used: {s.axioms.toArray}"
 
 open Lean in
 /-- Check the exported names without retraversing their entire proof closures. -/
@@ -1239,6 +1249,10 @@ elab "#check_exports " exports:ident+ : command => do
   IntervalSums.Machine.AllGram.resources
   IntervalSums.Machine.AllGram.formulation
   IntervalSums.Signed.Gram.Grammar.Work.tapes
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
 
 namespace Tests
 

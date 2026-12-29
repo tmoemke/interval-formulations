@@ -1,6 +1,16 @@
-import IntervalSums.EnumerateProduct
-import IntervalSums.EnumerateRows
-import IntervalSums.Compact
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.EnumerateProduct
+public import IntervalSums.EnumerateRows
+public import IntervalSums.Compact
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Executable generation of compact labels

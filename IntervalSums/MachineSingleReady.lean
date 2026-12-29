@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSingleSum
-import IntervalSums.MachineSinglePull
+module
+
+public import IntervalSums.MachineSingleSum
+public import IntervalSums.MachineSinglePull
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Dispatch by a key when the state type depends on the test -/
 namespace IntervalSums.Machine.Single

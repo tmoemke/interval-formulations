@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineLPFrames
-import IntervalSums.MachineListingDep
+module
+
+public import IntervalSums.MachineLPFrames
+public import IntervalSums.MachineListingDep
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Tuple and frame tapes in both branches -/
 namespace IntervalSums.Machine.GramLP

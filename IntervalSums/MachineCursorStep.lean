@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachinePhysicalRoom
-import IntervalSums.MachineSinglePivot
+module
+
+public import IntervalSums.MachinePhysicalRoom
+public import IntervalSums.MachineSinglePivot
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # One descent finds both the pivot rank and the ancestors -/
 namespace IntervalSums.Machine.Physical.Cursor

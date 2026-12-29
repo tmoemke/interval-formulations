@@ -1,6 +1,16 @@
-import IntervalSums.ArmTransferWatch
-import IntervalSums.DownTransferEdge
-import IntervalSums.SourceSwitch
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.ArmTransferWatch
+public import IntervalSums.DownTransferEdge
+public import IntervalSums.SourceSwitch
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Reading the two arms on installed grammar edges

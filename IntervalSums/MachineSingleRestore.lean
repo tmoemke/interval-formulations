@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineSinglePoints
-import IntervalSums.MachineSinglePanelKey
-import IntervalSums.GramRationalSmall
+module
+
+public import IntervalSums.MachineSinglePoints
+public import IntervalSums.MachineSinglePanelKey
+public import IntervalSums.GramRationalSmall
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # Restoring two raw answers from compressed cut indices -/
 namespace IntervalSums.Machine.Single

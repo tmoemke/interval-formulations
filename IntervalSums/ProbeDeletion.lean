@@ -1,6 +1,16 @@
-import IntervalSums.LocalProbe
-import IntervalSums.AnnotatedExperiment
-import IntervalSums.RoleFixed
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.LocalProbe
+public import IntervalSums.AnnotatedExperiment
+public import IntervalSums.RoleFixed
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Copying with all outgoing lists and local observations retained

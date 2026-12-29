@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineYieldSupplement
-import IntervalSums.MachineYieldOrders
-import IntervalSums.MachineSingleFlags
+module
+
+public import IntervalSums.MachineYieldSupplement
+public import IntervalSums.MachineYieldOrders
+public import IntervalSums.MachineSingleFlags
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-! # The pair of direct address records -/
 namespace IntervalSums.Machine.GramLP

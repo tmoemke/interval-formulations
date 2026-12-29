@@ -1,6 +1,16 @@
-import IntervalSums.Blocks
-import IntervalSums.PatternIndex
-import IntervalSums.Slot
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.Blocks
+public import IntervalSums.PatternIndex
+public import IntervalSums.Slot
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # A common set of patterns for all addresses

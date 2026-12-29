@@ -1,5 +1,15 @@
-import IntervalSums.PacketPaymentsTree
-import IntervalSums.PacketCopyGeometry
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.PacketPaymentsTree
+public import IntervalSums.PacketCopyGeometry
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # The value of the slots chosen for copying

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import IntervalSums.MachineWordsRows
-import IntervalSums.MachineMapPT
+module
+
+public import IntervalSums.MachineWordsRows
+public import IntervalSums.MachineMapPT
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Generating every decoded candidate with a uniform polynomial bound

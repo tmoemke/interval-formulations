@@ -1,5 +1,15 @@
-import IntervalSums.GramRationalPayoff
-import IntervalSums.EnumeratePriceBits
+/- SPDX-License-Identifier: Apache-2.0 -/
+module
+
+public import IntervalSums.GramRationalPayoff
+public import IntervalSums.EnumeratePriceBits
+
+@[expose] public section
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.defeqAttrib.useBackward true
+set_option backward.privateInPublic true
 
 /-!
 # Oracle arguments in the rational score of a label
