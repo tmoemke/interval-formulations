@@ -16,8 +16,10 @@ project:
     Each query specifies an interval and a positive scale. At each requested
     cut we divide the two partial sums by the scale, clip them to the unit
     interval and apply a function that is 1-Lipschitz in the maximum norm.
-    We take the largest absolute error within each query, then the weighted
-    p-norm across queries, for any p from one to infinity.
+    We assign each query a strictly positive weight, with the weights
+    summing to one. We take the largest absolute error within each query
+    and measure the resulting errors in the weighted p-norm across queries,
+    for any p from one to infinity.
     For error ε, write Q = 1/ε and b(s) = min{p, log₂(1 + n/s)}, where n
     is the word length. Apart from a polynomial factor in the combinatorial
     input size, at most 2^{O(Q log₂(2 + min{b(Q), Q}))} inequalities suffice.

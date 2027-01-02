@@ -8,7 +8,7 @@ This Lean 4 library formalizes a framework for interval sums in dynamic programs
 
 Suppose an interval with demand $d$ earns $\min(1,k/d)$ when it contains $k$ selected positions. Given the probability of selecting each position, which vectors of expected rewards can a common distribution realize?
 
-We approximate this joint convex hull by a single LP. The LP preserves the original marginals exactly, so we can impose linear constraints on them and use the same formulation for several signed objectives. In general a path in a layered graph gives nonnegative contributions. A score can depend on the normalized, truncated sums on both sides of any cut. Each interval pays for its worst cut and score. We then take the weighted $L_p$ norm across intervals.
+We approximate this joint convex hull by a single LP. The LP preserves the original marginals exactly, so we can impose linear constraints on them and use the same formulation for several signed objectives. In general a path in a layered graph gives nonnegative contributions. A score can depend on the normalized, truncated sums on both sides of any cut. We assign each interval query a strictly positive weight, with the weights summing to one. For each query we take the largest absolute error over its cuts and scores. We measure the resulting errors in the weighted $L_p$ norm across queries, for any $1\le p\le\infty$.
 
 The reverse question arises when we select intervals. How many of them cover a given position? At a cut, an interval through the pivot contributes to both children. Theorem 12 updates the two states together. Corollary 14 uses them to impose capacities on every derivation of a recursion. Theorem 17 combines both directions in one formulation. The [guide to adaptive cuts](Adaptive.md) explains where to start for each task.
 
@@ -68,7 +68,7 @@ Lean proves **Theorem 2** for every weighted real exponent $1\le p\le\infty$, in
 
 ### Upper bounds
 
-[TheoremOne.capped_formulation](IntervalSums/TheoremOneFormulation.lean) proves both inclusions and the size bound in **Theorem 1** for arbitrary lengths, alphabets and automata, and every $1\le p\le\infty$. Write $Q=1/\varepsilon$ and $\beta=\min\{p,\log_2(1+n/Q)\}$. One [matrix formulation](IntervalSums/JointLPDefinition.lean), fixed before the objective, uses at most
+[TheoremOne.capped_formulation](IntervalSums/TheoremOneFormulation.lean) proves both inclusions and the size bound in **Theorem 1** for arbitrary lengths, alphabets and automata, and every $1\le p\le\infty$. The query weights satisfy $\mu_i>0$ for every query $i$ and $\sum_i\mu_i=1$. Write $Q=1/\varepsilon$ and $\beta=\min\{p,\log_2(1+n/Q)\}$. One [matrix formulation](IntervalSums/JointLPDefinition.lean), fixed before the objective, uses at most
 
 $$
 2^{C Q\log_2(2+\min\{\beta,Q\})}N^C
